@@ -1,0 +1,438 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>पत्रिका+ सदस्यता प्लान व भुगतान — Patrika e-Paper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="minimal-header">
+    <div class="container minimal-header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
+        <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+      </a>
+      <nav class="minimal-nav-links" aria-label="मुख्य शॉर्टकट">
+        <a href="./index.html">ताज़ा ख़बर</a>
+        <a href="./epaper.html">ई-पेपर</a>
+        <a href="./epaper-cities.html">शहर चुनें</a>
+        <a href="./pricing.html" class="is-active">पत्रिका+</a>
+        <a href="./profile.html">मेरी प्रोफ़ाइल</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="theme-toggle-pill js-theme-toggle" aria-label="डार्क मोड बदलें">
+          <img src="./assets/cdd342f9d4cda03d285a4d2d60dd3ff435a33a1e.svg" alt="" width="20" height="20" />
+          <span class="js-theme-label">डार्क मोड</span>
+        </button>
+        <div class="user-pill-wrap">
+          <button type="button" class="user-pill-btn js-user-menu-btn" aria-expanded="false">
+            <span class="user-pill-avatar">
+              <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="18" height="18" />
+            </span>
+            <span>•••6205</span>
+            <img src="./assets/423ad2ee8a762943854caf27f96caa36563aefe9.svg" alt="" width="16" height="16" />
+          </button>
+        <div class="user-pill-menu user-pill-menu--rich js-user-menu">
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/28e4d06150701a300766c236f044dd583d2c9016.svg" alt="" width="18" height="18" /></span>मेरी प्रोफ़ाइल</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./membership.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/6fc2a824a834463d6c8208bb80ddbeca6aa93894.svg" alt="" width="18" height="18" /></span>सदस्यता विवरण</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-theme-toggle"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>थीम</span><span class="js-theme-label" style="font-size:13px;color:var(--muted);">डार्क मोड</span></button>
+          <div class="rich-menu-row" style="cursor:default;"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/3f2e5b70d77f398fb0f9bb72b41367e5b78bf555.svg" alt="" width="18" height="18" /></span>डेटा सेवर</span><button type="button" class="toggle-switch is-on js-data-saver-toggle" aria-label="डेटा सेवर बदलें"></button></div>
+          <a href="./notifications.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/2cb032308582a0911f789e80840166a0892e23af.svg" alt="" width="18" height="18" /></span>अकाउंट सेटिंग</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-account-info-toast" data-msg="फ़ीडबैक भेजने के लिए धन्यवाद!"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/c2f313f90df16036737a7025e21e69283ab3a39c.svg" alt="" width="18" height="18" /></span>फीडबैक दें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></button>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>FAQs</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>नियम और शर्तें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>रिफंड पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>प्राइवेसी पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="auth-submit-btn js-open-signout-modal" style="height:40px;margin-top:6px;">
+            <img src="./assets/08667f90d25a633b9928c0620a6583b0f19e7906.svg" alt="" width="18" height="18" />
+            <span>लॉग आउट</span>
+          </button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pricing-page-main">
+    <!-- ==================== PRICING HERO + TIERS ==================== -->
+    <section class="pricing-hero-band">
+      <div class="pricing-top-card">
+        <img src="./assets/ff710580ec1121031abc03f03727c33925513593.svg" alt="Patrika Plus" width="60" height="60" style="display:inline-block;" />
+        <h1>पूरा अख़बार। हर संस्करण। <span>हर पृष्ठ।</span></h1>
+        <p>पर्सनलाइज्ड न्यूज़, प्रीमियम टॉपिक्स, ई-पेपर, न्यूज़ विश्लेषण, विशेष स्टोरीज़ और बहुत कुछ — सब एक ही जगह।</p>
+      </div>
+
+      <div class="pricing-offer-banner js-open-payment" role="button" tabindex="0" aria-label="Diwali Offer 50% Off Subscribe Now">
+        <img src="./assets/0053546765d7a4915112f826d7c0305c66b0101f.png" alt="Patrika Diwali Offer Up to 50% Off" />
+      </div>
+
+      <div class="pricing-tiers-grid js-pricing-tiers">
+        <article class="pricing-tier-card is-selected" data-plan="6 महीने की सदस्यता" data-plan-name="पत्रिका+ 1 महीना" data-price="₹99" data-validity="5 नव॰ 2026 – 4 मई 2027" data-sub="12 + 1 महीने · 5 दिसंबर 2027 तक वैध">
+          <img class="tier-check-icon js-tier-check" src="./assets/b5a3b85f9b6f45a33b2f96c9386871911c576dd0.svg" alt="" width="24" height="24" />
+          <h2 class="tier-name">1 महीना</h2>
+          <p class="tier-sub">हर महीने नवीनीकृत</p>
+          <p class="tier-price">₹99</p>
+        </article>
+
+        <article class="pricing-tier-card" data-plan="1 साल की सदस्यता" data-plan-name="पत्रिका+ 1 साल" data-price="₹299" data-validity="5 नव॰ 2026 – 5 नव॰ 2027" data-sub="12 + 1 महीने · ₹889 की सीधी बचत">
+          <span class="tier-popular-tag">सबसे लोकप्रिय</span>
+          <img class="tier-check-icon js-tier-check" src="./assets/fcda29d73994cd293d86cd082ec1a4946dbef9b0.svg" alt="" width="24" height="24" />
+          <h2 class="tier-name">1 साल</h2>
+          <div><span class="tier-save-pill">₹889 की बचत</span></div>
+          <p class="tier-price">₹299</p>
+        </article>
+
+        <article class="pricing-tier-card" data-plan="2 साल की सदस्यता" data-plan-name="पत्रिका+ 2 साल" data-price="₹499" data-validity="5 नव॰ 2026 – 5 नव॰ 2028" data-sub="24 महीने की अनलिमिटेड सदस्यता · ₹1,877 की बचत">
+          <img class="tier-check-icon js-tier-check" src="./assets/fcda29d73994cd293d86cd082ec1a4946dbef9b0.svg" alt="" width="24" height="24" />
+          <h2 class="tier-name">2 साल</h2>
+          <div><span class="tier-save-pill">₹1,877 की बचत</span></div>
+          <p class="tier-price">₹499</p>
+        </article>
+      </div>
+
+      <p class="pricing-note">12 + 1 महीने · 5 दिसंबर 2027 तक वैध · कभी भी रद्द करें</p>
+    </section>
+
+    <!-- ==================== FEATURE COMPARISON TABLE ==================== -->
+    <section class="pricing-table-band">
+      <div class="pricing-section-head">
+        <h2>पत्रिका प्लस के फायदे</h2>
+        <p>हर वो सुविधा जो रीडर्स को पसंद मिलती है</p>
+      </div>
+
+      <div class="compare-table-card">
+        <div class="compare-row compare-row--head">
+          <div class="compare-cell" style="color:var(--muted);">फ़ीचर</div>
+          <div class="compare-cell compare-cell--center">वेबसाइट</div>
+          <div class="compare-cell compare-cell--center compare-cell--app">ऐप</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">ब्रेकिंग अलर्ट सीधे लॉक स्क्रीन पर</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/1bff383fe9eb40ebbe65998f34d5b12c3a826806.svg" alt="नहीं" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">Quick News: एक स्वाइप में एक ख़बर</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/1bff383fe9eb40ebbe65998f34d5b12c3a826806.svg" alt="नहीं" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">इंटरनेट के बिना ऑफ़लाइन पढ़ना</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/1bff383fe9eb40ebbe65998f34d5b12c3a826806.svg" alt="नहीं" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">आपकी पसंद की पर्सनलाइज़्ड फ़ीड</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/1bff383fe9eb40ebbe65998f34d5b12c3a826806.svg" alt="नहीं" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">लाइव कवरेज पर हर अपडेट का नोटिफ़िकेशन</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/1bff383fe9eb40ebbe65998f34d5b12c3a826806.svg" alt="नहीं" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">ई-पेपर डाउनलोड और ज़ूम</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/1bff383fe9eb40ebbe65998f34d5b12c3a826806.svg" alt="नहीं" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">अपने राज्य और शहर की सीधी सूचना</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell">ख़बरें पढ़ना</div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+          <div class="compare-cell compare-cell--center"><img src="./assets/608cb3593aea8426d9b60cac7483a5d0b05bde8e.svg" alt="उपलब्ध" width="24" height="24" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section id="faq" class="pricing-faq-band">
+      <div class="pricing-faq-grid">
+        <div class="pricing-faq-left">
+          <span class="pricing-faq-badge">अक्सर पूछे जाने वाले सवाल</span>
+          <h2 class="pricing-faq-title">जानना <span>ज़रूरी है</span></h2>
+          <p style="margin:0;color:var(--muted);font-size:18px;">वेबसाइट पर ख़बर तभी मिलती है जब आप उसे खोजने आएँ। ऐप में ख़बर ख़ुद आपके पास आती है।</p>
+          <img class="pricing-faq-photo" src="./assets/6fc3ada97b948e47289204f83f95edf0b52399df.png" alt="पत्रिका पाठक" width="216" height="226" />
+        </div>
+
+        <div class="pricing-faq-list js-pricing-faq">
+          <article class="faq-item-card">
+            <div class="faq-item-head">
+              <span>क्या सदस्यता अपने-आप नवीनीकृत होगी?</span>
+              <span class="faq-chevron-btn">
+                <img src="./assets/6d87f05c769528f27e3b934673c0538c9b0b6128.svg" alt="" width="20" height="20" />
+              </span>
+            </div>
+            <div class="faq-item-body">नहीं, वार्षिक और दिवाली ऑफ़र प्लान एक बार के भुगतान वाले हैं। मासिक प्लान चुनने पर आप अपनी प्रोफ़ाइल सेटिंग्स से कभी भी ऑटो-रिन्यू बंद कर सकते हैं।</div>
+          </article>
+
+          <article class="faq-item-card is-open">
+            <div class="faq-item-head">
+              <span>एक साथ कितने डिवाइस पर पढ़ सकता हूँ?</span>
+              <span class="faq-chevron-btn">
+                <img src="./assets/6d87f05c769528f27e3b934673c0538c9b0b6128.svg" alt="" width="20" height="20" />
+              </span>
+            </div>
+            <div class="faq-item-body">एक ही समय में 2 डिवाइस पर। तीसरे डिवाइस पर साइन इन करने पर सबसे पुराना डिवाइस अपने-आप साइन आउट हो जाएगा।</div>
+          </article>
+
+          <article class="faq-item-card">
+            <div class="faq-item-head">
+              <span>क्या पुराने अंक मिलेंगे?</span>
+              <span class="faq-chevron-btn">
+                <img src="./assets/6d87f05c769528f27e3b934673c0538c9b0b6128.svg" alt="" width="20" height="20" />
+              </span>
+            </div>
+            <div class="faq-item-body">हाँ, पत्रिका+ सदस्यता के साथ आपको सभी 140+ संस्करणों के पिछले 7 दिनों का ई-पेपर आर्काइव भी मिलता है।</div>
+          </article>
+
+          <article class="faq-item-card">
+            <div class="faq-item-head">
+              <span>रिफंड कैसे मिलेगा?</span>
+              <span class="faq-chevron-btn">
+                <img src="./assets/6d87f05c769528f27e3b934673c0538c9b0b6128.svg" alt="" width="20" height="20" />
+              </span>
+            </div>
+            <div class="faq-item-body">किसी भी तकनीकी समस्या या दोहरे भुगतान की स्थिति में आप 7 कार्यदिवसों के भीतर हमारे सहायता केंद्र से पूरा रिफंड प्राप्त कर सकते हैं।</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY BOTTOM PLAN BAR -->
+  <div class="pricing-sticky-bar">
+    <div>
+      <div class="pricing-sticky-price js-sticky-price">₹99</div>
+      <div class="pricing-sticky-sub js-sticky-sub">12 + 1 महीने · 5 दिसंबर 2027 तक वैध</div>
+    </div>
+    <button type="button" class="btn-primary-pill js-open-payment" style="height:42px;padding:0 18px;font-size:15px;">
+      <span class="js-sticky-cta-text">₹99 में शुरू करें</span>
+      <img src="./assets/4a51db12eaea3aee13b5ead4df2b6d22734c941c.svg" alt="" width="18" height="18" />
+    </button>
+  </div>
+
+  <footer class="minimal-footer" style="margin-bottom:76px;">
+    <div class="container minimal-footer-inner">
+      <span>Copyright © 2026 Patrika Group. All Rights Reserved.</span>
+      <nav class="minimal-footer-links" aria-label="फुटर लिंक">
+        <a href="./profile.html">Privacy Policy</a>
+        <a href="./index.html">About Us</a>
+        <a href="./pricing.html">Terms and Conditions</a>
+        <a href="./pricing.html#faq">Refund Policy</a>
+        <a href="./profile.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ==================== PAYMENT & SUCCESS MODAL (2498:17275 + 2498:17563) ==================== -->
+  <div class="modal-backdrop js-modal" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="payment-modal-card">
+      <!-- Left Crimson Order Summary -->
+      <aside class="payment-summary-col">
+        <img src="./assets/e13f21bbbb842bfc97e1adb5dacf8c606fc4a821.svg" alt="पत्रिका" width="107" height="24" />
+        <div class="payment-summary-divider"></div>
+        <div>
+          <div style="font-size:13px;opacity:0.8;">भुगतान राशि</div>
+          <div class="payment-amount-big js-pay-amount">₹99</div>
+        </div>
+        <span class="payment-plan-chip js-pay-chip">6 महीने की सदस्यता</span>
+        <div class="payment-summary-divider"></div>
+        <div class="payment-kv-list">
+          <div class="payment-kv-row"><span>योजना</span><strong class="js-pay-plan-name">पत्रिका+ 1 महीना</strong></div>
+          <div class="payment-kv-row"><span>वैधता</span><strong class="js-pay-validity">5 नव॰ 2026 – 4 मई 2027</strong></div>
+          <div class="payment-kv-row"><span>डिवाइस</span><strong>2 एक साथ</strong></div>
+          <div class="payment-kv-row"><span>संस्करण</span><strong>140+</strong></div>
+        </div>
+        <div class="payment-summary-divider"></div>
+        <div class="payment-perks">
+          <div><img src="./assets/db259b477ee2a25410b5da88541a264121dc3664.svg" alt="" width="20" height="20" /><span>हर पृष्ठ, हर संस्करण</span></div>
+          <div><img src="./assets/db259b477ee2a25410b5da88541a264121dc3664.svg" alt="" width="20" height="20" /><span>7 दिन का आर्काइव</span></div>
+          <div><img src="./assets/db259b477ee2a25410b5da88541a264121dc3664.svg" alt="" width="20" height="20" /><span>कोई ऑटो-रिन्यू नहीं</span></div>
+        </div>
+        <div class="payment-secure-box">
+          <img src="./assets/dec9237450179c1d11e7e20d4166f78e2314ab8e.svg" alt="" width="14" height="14" />
+          <span>Razorpay द्वारा सुरक्षित भुगतान</span>
+        </div>
+      </aside>
+
+      <!-- Right Checkout / Success Column -->
+      <div class="payment-body-col">
+        <div class="payment-body-head">
+          <div>
+            <h3 id="payment-modal-title" class="js-pay-modal-heading">भुगतान विकल्प</h3>
+            <p class="js-pay-modal-sub">अपना पसंदीदा तरीका चुनें</p>
+          </div>
+          <button type="button" class="icon-btn js-close-modal" aria-label="बंद करें">
+            <img src="./assets/207d5661a87084f69997491f2881021f4519aa36.svg" alt="" width="22" height="22" />
+          </button>
+        </div>
+
+        <!-- View 1: Payment Methods -->
+        <div class="payment-tabs-layout js-pay-checkout-view">
+          <nav class="payment-method-nav" aria-label="भुगतान माध्यम">
+            <button type="button" class="payment-method-btn is-active js-pay-method" data-method="UPI">
+              <img src="./assets/eb36bd20b7f143b0619331dda97425ad9a0ca604.svg" alt="" width="16" height="16" />
+              <span>UPI</span>
+            </button>
+            <button type="button" class="payment-method-btn js-pay-method" data-method="Cards">
+              <img src="./assets/dfe04936ac16542936d551f5b1489910a8d96c46.svg" alt="" width="16" height="16" />
+              <span>Cards</span>
+            </button>
+            <button type="button" class="payment-method-btn js-pay-method" data-method="Net Banking">
+              <img src="./assets/e441aee0e969ab79c428171f37871e79d105c009.svg" alt="" width="16" height="16" />
+              <span>Net Banking</span>
+            </button>
+            <button type="button" class="payment-method-btn js-pay-method" data-method="Wallet">
+              <img src="./assets/98195c8fbcc2f90a781b51b0390384954c5dd9d0.svg" alt="" width="16" height="16" />
+              <span>Wallet</span>
+            </button>
+          </nav>
+
+          <div class="payment-pane">
+            <!-- Sub-pane 1: UPI -->
+            <div class="js-pay-subpane" data-pane="UPI" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="upi-mode-switch">
+                <button type="button" class="upi-mode-btn is-active js-upi-mode" data-upi="id">UPI ID</button>
+                <button type="button" class="upi-mode-btn js-upi-mode" data-upi="qr">UPI QR</button>
+              </div>
+
+              <div class="js-upi-id-pane">
+                <label style="display:block;font-size:14px;font-weight:700;margin-bottom:6px;" for="upi-input-field">UPI ID दर्ज करें</label>
+                <div class="upi-input-wrap">
+                  <input id="upi-input-field" class="js-upi-input" type="text" placeholder="yourname@upi" value="kuldeep@okaxis" />
+                  <button type="button" class="upi-verify-btn js-upi-verify">Verify</button>
+                </div>
+                <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">उदाहरण: 7777777777@ybl, name@okaxis</p>
+              </div>
+
+              <div class="js-upi-qr-pane is-hidden" style="text-align:center;padding:12px;border:1px dashed var(--border);border-radius:12px;">
+                <p style="margin:0 0 6px;font-weight:700;">किसी भी UPI ऐप से स्कैन करें</p>
+                <p style="margin:0;font-size:13px;color:var(--muted);">Razorpay Verified Merchant • Patrika Group</p>
+              </div>
+
+              <div>
+                <p style="margin:0 0 8px;font-size:14px;font-weight:700;">UPI ऐप से भुगतान करें</p>
+                <div class="upi-apps-row">
+                  <button type="button" class="upi-app-card is-selected js-upi-app" data-app="GPay">
+                    <img src="./assets/297adfff614bd6d276e78a28a8133736dbac5d66.png" alt="GPay" width="27" height="27" />
+                    <span>GPay</span>
+                  </button>
+                  <button type="button" class="upi-app-card js-upi-app" data-app="PhonePe">
+                    <img src="./assets/cbef45e9ae859680b2d13f5c61d62f53d0051859.png" alt="PhonePe" width="27" height="27" />
+                    <span>PhonePe</span>
+                  </button>
+                  <button type="button" class="upi-app-card js-upi-app" data-app="Paytm">
+                    <img src="./assets/d381938fb06fd6b70114f3328c7006a8534d400f.png" alt="Paytm" width="27" height="27" style="border-radius:5px;" />
+                    <span>Paytm</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-pane 2: Cards -->
+            <div class="js-pay-subpane is-hidden" data-pane="Cards" style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label style="display:block;font-size:14px;font-weight:700;margin-bottom:6px;" for="card-num-input">कार्ड नंबर</label>
+                <input id="card-num-input" class="account-field-input" style="border-radius:8px;margin-bottom:0;" type="text" maxlength="19" placeholder="4532 •••• •••• 7890" value="4532 8810 4421 7890" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                  <label style="display:block;font-size:13px;font-weight:700;margin-bottom:4px;" for="card-exp-input">वैधता (MM/YY)</label>
+                  <input id="card-exp-input" class="account-field-input" style="border-radius:8px;margin-bottom:0;" type="text" maxlength="5" value="09/29" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:13px;font-weight:700;margin-bottom:4px;" for="card-cvv-input">CVV</label>
+                  <input id="card-cvv-input" class="account-field-input" style="border-radius:8px;margin-bottom:0;" type="password" maxlength="4" value="421" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-pane 3: Net Banking -->
+            <div class="js-pay-subpane is-hidden" data-pane="Net Banking" style="display:flex;flex-direction:column;gap:10px;">
+              <p style="margin:0;font-size:14px;font-weight:700;">प्रमुख बैंक चुनें</p>
+              <div class="payment-bank-grid js-pay-option-group">
+                <button type="button" class="payment-option-tile is-selected">HDFC Bank</button>
+                <button type="button" class="payment-option-tile">SBI</button>
+                <button type="button" class="payment-option-tile">ICICI Bank</button>
+                <button type="button" class="payment-option-tile">Axis Bank</button>
+              </div>
+            </div>
+
+            <!-- Sub-pane 4: Wallet -->
+            <div class="js-pay-subpane is-hidden" data-pane="Wallet" style="display:flex;flex-direction:column;gap:10px;">
+              <p style="margin:0;font-size:14px;font-weight:700;">वॉलेट चुनें</p>
+              <div class="payment-bank-grid js-pay-option-group">
+                <button type="button" class="payment-option-tile is-selected">Amazon Pay</button>
+                <button type="button" class="payment-option-tile">PhonePe Wallet</button>
+                <button type="button" class="payment-option-tile">Paytm Wallet</button>
+                <button type="button" class="payment-option-tile">MobiKwik</button>
+              </div>
+            </div>
+
+            <button type="button" class="auth-submit-btn js-complete-payment" style="height:44px;">
+              <span class="js-pay-cta-label">₹99 – भुगतान करें</span>
+            </button>
+            <div style="text-align:center;font-size:12px;color:var(--muted);">Razorpay द्वारा 100% सुरक्षित</div>
+          </div>
+        </div>
+
+        <!-- View 2: Payment Success (2498:17563) -->
+        <div class="payment-success-pane js-pay-success-view is-hidden">
+          <div class="payment-success-badge">✓</div>
+          <div>
+            <h4 style="margin:0 0 4px;font-size:24px;">भुगतान सफल</h4>
+            <p style="margin:0;color:var(--muted);font-size:14px;">आपका भुगतान सफलतापूर्वक हो गया है और आपकी सदस्यता सक्रिय हो गई है।</p>
+          </div>
+          <div class="payment-receipt-box">
+            <div class="payment-receipt-row"><span style="color:var(--muted);">भुगतान राशि</span><strong style="color:var(--primary);" class="js-receipt-amount">₹99</strong></div>
+            <div class="payment-receipt-row"><span style="color:var(--muted);">भुगतान विधि</span><strong class="js-receipt-method">UPI</strong></div>
+            <div class="payment-receipt-row"><span style="color:var(--muted);">ऑर्डर ID</span><strong>RP-ORD-987654321</strong></div>
+            <div class="payment-receipt-row"><span style="color:var(--muted);">भुगतान समय</span><strong>5 नव॰ 2026, 10:24 AM</strong></div>
+          </div>
+          <a href="./epaper-cities.html" class="auth-submit-btn" style="text-decoration:none;height:44px;">ई-पेपर संस्करण चुनें</a>
+          <a href="./index.html" style="font-size:14px;font-weight:700;color:var(--primary);text-decoration:none;">होमपेज पर जाएं</a>
+        </div>
+
+        <div class="payment-body-foot">
+          <span>भुगतान में समस्या? <a href="./profile.html" style="color:var(--primary);font-weight:700;text-decoration:none;">सहायता लें</a></span>
+          <span style="display:inline-flex;align-items:center;gap:5px;">
+            <img src="./assets/3303f7ecc6171c0f895d5b81704ed37f9bf11a40.svg" alt="" width="14" height="14" />
+            Secured by Razorpay
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard Search & Login fallback modals -->
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-panel search-modal-panel">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title">खबरें खोजें</h3>
+        <button type="button" class="icon-btn js-close-modal" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="modal-body">
+        <form class="search-modal-bar js-search-form" action="./search.html" method="get">
+          <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+          <input type="text" name="q" class="js-search-input" placeholder="यहाँ लिखें..." />
+          <button type="submit" class="btn-primary-pill" style="height:36px;">खोजें</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true"></div>
+    <div class="modal-backdrop js-modal" id="signout-modal" role="dialog" aria-modal="true"><div class="confirm-modal-card"><div class="confirm-icon-circle"><img src="./assets/a2d096c1428a088e0bf9c71b3dc4c50a7a4d2dc8.svg" alt="" width="30" height="30" /></div><h3>साइन आउट करें?</h3><p>आप इस सत्र से बाहर हो जाएँगे और आपको फिर से शुरुआत करनी होगी।</p><div class="confirm-actions-row"><button type="button" class="btn-secondary-pill js-close-modal">रद्द करें</button><a href="./login.html" class="auth-submit-btn" style="text-decoration:none;height:46px;">साइन आउट</a></div></div></div>
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

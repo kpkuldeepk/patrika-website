@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>साइन इन व OTP सत्यापन — पत्रिका ई-पेपर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="minimal-header">
+    <div class="container minimal-header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
+        <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+      </a>
+      <button type="button" class="theme-toggle-pill js-theme-toggle" aria-label="डार्क मोड बदलें">
+        <img src="./assets/cdd342f9d4cda03d285a4d2d60dd3ff435a33a1e.svg" alt="" width="20" height="20" />
+        <span class="js-theme-label">डार्क मोड</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-crimson-arc" aria-hidden="true"></div>
+    <img class="auth-skyline" src="./assets/65c888f3f56a6216fe98c3f82b40d104fd91d727.svg" alt="" aria-hidden="true" />
+
+    <div class="container auth-grid">
+      <div>
+        <h1 class="auth-hero-title">
+          आपके शहर का अख़बार,
+          <span>हर सुबह सबसे पहले।</span>
+        </h1>
+        <p class="auth-hero-sub">छपा हुआ पूरा अख़बार, जैसा का तैसा। हर संस्करण, हर पृष्ठ, आपके फ़ोन और कंप्यूटर पर।</p>
+
+        <ul class="auth-feature-list">
+          <li>
+            <img src="./assets/c6f7b7dbd7e1ebb405416e3a7335b7ea2cd2ea8d.svg" alt="" width="20" height="20" />
+            <span><strong>140+ ई-पेपर एडिशन</strong>, रोज़ सुबह 6 बजे</span>
+          </li>
+          <li>
+            <img src="./assets/c6f7b7dbd7e1ebb405416e3a7335b7ea2cd2ea8d.svg" alt="" width="20" height="20" />
+            <span><strong>शाम 6 बजे का डाइजेस्ट:</strong> 4 पृष्ठ में AI, एस्ट्रो, मोटीवेशन और आध्यात्मिकता</span>
+          </li>
+          <li>
+            <img src="./assets/c6f7b7dbd7e1ebb405416e3a7335b7ea2cd2ea8d.svg" alt="" width="20" height="20" />
+            <span><strong>कभी भी, कहीं भी</strong>, पिछले 7 दिन का आर्काइव भी</span>
+          </li>
+        </ul>
+      </div>
+
+      <section class="auth-card" aria-label="साइन इन फॉर्म">
+        <!-- STEP 1: MOBILE NUMBER -->
+        <div class="js-auth-step-login">
+          <h2 class="auth-card-title">साइन इन करें</h2>
+          <p class="auth-card-sub">अपने मोबाइल नंबर से, पासवर्ड की ज़रूरत नहीं।</p>
+
+          <form class="js-auth-phone-form" novalidate>
+            <label class="auth-label" for="auth-phone-input">मोबाइल नंबर दर्ज करें</label>
+            <div class="phone-input-group">
+              <button type="button" class="country-code-select js-country-toggle">
+                <img src="./assets/91c1eb8a52f592b54fe522fe7222303e0173a18d.png" alt="IN" width="22" height="22" />
+                <span class="js-country-code">+91</span>
+                <img src="./assets/94154fd6608b3bcdf3954b3a41e448e2187d2af7.svg" alt="" width="14" height="14" />
+              </button>
+              <input id="auth-phone-input" class="js-auth-phone-input" type="tel" maxlength="10" placeholder="98290 56205" value="9829056205" required />
+            </div>
+            <button type="submit" class="auth-submit-btn">
+              <span>OTP भेजें</span>
+              <img src="./assets/4a51db12eaea3aee13b5ead4df2b6d22734c941c.svg" alt="" width="20" height="20" />
+            </button>
+          </form>
+
+          <div class="auth-security-note">
+            <img src="./assets/518b7b91669189b65bd7d327fa677931cd059c8c.svg" alt="" width="20" height="20" />
+            <span>आपकी पर्सनल जानकारी सुरक्षित है। हम आपका नंबर सिर्फ़ वेरिफिकेशन के लिए ले रहे हैं।</span>
+          </div>
+        </div>
+
+        <!-- STEP 2: 6-DIGIT OTP -->
+        <div class="js-auth-step-otp is-hidden">
+          <div class="auth-card-head">
+            <button type="button" class="auth-back-btn js-auth-back" aria-label="वापस जाएं">
+              <img src="./assets/5e339456561db6547ab6f76dc76729453ddc1c42.svg" alt="" width="20" height="20" />
+            </button>
+            <div>
+              <h2 class="auth-card-title" style="margin-bottom:0;">OTP दर्ज करें</h2>
+              <p class="auth-card-sub js-otp-masked-phone" style="margin-bottom:0;">+91 98••• ••205 पर भेजा गया</p>
+            </div>
+          </div>
+
+          <form class="js-auth-otp-form" novalidate>
+            <label class="auth-label">6 अंकों का कोड दर्ज करें</label>
+            <div class="otp-digits-row">
+              <input class="otp-digit-input js-otp-digit" type="text" inputmode="numeric" maxlength="1" value="5" aria-label="OTP अंक 1" />
+              <input class="otp-digit-input js-otp-digit" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="OTP अंक 2" />
+              <input class="otp-digit-input js-otp-digit" type="text" inputmode="numeric" maxlength="1" value="2" aria-label="OTP अंक 3" />
+              <input class="otp-digit-input js-otp-digit" type="text" inputmode="numeric" maxlength="1" value="7" aria-label="OTP अंक 4" />
+              <input class="otp-digit-input js-otp-digit" type="text" inputmode="numeric" maxlength="1" value="3" aria-label="OTP अंक 5" />
+              <input class="otp-digit-input js-otp-digit" type="text" inputmode="numeric" maxlength="1" value="9" aria-label="OTP अंक 6" />
+            </div>
+
+            <button type="submit" class="auth-submit-btn">
+              <span>सत्यापित करें</span>
+              <img src="./assets/4a51db12eaea3aee13b5ead4df2b6d22734c941c.svg" alt="" width="20" height="20" />
+            </button>
+          </form>
+
+          <div class="otp-resend-row">
+            <span class="js-otp-timer-text">कोड नहीं मिला? <strong class="js-otp-countdown">0:11</strong> में फिर भेज सकते हैं</span>
+            <button type="button" class="otp-resend-btn js-otp-resend">फिर से भेजें</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="minimal-footer">
+    <div class="container minimal-footer-inner">
+      <span>Copyright © 2026 Patrika Group. All Rights Reserved.</span>
+      <nav class="minimal-footer-links" aria-label="कानूनी व सहायता लिंक">
+        <a href="./profile.html">Privacy Policy</a>
+        <a href="./index.html">About Us</a>
+        <a href="./pricing.html">Terms and Conditions</a>
+        <a href="./pricing.html#faq">Refund Policy</a>
+        <a href="./profile.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Modals kept for global JS compatibility -->
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-panel search-modal-panel">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title" style="display:flex;align-items:center;gap:8px;">
+          <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="84" height="36" />
+          <span style="font-size:15px;color:var(--muted);font-weight:600;">खबरें खोजें</span>
+        </h3>
+        <button type="button" class="icon-btn js-close-modal" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="modal-body">
+        <form class="search-modal-bar js-search-form" action="./search.html" method="get">
+          <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+          <input type="text" name="q" class="js-search-input" placeholder="यहाँ लिखें — जैसे जयपुर, मौसम, क्रिकेट..." autocomplete="off" />
+          <button type="submit" class="btn-primary-pill" style="height:36px;">खोजें</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-panel" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="login-modal-title" class="modal-title">पत्रिका ई-पेपर लॉगिन</h3>
+        <button type="button" class="icon-btn js-close-modal" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px;color:var(--muted);">ताज़ा ई-पेपर, पर्सनलाइज्ड न्यूज़ और पसंदीदा खबरें सेव करने के लिए साइन इन करें।</p>
+        <a href="./epaper-cities.html" class="btn-primary-pill" style="width:100%;justify-content:center;text-decoration:none;">ई-पेपर चुनें</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

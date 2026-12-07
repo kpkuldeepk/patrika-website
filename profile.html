@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रोफ़ाइल जानकारी — पत्रिका</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="minimal-header">
+    <div class="container minimal-header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
+        <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+      </a>
+      <nav class="minimal-nav-links" aria-label="मुख्य शॉर्टकट">
+        <a href="./index.html">ताज़ा ख़बर</a>
+        <a href="./epaper.html">ई-पेपर</a>
+        <a href="./epaper-cities.html">शहर चुनें</a>
+        <a href="./pricing.html">पत्रिका+</a>
+        <a href="./profile.html" class="is-active">मेरी प्रोफ़ाइल</a>
+      </nav>
+      <div class="user-pill-wrap">
+        <button type="button" class="user-pill-btn js-user-menu-btn" aria-expanded="false">
+          <span class="user-pill-avatar">
+            <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="18" height="18" />
+          </span>
+          <span>•••6205</span>
+          <img src="./assets/423ad2ee8a762943854caf27f96caa36563aefe9.svg" alt="" width="16" height="16" />
+        </button>
+        <div class="user-pill-menu user-pill-menu--rich js-user-menu">
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/28e4d06150701a300766c236f044dd583d2c9016.svg" alt="" width="18" height="18" /></span>मेरी प्रोफ़ाइल</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./membership.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/6fc2a824a834463d6c8208bb80ddbeca6aa93894.svg" alt="" width="18" height="18" /></span>सदस्यता विवरण</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-theme-toggle"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>थीम</span><span class="js-theme-label" style="font-size:13px;color:var(--muted);">डार्क मोड</span></button>
+          <div class="rich-menu-row" style="cursor:default;"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/3f2e5b70d77f398fb0f9bb72b41367e5b78bf555.svg" alt="" width="18" height="18" /></span>डेटा सेवर</span><button type="button" class="toggle-switch is-on js-data-saver-toggle" aria-label="डेटा सेवर बदलें"></button></div>
+          <a href="./notifications.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/2cb032308582a0911f789e80840166a0892e23af.svg" alt="" width="18" height="18" /></span>अकाउंट सेटिंग</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-account-info-toast" data-msg="फ़ीडबैक भेजने के लिए धन्यवाद!"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/c2f313f90df16036737a7025e21e69283ab3a39c.svg" alt="" width="18" height="18" /></span>फीडबैक दें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></button>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>FAQs</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>नियम और शर्तें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>रिफंड पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>प्राइवेसी पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="auth-submit-btn js-open-signout-modal" style="height:40px;margin-top:6px;">
+            <img src="./assets/08667f90d25a633b9928c0620a6583b0f19e7906.svg" alt="" width="18" height="18" />
+            <span>लॉग आउट</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container account-shell-wrap">
+    <div class="account-shell">
+      <aside class="account-sidebar" aria-label="खाता मेनू">
+        <a href="./profile.html" class="account-profile-banner">
+          <img class="account-av" src="./assets/5d4c173076c658d9ff9347531d8d67e19c411fb0.png" alt="कुलदीप कुमार" />
+          <div style="flex:1;min-width:0;">
+            <strong class="js-sidebar-user-name">कुलदीप कुमार</strong>
+            <span class="js-sidebar-user-phone">+91 78454 58874</span>
+          </div>
+          <img src="./assets/c190a4176dc104cbeb56f52538e6d509353dd93b.svg" alt="" width="20" height="20" />
+        </a>
+
+        <div>
+          <div class="sidebar-group-title">आपकी फ़ीड</div>
+          <div class="sidebar-nav-list">
+            <a href="./profile.html" class="sidebar-nav-item is-active">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/28e4d06150701a300766c236f044dd583d2c9016.svg" alt="" width="18" height="18" /></span>प्रोफ़ाइल</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./interests.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/38c921a9125f7a44cd43ac2c30c47f17f650746e.svg" alt="" width="18" height="18" /></span>रुचियाँ</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./my-cities.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>शहर</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./following-authors.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/913fbb5cb056473481e99d3ac09b68fae3a41855.svg" alt="" width="18" height="18" /></span>लेखक</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./saved.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/54d467f987423f7f7d221f6c66ccb934d7a4a1e1.svg" alt="" width="18" height="18" /></span>सेव्ड लिंक्स</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./membership.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/14d60166dd7db6136d3f52769c921cb681b5c134.svg" alt="" width="18" height="18" /></span>मेंबरशिप डिटेल्स</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-group-title">खाता</div>
+          <div class="sidebar-nav-list">
+            <div class="sidebar-nav-item" style="cursor:default;">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>थीम</span>
+              <div class="sidebar-theme-switch">
+                <button type="button" class="sidebar-theme-btn is-active js-set-theme" data-theme="light">लाइट</button>
+                <button type="button" class="sidebar-theme-btn js-set-theme" data-theme="dark">डार्क</button>
+              </div>
+            </div>
+            <a href="./notifications.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/2236dc8a68c3218e69a504382715db7d78c9f84a.svg" alt="" width="18" height="18" /></span>सूचना सेटिंग्स</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./devices.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/900394bb43cad5042e5ae720af12ae19ee1a818c.svg" alt="" width="18" height="18" /></span>डिवाइस</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-group-title">नीति और सहायता</div>
+          <div class="sidebar-nav-list">
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="आपका डेटा एंड-टू-एंड सुरक्षित है।">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/aec8aae1e53e1019628a9dfa850b7dce3a4ea675.svg" alt="" width="18" height="18" /></span>प्राइवेसी और डेटा</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="पत्रिका डिजिटल सेवा नियम व शर्तें सक्रिय हैं।">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>नियम एवं शर्तें</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <a href="./pricing.html#faq" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>सामान्य प्रश्न</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="फ़ीडबैक के लिए धन्यवाद — हमारी संपादकीय टीम को आपका संदेश मिला।">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>फ़ीडबैक फ़ॉर्म</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="सहायता ईमेल: support@patrika.com • टोल-फ्री: 1800-180-7800">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>संपर्क करें</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <a href="./pricing.html#faq" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/a49e76788f06d31dbf6d7d368402d0a2b94bc6e7.svg" alt="" width="18" height="18" /></span>रिफ़ंड नीति</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-signout-btn js-open-signout-modal" style="border:none;cursor:pointer;width:100%;">
+          <img src="./assets/6c94fd5da4736654707d8b65745bd73fc8c772f0.svg" alt="" width="18" height="18" />
+          <span>साइन आउट</span>
+        </button>
+      </aside>
+
+      <section>
+        <h1 class="account-main-title">प्रोफ़ाइल</h1>
+        <div class="account-card">
+          <h2 style="margin:0;font-size:22px;font-weight:700;color:var(--text);">प्रोफ़ाइल जानकारी</h2>
+          <p class="account-card-sub">थोड़ी जानकारी से न्यूज़ फ़ीड आपके हिसाब से चलेगी।</p>
+
+          <div class="profile-avatar-row">
+            <img class="profile-avatar-lg js-profile-photo" src="./assets/1fe13c1a6fffb472cfe1274357cd5df02ea2b12a.png" alt="प्रोफ़ाइल फ़ोटो" />
+            <div>
+              <button type="button" class="js-change-photo" style="border:none;background:transparent;padding:0;color:var(--primary);font-family:var(--font-sans);font-size:15px;font-weight:700;cursor:pointer;display:block;">फोटो बदलें</button>
+              <button type="button" class="js-remove-photo" style="border:none;background:transparent;padding:0;color:var(--muted);font-family:var(--font-sans);font-size:14px;cursor:pointer;">तस्वीर हटाएँ</button>
+            </div>
+          </div>
+
+          <form class="js-profile-form">
+            <label class="auth-label" for="prof-name">आपका नाम</label>
+            <input id="prof-name" class="account-field-input js-prof-name" type="text" placeholder="आपका पूरा नाम" value="कुलदीप कुमार" />
+
+            <label class="auth-label" for="prof-phone">मोबाइल नंबर</label>
+            <div class="phone-input-group" style="margin-bottom:16px;">
+              <button type="button" class="country-code-select js-country-toggle">
+                <img src="./assets/91c1eb8a52f592b54fe522fe7222303e0173a18d.png" alt="IN" width="22" height="22" />
+                <span class="js-country-code">+91</span>
+                <img src="./assets/94154fd6608b3bcdf3954b3a41e448e2187d2af7.svg" alt="" width="14" height="14" />
+              </button>
+              <input id="prof-phone" class="js-prof-phone" type="tel" placeholder="+91 मोबाइल नंबर" value="78454 58874" />
+            </div>
+
+            <label class="auth-label">लिंग</label>
+            <div class="gender-pills-row js-gender-group">
+              <button type="button" class="gender-pill is-active" data-gender="पुरुष">पुरुष</button>
+              <button type="button" class="gender-pill" data-gender="महिला">महिला</button>
+              <button type="button" class="gender-pill" data-gender="अन्य">अन्य</button>
+            </div>
+
+            <label class="auth-label" for="prof-dob">जन्म तिथि</label>
+            <div class="phone-input-group" style="margin-bottom:20px;">
+              <input id="prof-dob" class="js-prof-dob" type="text" placeholder="MM/DD/YYYY" value="08/15/1995" />
+              <img src="./assets/72b5b94ea16fcd3f1d01d6f078f35dc40f3cf118.svg" alt="" width="20" height="20" />
+            </div>
+
+            <div class="account-form-actions">
+              <button type="reset" class="btn-secondary-pill">रद्द करें</button>
+              <button type="submit" class="auth-submit-btn" style="height:46px;">सेव करें</button>
+            </div>
+          </form>
+
+          <div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <strong style="font-size:15px;color:var(--text);">अकाउंट हटाएँ</strong>
+              <p style="margin:2px 0 0;font-size:13px;color:var(--muted);">आपका अकाउंट और उससे जुड़ी सारी जानकारी हमेशा के लिए हटा दी जाएगी।</p>
+            </div>
+            <button type="button" class="pill-action-soft js-open-delete-account-modal">अकाउंट हटाएँ</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop js-modal" id="signout-modal" role="dialog" aria-modal="true"><div class="confirm-modal-card"><div class="confirm-icon-circle"><img src="./assets/a2d096c1428a088e0bf9c71b3dc4c50a7a4d2dc8.svg" alt="" width="30" height="30" /></div><h3>साइन आउट करें?</h3><p>आप इस सत्र से बाहर हो जाएँगे और आपको फिर से शुरुआत करनी होगी।</p><div class="confirm-actions-row"><button type="button" class="btn-secondary-pill js-close-modal">रद्द करें</button><a href="./login.html" class="auth-submit-btn" style="text-decoration:none;height:46px;">साइन आउट</a></div></div></div>
+  <div class="modal-backdrop js-modal" id="delete-account-modal" role="dialog" aria-modal="true"><div class="confirm-modal-card"><div class="confirm-icon-circle"><img src="./assets/a2d096c1428a088e0bf9c71b3dc4c50a7a4d2dc8.svg" alt="" width="30" height="30" /></div><h3>अकाउंट हटाएँ?</h3><p>आपका अकाउंट और उससे जुड़ी सारी जानकारी हमेशा के लिए हट जाएगी — प्रोफ़ाइल, सेव की गई ख़बरें, फ़ॉलो किए गए टॉपिक और शहर। इसे वापस नहीं लाया जा सकता।</p><div class="confirm-actions-row"><button type="button" class="btn-secondary-pill js-confirm-delete-account">अकाउंट हटाएँ</button><button type="button" class="auth-submit-btn js-close-modal" style="height:46px;">वापस जाएँ</button></div></div></div>
+
+  <footer class="minimal-footer">
+    <div class="container minimal-footer-inner">
+      <span>Copyright © 2026 Patrika Group. All Rights Reserved.</span>
+      <nav class="minimal-footer-links" aria-label="फुटर लिंक">
+        <a href="./profile.html">Privacy Policy</a>
+        <a href="./index.html">About Us</a>
+        <a href="./pricing.html">Terms and Conditions</a>
+        <a href="./pricing.html#faq">Refund Policy</a>
+        <a href="./profile.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true"><div class="modal-panel search-modal-panel"><div class="modal-header"><h3 class="modal-title">खबरें खोजें</h3><button type="button" class="icon-btn js-close-modal">✕</button></div><div class="modal-body"><form class="search-modal-bar js-search-form" action="./search.html" method="get"><input type="text" name="q" class="js-search-input" placeholder="यहाँ लिखें..." /><button type="submit" class="btn-primary-pill">खोजें</button></form></div></div></div>
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true"></div>
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

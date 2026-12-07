@@ -1,0 +1,2236 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>पत्रिका — ताज़ा हिन्दी ख़बरें, ब्रेकिंग न्यूज़ और ई-पेपर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <p class="topbar-date">21 अक्टूबर 2026, बुधवार</p>
+        <div class="topbar-links">
+          <a href="./app-download.html" class="topbar-link">
+            <img src="./assets/310e66e207b8ca0ab31a3a38e75c4d31e00151cc.svg" alt="" width="18" height="18" />
+            <span>डाउनलोड ऎप</span>
+          </a>
+          <a href="./shorts.html" class="topbar-link">
+            <img src="./assets/0019c44cc669141c192ed5ba6e593fcf97e3eff9.svg" alt="" width="18" height="18" />
+            <span>शॉर्ट वीडियो</span>
+          </a>
+          <a href="./epaper.html" class="topbar-link js-open-epaper">
+            <img src="./assets/455cf43be2816f1bb6a4cc28299c6588e6dd8b5f.svg" alt="" width="18" height="18" />
+            <span>ई-पेपर</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="container navbar-inner">
+        <div class="navbar-left">
+          <a href="#top" class="brand-logo" aria-label="पत्रिका होम">
+            <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+          </a>
+
+          <nav class="nav-pills" aria-label="मुख्य नेविगेशन">
+            <a href="./index.html" class="nav-pill is-active">ताज़ा ख़बर</a>
+            <a href="./state.html" class="nav-pill">
+              <img class="nav-pill-icon" src="./assets/08da05a0a65b8ebbc8be34cf54915028e4d5817c.svg" alt="" width="14" height="15" />
+              राज्य
+            </a>
+            <a href="./topic.html" class="nav-pill nav-pill--avatar">
+              <img class="nav-pill-avatar" src="./assets/011e43884b08e3ff55fabd21b9a494c7034dd03d.png" alt="CJP" width="24" height="24" />
+              CJP
+            </a>
+            <a href="./topic.html?topic=CEE" class="nav-pill nav-pill--avatar">
+              <img class="nav-pill-avatar" src="./assets/5b5ea097b7f82d24af6a2f2631698b4755cf2b75.png" alt="CEE" width="24" height="24" />
+              CEE
+            </a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="./category.html" class="nav-pill">राष्ट्रीय</a>
+            <a href="#cat-world" class="nav-pill">विश्व</a>
+            <a href="#cat-business" class="nav-pill">बिजनेस</a>
+            <a href="#cat-sports" class="nav-pill">खेल</a>
+            <a href="#cat-entertainment" class="nav-pill">मनोरंजन</a>
+            <a href="#cat-health" class="nav-pill">स्वास्थ्य</a>
+            <div class="nav-more-wrap">
+              <button type="button" class="nav-pill js-more-toggle" aria-expanded="false" aria-haspopup="true">
+                और
+                <img class="nav-pill-chevron" src="./assets/60af8573aff238f7f02370a3b807d8ac608eee5b.svg" alt="" width="16" height="16" />
+              </button>
+              <div class="nav-dropdown js-more-menu" role="menu">
+                <a href="./live.html">लाइव ब्लॉग</a>
+                <a href="./article.html">विशेष लेख</a>
+                <a href="./article.html?tab=summary">ऐसे समझो (10 बिंदु)</a>
+                <a href="./shorts.html">शॉर्ट वीडियो</a>
+                <a href="./authors.html">पत्रिका लेखक</a>
+                <a href="./epaper.html">ई-पेपर</a>
+                <a href="./epaper-cities.html">ई-पेपर शहर चुनें</a>
+                <a href="./pricing.html">पत्रिका+ प्लान</a>
+                <a href="./app-download.html">ऐप डाउनलोड करें</a>
+                <a href="./profile.html">मेरी प्रोफ़ाइल</a>
+                <a href="./saved.html">सेव्ड लिंक्स</a>
+                <a href="./index.html#rashifal">राशिफल</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="navbar-actions">
+          <button type="button" class="icon-btn js-open-search" aria-label="खबरें खोजें">
+            <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+          </button>
+          <button type="button" class="btn-primary-pill js-open-login">
+            <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="20" height="20" />
+            <span>लॉगिन करे</span>
+          </button>
+          <button type="button" class="mobile-menu-btn js-mobile-toggle" aria-label="मेनू खोलें" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-drawer js-mobile-drawer">
+      <div class="mobile-drawer-grid">
+        <a href="./index.html" class="mobile-drawer-link is-active">ताज़ा ख़बर</a>
+        <a href="./state.html" class="mobile-drawer-link">राज्य</a>
+        <a href="./category.html" class="mobile-drawer-link">राष्ट्रीय</a>
+        <a href="./article.html" class="mobile-drawer-link">विशेष लेख</a>
+        <a href="./topic.html" class="mobile-drawer-link">CJP</a>
+        <a href="./topic.html?topic=CEE" class="mobile-drawer-link">CEE</a>
+        <a href="#cat-world" class="mobile-drawer-link">विश्व</a>
+        <a href="#cat-business" class="mobile-drawer-link">बिजनेस</a>
+        <a href="#cat-sports" class="mobile-drawer-link">खेल</a>
+        <a href="#cat-entertainment" class="mobile-drawer-link">मनोरंजन</a>
+        <a href="#cat-health" class="mobile-drawer-link">स्वास्थ्य</a>
+        <a href="#rashifal" class="mobile-drawer-link">राशिफल</a>
+        <a href="#opinion" class="mobile-drawer-link">ओपिनियन</a>
+        <a href="#cat-religion" class="mobile-drawer-link">धर्म/ज्योतिष</a>
+        <a href="#cat-education" class="mobile-drawer-link">एजुकेशन</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== BREAKING HERO ==================== -->
+    <section class="breaking-section">
+      <div class="container">
+        <div class="breaking-header">
+          <span class="breaking-badge">
+            <span class="breaking-dot" aria-hidden="true"></span>
+            BREAKING
+          </span>
+          <h1 class="section-heading">ब्रेकिंग न्यूज़</h1>
+        </div>
+
+        <article class="hero-card js-article-trigger"
+          data-category="राष्ट्रीय"
+          data-time="अभी-अभी"
+          data-image="./assets/01a96fc7528685177c18403244b1df15066af62f.png"
+          data-title="देशभर में आज से बड़ा बदलाव, जानिए आपकी जेब पर क्या पड़ेगा असर"
+          data-summary="पूरे मामले की ताज़ा जानकारी, विशेषज्ञों की राय और अब तक की हर अपडेट, सबसे पहले पत्रिका पर।">
+          <div class="hero-card-body">
+            <div class="hero-card-copy">
+              <span class="tag-soft">राष्ट्रीय</span>
+              <h2 class="hero-title">देशभर में आज से बड़ा बदलाव, जानिए आपकी जेब पर क्या पड़ेगा असर</h2>
+              <p class="hero-subtitle">पूरे मामले की ताज़ा जानकारी, विशेषज्ञों की राय और अब तक की हर अपडेट, सबसे पहले पत्रिका पर।</p>
+            </div>
+            <button type="button" class="btn-primary-pill">पूरी खबर पढ़ें</button>
+          </div>
+          <div class="hero-card-media">
+            <img src="./assets/01a96fc7528685177c18403244b1df15066af62f.png" alt="देशभर में आज से बड़ा बदलाव" />
+          </div>
+        </article>
+
+        <div class="numbered-grid">
+          <article class="numbered-card js-article-trigger"
+            data-category="राष्ट्रीय"
+            data-time="10 मिनट पहले"
+            data-image="./assets/778be7a16139bc13906ce944b196248babc4a279.png"
+            data-title="प्रदेश के कई जिलों में बदला मौसम का मिजाज, अलर्ट जारी"
+            data-summary="मौसम विभाग ने तेज हवाओं और हल्की से मध्यम बारिश के मद्देनज़र कई जिलों के लिए सतर्कता अलर्ट जारी किया है।">
+            <span class="numbered-index">01</span>
+            <div>
+              <p class="numbered-meta">राष्ट्रीय</p>
+              <h3 class="numbered-title">प्रदेश के कई जिलों में बदला मौसम का मिजाज, अलर्ट जारी</h3>
+            </div>
+          </article>
+
+          <article class="numbered-card js-article-trigger"
+            data-category="राष्ट्रीय"
+            data-time="14 मिनट पहले"
+            data-image="./assets/43b5d6061dc7acb4c00b27f9babd561bc8a15910.png"
+            data-title="बाज़ार में हलचल: निवेशकों की नज़र आज के बड़े फैसलों पर"
+            data-summary="प्रमुख सूचकांकों में शुरुआती कारोबार के दौरान उतार-चढ़ाव देखा गया; बैंकिंग और ऑटो सेक्टर फोकस में हैं।">
+            <span class="numbered-index">02</span>
+            <div>
+              <p class="numbered-meta">राष्ट्रीय</p>
+              <h3 class="numbered-title">बाज़ार में हलचल: निवेशकों की नज़र आज के बड़े फैसलों पर</h3>
+            </div>
+          </article>
+
+          <article class="numbered-card js-article-trigger"
+            data-category="राष्ट्रीय"
+            data-time="18 मिनट पहले"
+            data-image="./assets/bd7cae770f5cf4ee149ee61188290649e5ca270e.png"
+            data-title="रोमांचक मुकाबले में आखिरी ओवर तक चली जीत-हार की जंग"
+            data-summary="आखिरी छह गेंदों पर बने रोमांचक समीकरण ने दर्शकों की धड़कनें बढ़ा दीं और मैच अंतिम गेंद तक पहुंचा।">
+            <span class="numbered-index">03</span>
+            <div>
+              <p class="numbered-meta">राष्ट्रीय</p>
+              <h3 class="numbered-title">रोमांचक मुकाबले में आखिरी ओवर तक चली जीत-हार की जंग</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERBOARD AD 1 ==================== -->
+    <div class="ad-strip">
+      <div class="ad-leaderboard">
+        <span class="ad-vertical-label">Advertisement</span>
+        <img src="./assets/7dcda679660921cdfc00925310d9e3565432b547.png" alt="Advertisement" width="728" height="90" />
+      </div>
+    </div>
+
+    <!-- ==================== TOP STORIES + SIDEBAR ==================== -->
+    <section id="top-stories" class="top-stories-section">
+      <div class="container">
+        <div class="main-sidebar-grid">
+          <div class="main-col">
+            <div class="lead-cluster">
+              <article class="card-big js-article-trigger"
+                data-category="राष्ट्रीय"
+                data-time="8 मिनट पहले"
+                data-image="./assets/aa146e46435622f590e23409041467f25d6f793f.png"
+                data-title="राहुल गांधी ने शुरू किया ‘सत्याग्रह’ अभियान, बोले- अपनी लड़ाई की कहानी बताइए, हम एक साथ खड़े होंगे"
+                data-summary="नई गलियारा योजना राज्यों के माल नेटवर्क के लिए क्या बदलती है और रोलआउट कैसे होगा — एक नज़र।">
+                <img class="card-big-img" src="./assets/aa146e46435622f590e23409041467f25d6f793f.png" alt="राहुल गांधी ने शुरू किया सत्याग्रह अभियान" />
+                <div class="card-big-scrim"></div>
+                <div class="card-big-content">
+                  <div class="meta-line">
+                    <span class="meta-cat--gold">राष्ट्रीय</span>
+                    <span class="meta-dot meta-time--light">•</span>
+                    <span class="meta-time--light">8 मिनट पहले</span>
+                  </div>
+                  <h2 class="card-big-title">राहुल गांधी ने शुरू किया ‘सत्याग्रह’ अभियान, बोले- अपनी लड़ाई की कहानी बताइए, हम एक साथ खड़े होंगे</h2>
+                  <p class="card-big-desc">नई गलियारा योजना राज्यों के माल नेटवर्क के लिए क्या बदलती है और रोलआउट कैसे होगा — एक नज़र।</p>
+                </div>
+              </article>
+
+              <div class="stack-two">
+                <article class="overlay-mini-card js-article-trigger"
+                  data-category="बिज़नेस"
+                  data-time="10 मिनट पहले"
+                  data-image="./assets/3ca25e14c32ec118dff2c1a5c53674da083b7b59.png"
+                  data-title="Post Office SCSS: सामान्य लोग भी उठा सकते हैं सीनियर सिटीजन सेविंग स्कीम का फायदा, हर 3 महीने में मिलेगी इनकम"
+                  data-summary="पोस्ट ऑफिस की इस बचत योजना के नियम, ब्याज दर और तिमाही भुगतान प्रक्रिया की पूरी जानकारी।">
+                  <img src="./assets/3ca25e14c32ec118dff2c1a5c53674da083b7b59.png" alt="Post Office SCSS" />
+                  <p>Post Office SCSS: सामान्य लोग भी उठा सकते हैं सीनियर सिटीजन सेविंग स्कीम का फायदा, हर 3 महीने में मिलेगी इनकम</p>
+                </article>
+
+                <article class="overlay-mini-card js-article-trigger"
+                  data-category="खेल"
+                  data-time="12 मिनट पहले"
+                  data-image="./assets/bd7cae770f5cf4ee149ee61188290649e5ca270e.png"
+                  data-title="India A vs Nepal: भारत-ए को लगा बड़ा झटका, अभिषेक शर्मा के बाद वैभव सूर्यवंशी भी सस्ते में आउट"
+                  data-summary="मुकाबले में शुरुआती विकेट गिरने के बाद भारतीय मध्यक्रम पर दबाव बढ़ गया है।">
+                  <img src="./assets/bd7cae770f5cf4ee149ee61188290649e5ca270e.png" alt="India A vs Nepal" />
+                  <p>India A vs Nepal: भारत-ए को लगा बड़ा झटका, अभिषेक शर्मा के बाद वैभव सूर्यवंशी भी सस्ते में आउट</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="small-grid-2x2">
+              <article class="card-small js-article-trigger"
+                data-category="राष्ट्रीय"
+                data-time="12 मिनट पहले"
+                data-image="./assets/9f0bc7dc7cb2c012380012829b16a2b1c7a06e8c.png"
+                data-title="सीएम योगी आदित्यनाथ की मां के निधन पर PM ने फोन पर की बात, अमित शाह, नितिन नवीन ने भी शेयर किया भावुक पोस्ट"
+                data-summary="प्रधानमंत्री सहित अनेक वरिष्ठ नेताओं ने शोक संवेदना व्यक्त की।">
+                <img class="card-small-thumb" src="./assets/9f0bc7dc7cb2c012380012829b16a2b1c7a06e8c.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">राष्ट्रीय</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">सीएम योगी आदित्यनाथ की मां के निधन पर PM ने फोन पर की बात, अमित शाह, नितिन नवीन ने भी शेयर किया भावुक पोस्ट</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="मनोरंजन"
+                data-time="12 मिनट पहले"
+                data-image="./assets/96362096af3b2b0336e00bf6521c49bfe656c93c.png"
+                data-title="‘तुम्हें दिलीप पसंद नहीं हैं ना?’ फराह खान ने साइरस ब्रोचा को दिलाई पुरानी बात याद, अब कुक के पैर छूकर मांगी माफी!"
+                data-summary="वायरल वीडियो में फराह खान का मज़ेदार अंदाज़ दर्शकों को खूब पसंद आ रहा है।">
+                <img class="card-small-thumb" src="./assets/96362096af3b2b0336e00bf6521c49bfe656c93c.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मनोरंजन</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">‘तुम्हें दिलीप पसंद नहीं हैं ना?’ फराह खान ने साइरस ब्रोचा को दिलाई पुरानी बात याद, अब कुक के पैर छूकर मांगी माफी!</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="हेल्थ"
+                data-time="12 मिनट पहले"
+                data-image="./assets/1a7f883570e3be166d63a6d12e4cb1f08195d990.png"
+                data-title="एक दाई की सीख से शुरू हुई थी कंगारू मदर केयर, जानिए अब कैसे बचाती है नवजात की जान"
+                data-summary="प्रीमैच्योर शिशुओं के लिए कंगारू मदर केयर दुनिया भर में जीवनरक्षक तकनीक मानी जाती है।">
+                <img class="card-small-thumb" src="./assets/1a7f883570e3be166d63a6d12e4cb1f08195d990.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">हेल्थ</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">एक दाई की सीख से शुरू हुई थी कंगारू मदर केयर, जानिए अब कैसे बचाती है नवजात की जान</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="बिजनेस"
+                data-time="12 मिनट पहले"
+                data-image="./assets/43b5d6061dc7acb4c00b27f9babd561bc8a15910.png"
+                data-title="Gold Silver Price Today: सोने में आज जबरदस्त गिरावट, चांदी 1 ही दिन में 10,000 रुपये फिसली, जानिए आपके शहर में क्या रह गए भाव"
+                data-summary="सर्राफा बाजार में आज की ताज़ा कीमतें और निवेशकों के लिए अहम संकेत।">
+                <img class="card-small-thumb" src="./assets/43b5d6061dc7acb4c00b27f9babd561bc8a15910.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">बिजनेस</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Gold Silver Price Today: सोने में आज जबरदस्त गिरावट, चांदी 1 ही दिन में 10,000 रुपये फिसली, जानिए आपके शहर में क्या रह गए भाव</h3>
+                </div>
+              </article>
+            </div>
+
+            <!-- Live Update Banner -->
+            <div class="live-banner">
+              <div class="live-banner-bg">
+                <img src="./assets/778be7a16139bc13906ce944b196248babc4a279.png" alt="" />
+              </div>
+
+              <div class="live-banner-left">
+                <span class="live-pill">
+                  <img src="./assets/ae1a194871462078c699a185aa4971348cdb46c7.svg" alt="" width="10" height="10" />
+                  लाइव अपडेट
+                </span>
+                <h2 class="live-banner-title">मंत्रिमंडल विस्तार अपडेट: PM ने बुनियादी ढाँचा रोलआउट पर बैठक की</h2>
+              </div>
+
+              <div class="live-timeline-card">
+                <p class="live-timeline-heading">अब तक</p>
+                <div class="live-timeline-list">
+                  <span class="live-timeline-line" aria-hidden="true"></span>
+                  <div class="live-timeline-item js-article-trigger"
+                    data-category="लाइव अपडेट"
+                    data-time="32 मिनट पहले"
+                    data-image="./assets/778be7a16139bc13906ce944b196248babc4a279.png"
+                    data-title="नई राजमार्ग योजना को मंत्रिमंडल बैठक में मंज़ूरी, निर्माण की तैयारी जारी"
+                    data-summary="बुनियादी ढाँचा रोलआउट के तहत नए एक्सप्रेसवे और राजमार्ग परियोजनाओं को तेज़ी से आगे बढ़ाने का निर्णय लिया गया।">
+                    <img src="./assets/eacfb4da205e017e0ede471579194ce9604c04e9.svg" alt="" width="12" height="20" />
+                    <div>
+                      <p class="live-timeline-time">32 मिनट पहले</p>
+                      <p class="live-timeline-text">नई राजमार्ग योजना को मंत्रिमंडल बैठक में मंज़ूरी, निर्माण की तैयारी जारी</p>
+                    </div>
+                  </div>
+                  <div class="live-timeline-item js-article-trigger"
+                    data-category="लाइव अपडेट"
+                    data-time="38 मिनट पहले"
+                    data-image="./assets/778be7a16139bc13906ce944b196248babc4a279.png"
+                    data-title="प्रधानमंत्री ने राज्यों के साथ बातचीत की, विपक्ष ने सवाल उठाए।"
+                    data-summary="राज्यों के मुख्यमंत्रियों के साथ समीक्षा बैठक के बाद विभिन्न दलों की प्रतिक्रियाएं सामने आईं।">
+                    <img src="./assets/eacfb4da205e017e0ede471579194ce9604c04e9.svg" alt="" width="12" height="20" />
+                    <div>
+                      <p class="live-timeline-time">38 मिनट पहले</p>
+                      <p class="live-timeline-text">प्रधानमंत्री ने राज्यों के साथ बातचीत की, विपक्ष ने सवाल उठाए।</p>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="link-more link-more--center js-article-trigger"
+                  data-category="लाइव कवरेज"
+                  data-time="लाइव"
+                  data-image="./assets/778be7a16139bc13906ce944b196248babc4a279.png"
+                  data-title="मंत्रिमंडल विस्तार अपडेट: PM ने बुनियादी ढाँचा रोलआउट पर बैठक की"
+                  data-summary="32 मिनट पहले: नई राजमार्ग योजना को मंत्रिमंडल बैठक में मंज़ूरी। 38 मिनट पहले: प्रधानमंत्री ने राज्यों के साथ बातचीत की।">
+                  पूरा लाइव कवरेज पढ़ें
+                  <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="sidebar-col">
+            <div class="ad-mrec-box">
+              <p class="ad-mrec-label">Advertisement</p>
+              <img src="./assets/547088a9d2abdb871278e7653a54d60dd21ad38e.png" alt="Advertisement" width="300" height="250" />
+            </div>
+
+            <div>
+              <div class="taza-header">
+                <h2 class="taza-title">ताज़ा ख़बरें</h2>
+                <a href="./category.html" class="link-more link-more--sm">
+                  सभी देखें
+                  <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+                </a>
+              </div>
+
+              <div class="taza-list">
+                <article class="taza-item js-article-trigger"
+                  data-category="बॉलीवुड"
+                  data-time="6 मिनट पहले"
+                  data-image="./assets/96362096af3b2b0336e00bf6521c49bfe656c93c.png"
+                  data-title="‘पुरानी बात’: इंडियन आइडल को लेकर अमित सना ने अभिजीत सावंत के साथ ‘प्रतिद्वंद्विता’ पर तोड़ी चुप्पी"
+                  data-summary="इंडियन आइडल के पुराने दिनों को याद करते हुए अमित सना ने साफ़ की अपनी बात।">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">बॉलीवुड</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">6 मिनट पहले</span>
+                  </div>
+                  <h3 class="taza-item-title">‘पुरानी बात’: इंडियन आइडल को लेकर अमित सना ने अभिजीत सावंत के साथ ‘प्रतिद्वंद्विता’ पर तोड़ी चुप्पी</h3>
+                </article>
+
+                <article class="taza-item js-article-trigger"
+                  data-category="राष्ट्रीय"
+                  data-time="8 मिनट पहले"
+                  data-image="./assets/778be7a16139bc13906ce944b196248babc4a279.png"
+                  data-title="मौसम विभाग का भारी बारिश अलर्ट: कर्नाटक, केरल, तमिलनाडु और तेलंगाना में 22 अक्टूबर तक बरसात के आसार"
+                  data-summary="दक्षिण भारत के तटीय और आंतरिक जिलों में भारी बारिश की चेतावनी।">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">राष्ट्रीय</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">8 मिनट पहले</span>
+                  </div>
+                  <h3 class="taza-item-title">मौसम विभाग का भारी बारिश अलर्ट: कर्नाटक, केरल, तमिलनाडु और तेलंगाना में 22 अक्टूबर तक बरसात के आसार</h3>
+                </article>
+
+                <article class="taza-item js-article-trigger"
+                  data-category="कानून"
+                  data-time="9 मिनट पहले"
+                  data-image="./assets/e5b7c47fcca5ce1f424837db3dbe4b51a809b446.png"
+                  data-title="एयरलाइन ने कोविड यात्रा पाबंदियाँ ‘साफ़ नहीं कीं’, यूके की फ़्लाइट छोड़ने वाले यात्री को मिला 50,000 रुपये का हर्जाना"
+                  data-summary="उपभोक्ता आयोग ने यात्री के पक्ष में फैसला सुनाते हुए मुआवजा देने का आदेश दिया।">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">कानून</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">9 मिनट पहले</span>
+                  </div>
+                  <h3 class="taza-item-title">एयरलाइन ने कोविड यात्रा पाबंदियाँ ‘साफ़ नहीं कीं’, यूके की फ़्लाइट छोड़ने वाले यात्री को मिला 50,000 रुपये का हर्जाना</h3>
+                </article>
+
+                <article class="taza-item js-article-trigger"
+                  data-category="मुंबई"
+                  data-time="12 मिनट पहले"
+                  data-image="./assets/a775aa481fa8ac59ba7214cd5ec500aaa750ebe6.png"
+                  data-title="तिरंगा रैली को लेकर आज़ाद मैदान पर 500 पुलिसकर्मी तैनात, भारी भीड़ जुटने की उम्मीद"
+                  data-summary="यातायात व्यवस्था और सुरक्षा के मद्देनज़र मुंबई पुलिस ने कड़े इंतज़ाम किए हैं।">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मुंबई</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="taza-item-title">तिरंगा रैली को लेकर आज़ाद मैदान पर 500 पुलिसकर्मी तैनात, भारी भीड़ जुटने की उम्मीद</h3>
+                </article>
+
+                <article class="taza-item js-article-trigger"
+                  data-category="बॉलीवुड"
+                  data-time="6 मिनट पहले"
+                  data-image="./assets/96362096af3b2b0336e00bf6521c49bfe656c93c.png"
+                  data-title="‘पुरानी बात’: इंडियन आइडल को लेकर अमित सना ने अभिजीत सावंत के साथ ‘प्रतिद्वंद्विता’ पर तोड़ी चुप्पी"
+                  data-summary="संगीत जगत के पुराने साथियों के बीच अब सभी गिले-शिकवे दूर हो चुके हैं।">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">बॉलीवुड</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">6 मिनट पहले</span>
+                  </div>
+                  <h3 class="taza-item-title">‘पुरानी बात’: इंडियन आइडल को लेकर अमित सना ने अभिजीत सावंत के साथ ‘प्रतिद्वंद्विता’ पर तोड़ी चुप्पी</h3>
+                </article>
+
+                <article class="taza-item js-article-trigger"
+                  data-category="राष्ट्रीय"
+                  data-time="8 मिनट पहले"
+                  data-image="./assets/778be7a16139bc13906ce944b196248babc4a279.png"
+                  data-title="मौसम विभाग का भारी बारिश अलर्ट: कर्नाटक, केरल, तमिलनाडु और तेलंगाना में 22 अक्टूबर तक बरसात के आसार"
+                  data-summary="निचले इलाकों में जलभराव से बचाव के लिए प्रशासन अलर्ट मोड पर है।">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">राष्ट्रीय</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">8 मिनट पहले</span>
+                  </div>
+                  <h3 class="taza-item-title">मौसम विभाग का भारी बारिश अलर्ट: कर्नाटक, केरल, तमिलनाडु और तेलंगाना में 22 अक्टूबर तक बरसात के आसार</h3>
+                </article>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRENDING NEWS (DARK) ==================== -->
+    <section id="trending" class="trending-section">
+      <div class="trending-bg-blur">
+        <img src="./assets/d82c81a28a0e89a4f567806b0a15163cf11d14ed.png" alt="" />
+      </div>
+      <div class="container trending-inner">
+        <div>
+          <h2 class="section-heading--white" style="margin-bottom: 12px;">ट्रेंडिंग न्यूज़</h2>
+          <div class="tab-row js-tab-group" data-target="trending-grid">
+            <button type="button" class="tab-pill tab-pill--dark is-active">लाइफस्टाइल</button>
+            <button type="button" class="tab-pill tab-pill--dark">अपराध</button>
+            <button type="button" class="tab-pill tab-pill--dark">न्यायालय</button>
+            <button type="button" class="tab-pill tab-pill--dark">चुनाव</button>
+            <button type="button" class="tab-pill tab-pill--dark">शहर</button>
+          </div>
+        </div>
+
+        <div id="trending-grid" class="split-feature-grid">
+          <article class="card-big js-article-trigger"
+            data-category="लाइफस्टाइल"
+            data-time="8 मिनट पहले"
+            data-image="./assets/d82c81a28a0e89a4f567806b0a15163cf11d14ed.png"
+            data-title="अनंत अंबानी वेडिंग के जाह्नवी से आलिया तक के इन सेलिब्रिटी मेकअप लुक्स से लें Wedding Guest Makeup के लिए इंस्पिरेशन"
+            data-summary="शादी में वेडिंग गेस्ट बनकर जा रही हैं और मेकअप को लेकर कंफ्यूज हैं? तो सेलिब्रिटी जैसा ग्लैमरस लुक पाने के लिए जान्हवी कपूर से लेकर आलिया भट्ट तक के मेकअप लुक्स से इंस्पिरेशन लेकर तैयार हो सकती हैं।">
+            <img class="card-big-img" src="./assets/d82c81a28a0e89a4f567806b0a15163cf11d14ed.png" alt="सेलिब्रिटी मेकअप लुक्स" />
+            <div class="card-big-scrim"></div>
+            <div class="card-big-content">
+              <div class="meta-line">
+                <span class="meta-cat--gold">लाइफस्टाइल</span>
+                <span class="meta-dot meta-time--light">•</span>
+                <span class="meta-time--light">8 मिनट पहले</span>
+              </div>
+              <h3 class="card-big-title">अनंत अंबानी वेडिंग के जाह्नवी से आलिया तक के इन सेलिब्रिटी मेकअप लुक्स से लें Wedding Guest Makeup के लिए इंस्पिरेशन</h3>
+              <p class="card-big-desc">शादी में वेडिंग गेस्ट बनकर जा रही हैं और मेकअप को लेकर कंफ्यूज हैं? तो सेलिब्रिटी जैसा ग्लैमरस लुक पाने के लिए जान्हवी कपूर से लेकर आलिया भट्ट तक के मेकअप लुक्स से इंस्पिरेशन लेकर तैयार हो सकती हैं।</p>
+            </div>
+          </article>
+
+          <div class="small-stack small-stack--tall">
+            <article class="card-small js-article-trigger"
+              data-category="लाइफस्टाइल"
+              data-time="12 मिनट पहले"
+              data-image="./assets/279f077733926acafe9a645c3c946ad70a1ba3e6.png"
+              data-title="आंवले से सिर्फ अचार ही नहीं, बनाएं चटनी से लेकर कैंडी तक 5 स्वादिष्ट डिशेज"
+              data-summary="सर्दियों में सेहत और स्वाद दोनों के लिए आंवले की ये आसान रेसिपीज़ घर पर ज़रूर ट्राई करें।">
+              <img class="card-small-thumb" src="./assets/279f077733926acafe9a645c3c946ad70a1ba3e6.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">लाइफस्टाइल</span>
+                  <span class="meta-dot meta-time--darkmuted">•</span>
+                  <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title card-small-title--light">आंवले से सिर्फ अचार ही नहीं, बनाएं चटनी से लेकर कैंडी तक 5 स्वादिष्ट डिशेज</h3>
+              </div>
+            </article>
+
+            <article class="card-small js-article-trigger"
+              data-category="लाइफस्टाइल"
+              data-time="12 मिनट पहले"
+              data-image="./assets/9fafab387a9ea1390c889195db4f6e8c57ab0316.png"
+              data-title="पहले कंडीशनर फिर शैंपू! बाल धोने का ये नया तरीका क्या दे सकता है घना और वॉल्यूमफुल लुक"
+              data-summary="रिवर्स वॉशिंग तकनीक कैसे बालों को हल्का और बाउंसी बनाती है, जानिए विशेषज्ञ की राय।">
+              <img class="card-small-thumb" src="./assets/9fafab387a9ea1390c889195db4f6e8c57ab0316.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">लाइफस्टाइल</span>
+                  <span class="meta-dot meta-time--darkmuted">•</span>
+                  <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title card-small-title--light">पहले कंडीशनर फिर शैंपू! बाल धोने का ये नया तरीका क्या दे सकता है घना और वॉल्यूमफुल लुक</h3>
+              </div>
+            </article>
+
+            <article class="card-small js-article-trigger"
+              data-category="लाइफस्टाइल"
+              data-time="12 मिनट पहले"
+              data-image="./assets/b38a9eec7ccdc458b397c51ef3efbdbc7b7a8965.png"
+              data-title="स्वेटर और जैकेट से आ रही बदबू? विंटर कपड़ों की देखभाल के लिए अपनाएं ये टिप्स, लंबे समय तक रहेंगे नए जैसे"
+              data-summary="ऊनी कपड़ों की ताज़गी बनाए रखने के आसान घरेलू तरीके।">
+              <img class="card-small-thumb" src="./assets/b38a9eec7ccdc458b397c51ef3efbdbc7b7a8965.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">लाइफस्टाइल</span>
+                  <span class="meta-dot meta-time--darkmuted">•</span>
+                  <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title card-small-title--light">स्वेटर और जैकेट से आ रही बदबू? विंटर कपड़ों की देखभाल के लिए अपनाएं ये टिप्स, लंबे समय तक रहेंगे नए जैसे</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECOND FEATURE BAND ==================== -->
+    <section class="feature-band">
+      <div class="container">
+        <div class="split-feature-grid">
+          <article class="card-big js-article-trigger"
+            data-category="राष्ट्रीय"
+            data-time="8 मिनट पहले"
+            data-image="./assets/f2eaaa35dfd839cc0d1dc915229e4a69efabf26f.png"
+            data-title="Punjab Election 2027: अमेठी के सांसद किशोरी लाल शर्मा को पंजाब में मिली बड़ी जिम्मेदारी, कांग्रेस के इस फैसले के क्या हैं राजनीतिक मायने?"
+            data-summary="पंजाब विधानसभा चुनाव 2027 की तैयारी में कांग्रेस ने 42 सदस्यीय प्रदेश चुनाव समिति का गठन किया है। अमेठी सांसद किशोरी लाल शर्मा को इसमें शामिल करने के पीछे क्या है कांग्रेस की रणनीति और इसके सियासी मायने? जानिए पूरी खबर।">
+            <img class="card-big-img" src="./assets/f2eaaa35dfd839cc0d1dc915229e4a69efabf26f.png" alt="Punjab Election 2027" />
+            <div class="card-big-scrim"></div>
+            <div class="card-big-content">
+              <div class="meta-line">
+                <span class="meta-cat--gold">राष्ट्रीय</span>
+                <span class="meta-dot meta-time--light">•</span>
+                <span class="meta-time--light">8 मिनट पहले</span>
+              </div>
+              <h2 class="card-big-title">Punjab Election 2027: अमेठी के सांसद किशोरी लाल शर्मा को पंजाब में मिली बड़ी जिम्मेदारी, कांग्रेस के इस फैसले के क्या हैं राजनीतिक मायने?</h2>
+              <p class="card-big-desc">पंजाब विधानसभा चुनाव 2027 की तैयारी में कांग्रेस ने 42 सदस्यीय प्रदेश चुनाव समिति का गठन किया है। अमेठी सांसद किशोरी लाल शर्मा को इसमें शामिल करने के पीछे क्या है कांग्रेस की रणनीति और इसके सियासी मायने? जानिए पूरी खबर।</p>
+            </div>
+          </article>
+
+          <div class="small-stack small-stack--tall">
+            <article class="card-small js-article-trigger"
+              data-category="राष्ट्रीय"
+              data-time="12 मिनट पहले"
+              data-image="./assets/d8a7150dd585a054174faf6e7daeac0626482044.png"
+              data-title="बर्ड फ्लू पर भारत का स्वदेशी वार: शिवराज सिंह चौहान ने भोपाल में लॉन्च की पहली स्वदेशी H5N1 वैक्सीन"
+              data-summary="पोल्ट्री क्षेत्र की सुरक्षा के लिए देश में विकसित स्वदेशी टीका उपलब्ध हो गया है।">
+              <img class="card-small-thumb" src="./assets/d8a7150dd585a054174faf6e7daeac0626482044.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">राष्ट्रीय</span>
+                  <span class="meta-dot meta-time--muted">•</span>
+                  <span class="meta-time--muted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title">बर्ड फ्लू पर भारत का स्वदेशी वार: शिवराज सिंह चौहान ने भोपाल में लॉन्च की पहली स्वदेशी H5N1 वैक्सीन</h3>
+              </div>
+            </article>
+
+            <article class="card-small js-article-trigger"
+              data-category="राष्ट्रीय"
+              data-time="12 मिनट पहले"
+              data-image="./assets/6cff0cfac9dfbfeb7119d5488062ae3cbf124a3a.png"
+              data-title="राजस्थान पंचायत चुनाव परिणाम पर अशोक गहलोत का बड़ा बयान, कहा- अब आ चुका है भाजपा के जाने का समय"
+              data-summary="पंचायत चुनाव के नतीजों के बाद प्रदेश की राजनीति में नई हलचल तेज हो गई है।">
+              <img class="card-small-thumb" src="./assets/6cff0cfac9dfbfeb7119d5488062ae3cbf124a3a.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">राष्ट्रीय</span>
+                  <span class="meta-dot meta-time--muted">•</span>
+                  <span class="meta-time--muted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title">राजस्थान पंचायत चुनाव परिणाम पर अशोक गहलोत का बड़ा बयान, कहा- अब आ चुका है भाजपा के जाने का समय</h3>
+              </div>
+            </article>
+
+            <article class="card-small js-article-trigger"
+              data-category="राष्ट्रीय"
+              data-time="12 मिनट पहले"
+              data-image="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png"
+              data-title="‘मूर्ख कह नहीं सकता, समझदारी का अभाव’, निशिकांत दुबे ने साधा राहुल गांधी पर निशाना"
+              data-summary="संसदीय बयानबाज़ी के बीच सत्ता पक्ष और विपक्ष के नेताओं में तीखी नोकझोंक जारी है।">
+              <img class="card-small-thumb" src="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">राष्ट्रीय</span>
+                  <span class="meta-dot meta-time--muted">•</span>
+                  <span class="meta-time--muted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title">‘मूर्ख कह नहीं सकता, समझदारी का अभाव’, निशिकांत दुबे ने साधा राहुल गांधी पर निशाना</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERBOARD AD 2 ==================== -->
+    <div class="ad-strip">
+      <div class="ad-leaderboard">
+        <span class="ad-vertical-label">Advertisement</span>
+        <img src="./assets/7dcda679660921cdfc00925310d9e3565432b547.png" alt="Advertisement" width="728" height="90" />
+      </div>
+    </div>
+
+    <!-- ==================== PERSONALIZED FEED ==================== -->
+    <section id="personalized" class="personalized-section">
+      <div class="container">
+        <div class="gradient-banner-header">
+          <div class="banner-title-group">
+            <div class="banner-icon-box">
+              <img src="./assets/b02c79730398fca982a0dedfd274aa12efcb8d4f.svg" alt="" width="31" height="31" />
+            </div>
+            <h2 class="banner-title-text">Patrika की पर्सनलाइज्ड फीड</h2>
+          </div>
+          <img class="gradient-banner-deco gradient-banner-deco--top" src="./assets/a9c450229d663bb6d74a32561d7b9d4f5a5323ff.svg" alt="" width="71" height="70" />
+        </div>
+
+        <div class="split-feature-grid">
+          <article class="card-big js-article-trigger"
+            data-category="राष्ट्रीय"
+            data-time="8 मिनट पहले"
+            data-image="./assets/1d68aa688d0c453cf23ea1b976c9926f713794a2.png"
+            data-title="केंद्र ने हज़ारों करोड़ की नई राजमार्ग गलियारा योजना को मंज़ूरी दी"
+            data-summary="नई गलियारा योजना राज्यों के माल नेटवर्क के लिए क्या बदलती है और रोलआउट कैसे होगा — एक नज़र।">
+            <img class="card-big-img" src="./assets/1d68aa688d0c453cf23ea1b976c9926f713794a2.png" alt="केंद्र की नई राजमार्ग गलियारा योजना" />
+            <div class="card-big-scrim"></div>
+            <div class="card-big-content">
+              <div class="meta-line">
+                <span class="meta-cat--gold">राष्ट्रीय</span>
+                <span class="meta-dot meta-time--light">•</span>
+                <span class="meta-time--light">8 मिनट पहले</span>
+              </div>
+              <h3 class="card-big-title">केंद्र ने हज़ारों करोड़ की नई राजमार्ग गलियारा योजना को मंज़ूरी दी</h3>
+              <p class="card-big-desc">नई गलियारा योजना राज्यों के माल नेटवर्क के लिए क्या बदलती है और रोलआउट कैसे होगा — एक नज़र।</p>
+            </div>
+          </article>
+
+          <div class="small-stack small-stack--tall">
+            <article class="card-small js-article-trigger"
+              data-category="राष्ट्रीय"
+              data-time="12 मिनट पहले"
+              data-image="./assets/d8a7150dd585a054174faf6e7daeac0626482044.png"
+              data-title="बर्ड फ्लू पर भारत का स्वदेशी वार: शिवराज सिंह चौहान ने भोपाल में लॉन्च की पहली स्वदेशी H5N1 वैक्सीन"
+              data-summary="भोपाल में लॉन्च हुई स्वदेशी H5N1 वैक्सीन से पशुपालन उद्योग को बड़ी राहत।">
+              <img class="card-small-thumb" src="./assets/d8a7150dd585a054174faf6e7daeac0626482044.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">राष्ट्रीय</span>
+                  <span class="meta-dot meta-time--muted">•</span>
+                  <span class="meta-time--muted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title">बर्ड फ्लू पर भारत का स्वदेशी वार: शिवराज सिंह चौहान ने भोपाल में लॉन्च की पहली स्वदेशी H5N1 वैक्सीन</h3>
+              </div>
+            </article>
+
+            <article class="card-small js-article-trigger"
+              data-category="राष्ट्रीय"
+              data-time="12 मिनट पहले"
+              data-image="./assets/6cff0cfac9dfbfeb7119d5488062ae3cbf124a3a.png"
+              data-title="राजस्थान पंचायत चुनाव परिणाम पर अशोक गहलोत का बड़ा बयान, कहा- अब आ चुका है भाजपा के जाने का समय"
+              data-summary="चुनाव परिणामों पर पूर्व मुख्यमंत्री अशोक गहलोत ने कार्यकर्ताओं का उत्साहवर्धन किया।">
+              <img class="card-small-thumb" src="./assets/6cff0cfac9dfbfeb7119d5488062ae3cbf124a3a.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">राष्ट्रीय</span>
+                  <span class="meta-dot meta-time--muted">•</span>
+                  <span class="meta-time--muted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title">राजस्थान पंचायत चुनाव परिणाम पर अशोक गहलोत का बड़ा बयान, कहा- अब आ चुका है भाजपा के जाने का समय</h3>
+              </div>
+            </article>
+
+            <article class="card-small js-article-trigger"
+              data-category="राष्ट्रीय"
+              data-time="12 मिनट पहले"
+              data-image="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png"
+              data-title="‘मूर्ख कह नहीं सकता, समझदारी का अभाव’, निशिकांत दुबे ने साधा राहुल गांधी पर निशाना"
+              data-summary="सियासी बयानबाजी के बाद दोनों पार्टियों के प्रवक्ताओं ने पलटवार किया।">
+              <img class="card-small-thumb" src="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png" alt="" />
+              <div class="card-small-body">
+                <div class="meta-line">
+                  <span class="meta-cat--red">राष्ट्रीय</span>
+                  <span class="meta-dot meta-time--muted">•</span>
+                  <span class="meta-time--muted">12 मिनट पहले</span>
+                </div>
+                <h3 class="card-small-title">‘मूर्ख कह नहीं सकता, समझदारी का अभाव’, निशिकांत दुबे ने साधा राहुल गांधी पर निशाना</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RASHIFAL + PREMIUM TOPIC ==================== -->
+    <section id="rashifal" class="rashifal-section">
+      <div class="container">
+        <div class="rashifal-layout">
+          <div class="rashifal-sidebar">
+            <div class="rashifal-card">
+              <img class="rashifal-bg" src="./assets/9c320e61e2963bf91e0b9aec4150abb69aad324e.png" alt="" />
+              <div class="rashifal-bg-scrim"></div>
+
+              <div class="rashifal-top">
+                <div>
+                  <h2 class="rashifal-title">आज का राशिफल</h2>
+                  <p class="rashifal-date">16 अक्टूबर, शुक्रवार</p>
+                </div>
+
+                <div class="zodiac-carousel">
+                  <button type="button" class="zodiac-nav-btn js-zodiac-prev" aria-label="पिछली राशि">
+                    <img src="./assets/a79b602aeb5ef239e044fde9621e9cbeace56041.svg" alt="" width="24" height="24" />
+                  </button>
+                  <div class="zodiac-badge">
+                    <img class="js-zodiac-icon" src="./assets/97d193219214a783929fbb8a479e5927c8277d50.svg" alt="मेष" width="60" height="60" />
+                  </div>
+                  <button type="button" class="zodiac-nav-btn js-zodiac-next" aria-label="अगली राशि">
+                    <img src="./assets/ddd22254e76dbf68c79dfea0e4ab4a5766672ba2.svg" alt="" width="24" height="24" />
+                  </button>
+                </div>
+
+                <div>
+                  <p class="zodiac-name js-zodiac-name">मेष</p>
+                  <p class="zodiac-mood"><span>मनोदशा:</span> <strong class="js-zodiac-mood">उत्साही</strong></p>
+                </div>
+              </div>
+
+              <div class="rashifal-body">
+                <p class="rashifal-desc js-zodiac-desc">आज आपके आत्मविश्वास और ऊर्जा में वृद्धि होगी, जिससे कार्यक्षेत्र में अच्छे परिणाम मिलने की संभावना है। परिवार और मित्रों के साथ संबंध मधुर रहेंगे, लेकिन किसी महत्वपूर्ण निर्णय में जल्दबाजी से बचें।</p>
+                <div class="rashifal-stats">
+                  <div>
+                    <p class="rashifal-stat-label">शुभ रंग</p>
+                    <p class="rashifal-stat-value js-zodiac-color">लाल</p>
+                  </div>
+                  <div>
+                    <p class="rashifal-stat-label">शुभ अंक</p>
+                    <p class="rashifal-stat-value js-zodiac-number">07</p>
+                  </div>
+                  <div>
+                    <p class="rashifal-stat-label">शुभ समय</p>
+                    <p class="rashifal-stat-value js-zodiac-time">7am - 9pm</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="app-download" class="app-promo-card">
+              <div class="app-promo-rings" aria-hidden="true"></div>
+              <div class="app-promo-top">
+                <div>
+                  <h3 class="app-promo-title">खबरें वही, रफ़्तार नई।</h3>
+                  <p class="app-promo-subtitle">पत्रिका ऐप डाउनलोड करें</p>
+                </div>
+                <img class="app-promo-mark" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="पत्रिका" width="58" height="54" />
+              </div>
+              <div class="app-promo-badges">
+                <a href="./app-download.html" class="js-toast-link" data-toast="Patrika iOS ऐप लिंक खुल रहा है">
+                  <img src="./assets/ee11ea96612407b7c32d76b02279829789beac61.svg" alt="Download on the App Store" width="153" height="48" />
+                </a>
+                <a href="./app-download.html" class="js-toast-link" data-toast="Patrika Android ऐप लिंक खुल रहा है">
+                  <img src="./assets/fe4f410b14611d7aa978b325750889095e323dae.svg" alt="GET IT ON Google Play" width="153" height="48" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="premium-col">
+            <div class="premium-box">
+              <div>
+                <div class="premium-box-top">
+                  <span class="premium-pill">+ प्रीमियम टॉपिक</span>
+                  <a href="./topic.html" class="link-more">
+                    पूरी कवरेज देखें
+                    <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+                  </a>
+                </div>
+                <h2 class="premium-title" style="margin-top: 16px;">इराक-अमेरिका युद्ध</h2>
+                <p class="premium-desc">बग़दाद और पूर्वी सीमा पर कई मोर्चे सक्रिय। राजनयिक वार्ता रुकी हुई है जबकि क्षेत्रीय शक्तियाँ अपनी स्थिति बदलने के संकेत दे रही हैं, और मानवीय एजेंसियों ने नागरिकों पर बढ़ते जोखिम की चेतावनी दी है।</p>
+              </div>
+
+              <div class="premium-strip">
+                <article class="overlay-mini-card js-article-trigger"
+                  data-category="प्रीमियम टॉपिक"
+                  data-time="10 मिनट पहले"
+                  data-image="./assets/6fffd0c291b89771812f2c70c71f2a7a49d70149.png"
+                  data-title="ईरान युद्ध के बाद ट्रंप के रक्षा मंत्री की बढ़ी मुश्किलें, अपनों ने ही मांगा इस्तीफा, महाभियोग की तैयारी"
+                  data-summary="वॉशिंगटन में सुरक्षा नीति और सैन्य निर्णयों को लेकर सियासी घमासान तेज हो गया है।">
+                  <img src="./assets/6fffd0c291b89771812f2c70c71f2a7a49d70149.png" alt="" />
+                  <p>ईरान युद्ध के बाद ट्रंप के रक्षा मंत्री की बढ़ी मुश्किलें, अपनों ने ही मांगा इस्तीफा, महाभियोग की तैयारी</p>
+                </article>
+
+                <article class="overlay-mini-card js-article-trigger"
+                  data-category="प्रीमियम टॉपिक"
+                  data-time="14 मिनट पहले"
+                  data-image="./assets/958126073d9f7ecfe7ebc95e531bf2a0c6386b1a.png"
+                  data-title="सीमा पार आतंकवाद के सवाल पर बगलें झांकते दिखे पाकिस्तानी मंत्री, बोले- ‘कल जवाब दूंगा’"
+                  data-summary="अंतरराष्ट्रीय प्रेस कॉन्फ्रेंस के दौरान तीखे सवालों से बचते दिखे मंत्री।">
+                  <img src="./assets/958126073d9f7ecfe7ebc95e531bf2a0c6386b1a.png" alt="" />
+                  <p>सीमा पार आतंकवाद के सवाल पर बगलें झांकते दिखे पाकिस्तानी मंत्री, बोले- ‘कल जवाब दूंगा’</p>
+                </article>
+
+                <article class="overlay-mini-card js-article-trigger"
+                  data-category="प्रीमियम टॉपिक"
+                  data-time="20 मिनट पहले"
+                  data-image="./assets/99c8d17b17969027c2ef3e710408c52f8a1326a1.png"
+                  data-title="‘पुतिन और शी को जो चाहिए था वह मिला, ट्रंप लौटेंगे खाली हाथ’, G3 की मीटिंग पर ग्लोबल मीडिया और एक्सपर्ट ने क्या कहा?"
+                  data-summary="वैश्विक कूटनीतिक शिखर बैठक के बाद रणनीतिक विश्लेषकों की प्रमुख टिप्पणियां।">
+                  <img src="./assets/99c8d17b17969027c2ef3e710408c52f8a1326a1.png" alt="" />
+                  <p>‘पुतिन और शी को जो चाहिए था वह मिला, ट्रंप लौटेंगे खाली हाथ’, G3 की मीटिंग पर ग्लोबल मीडिया और एक्सपर्ट ने क्या कहा?</p>
+                </article>
+
+                <article class="overlay-mini-card js-article-trigger"
+                  data-category="प्रीमियम टॉपिक"
+                  data-time="25 मिनट पहले"
+                  data-image="./assets/22bdeb3297dc1611fdcb699252f2ffaebf485167.png"
+                  data-title="War Powers Resolution: जनता ने सुनाया फैसला, सीनेट ने किया अनसुना: ईरान युद्ध पर ट्रंप को नहीं रोक पाई अमेरिकी संसद"
+                  data-summary="सीनेट में मतदान के बाद प्रशासन के सैन्य अधिकारों पर बहस जारी।">
+                  <img src="./assets/22bdeb3297dc1611fdcb699252f2ffaebf485167.png" alt="" />
+                  <p>War Powers Resolution: जनता ने सुनाया फैसला, सीनेट ने किया अनसुना: ईरान युद्ध पर ट्रंप को नहीं रोक पाई अमेरिकी संसद</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="small-grid-2x2">
+              <article class="card-small js-article-trigger"
+                data-category="मौसम"
+                data-time="12 मिनट पहले"
+                data-image="./assets/d8a7150dd585a054174faf6e7daeac0626482044.png"
+                data-title="बर्ड फ्लू पर भारत का स्वदेशी वार: भोपाल में लॉन्च की गई पहली स्वदेशी H5N1 वैक्सीन"
+                data-summary="मौसमी बदलावों के बीच पशुपालन व कृषि विभाग की नई पहल।">
+                <img class="card-small-thumb" src="./assets/d8a7150dd585a054174faf6e7daeac0626482044.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मौसम</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="मौसम"
+                data-time="12 मिनट पहले"
+                data-image="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png"
+                data-title="यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है"
+                data-summary="संपादकीय लेआउट परीक्षण के अंतर्गत मौसम और ताज़ा क्षेत्रीय अपडेट।">
+                <img class="card-small-thumb" src="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मौसम</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="मौसम"
+                data-time="12 मिनट पहले"
+                data-image="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png"
+                data-title="यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है"
+                data-summary="कई शहरों में तापमान में गिरावट के साथ सुबह की धुंध देखने को मिली।">
+                <img class="card-small-thumb" src="./assets/3251b6771fbed7169ff24a8959cf4fb21cb23db7.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मौसम</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="मौसम"
+                data-time="12 मिनट पहले"
+                data-image="./assets/9fafab387a9ea1390c889195db4f6e8c57ab0316.png"
+                data-title="यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है"
+                data-summary="मौसम बदलते ही सेहत और दिनचर्या में विशेष सावधानी बरतने की सलाह।">
+                <img class="card-small-thumb" src="./assets/9fafab387a9ea1390c889195db4f6e8c57ab0316.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मौसम</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है</h3>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHORT VIDEOS ==================== -->
+    <section id="short-videos" class="shorts-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-heading">शॉर्ट वीडियो</h2>
+          <a href="./shorts.html" class="link-more js-toast-link" data-toast="सभी शॉर्ट वीडियो लोड हो रहे हैं">
+            सभी देखें
+            <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+          </a>
+        </div>
+
+        <div class="shorts-grid">
+          <button type="button" class="short-card js-video-trigger"
+            data-title="मोदी के माता-पिता पर टिप्पणी से नाराज़ रेखा गुप्ता"
+            data-image="./assets/8c16b77ba39760e6963bccc6f1f249af989a2b92.png">
+            <img class="short-card-bg" src="./assets/8c16b77ba39760e6963bccc6f1f249af989a2b92.png" alt="शॉर्ट वीडियो 1" />
+            <span class="short-play-btn">
+              <img src="./assets/23a26e19c43547c91b5b2e8207541819e4753d50.svg" alt="चलाएं" width="24" height="24" />
+            </span>
+          </button>
+
+          <button type="button" class="short-card js-video-trigger"
+            data-title="सनातन पांडेय: विदेशी फंडिंग के आरोपों पर सियासी बयान"
+            data-image="./assets/0755ef6344deca79e43e1b1ea820c308ae719bec.png">
+            <img class="short-card-bg" src="./assets/0755ef6344deca79e43e1b1ea820c308ae719bec.png" alt="शॉर्ट वीडियो 2" />
+            <span class="short-play-btn">
+              <img src="./assets/23a26e19c43547c91b5b2e8207541819e4753d50.svg" alt="चलाएं" width="24" height="24" />
+            </span>
+          </button>
+
+          <button type="button" class="short-card js-video-trigger"
+            data-title="बाबा लोग बजाए मंदिर में सिर्फ घंटी क्यों"
+            data-image="./assets/281e12359174b9f61a090c570d67b751ba7a3ce3.png">
+            <img class="short-card-bg" src="./assets/281e12359174b9f61a090c570d67b751ba7a3ce3.png" alt="शॉर्ट वीडियो 3" />
+            <span class="short-play-btn">
+              <img src="./assets/23a26e19c43547c91b5b2e8207541819e4753d50.svg" alt="चलाएं" width="24" height="24" />
+            </span>
+          </button>
+
+          <button type="button" class="short-card js-video-trigger"
+            data-title="Street Interview: How Reels Shape Political Opinions in India"
+            data-image="./assets/f0b0afc993ebf5ef7216fd5b8f65f1f6a30d76fc.png">
+            <img class="short-card-bg" src="./assets/f0b0afc993ebf5ef7216fd5b8f65f1f6a30d76fc.png" alt="शॉर्ट वीडियो 4" />
+            <span class="short-play-btn">
+              <img src="./assets/23a26e19c43547c91b5b2e8207541819e4753d50.svg" alt="चलाएं" width="24" height="24" />
+            </span>
+          </button>
+
+          <button type="button" class="short-card js-video-trigger"
+            data-title="सोशल मीडिया पर वायरल पॉलिटिकल रील"
+            data-image="./assets/bb488a7f93026d58f9cce3d401ea1c65d76915f4.png">
+            <img class="short-card-bg" src="./assets/bb488a7f93026d58f9cce3d401ea1c65d76915f4.png" alt="शॉर्ट वीडियो 5" />
+            <span class="short-play-btn">
+              <img src="./assets/23a26e19c43547c91b5b2e8207541819e4753d50.svg" alt="चलाएं" width="24" height="24" />
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TICKET KHIDKI ==================== -->
+    <section class="ticket-section">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom: 16px;">
+          <div class="category-box-title">
+            <span class="cat-icon-badge cat-icon-badge--gold">
+              <img src="./assets/4efb8488dc635db03e17210ede25034571ed1f53.svg" alt="" width="27" height="25" />
+            </span>
+            <h2>टिकट खिड़की</h2>
+          </div>
+          <a href="#cat-entertainment" class="link-more">
+            सभी देखें
+            <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+          </a>
+        </div>
+
+        <article class="ticket-card js-article-trigger"
+          data-category="मनोरंजन"
+          data-time="1 घंटा पहले"
+          data-image="./assets/a750455f8239d73fb5a9ffbe313e33ff9e8f272c.png"
+          data-title="साल के आधे पड़ाव पर बॉलीवुड का गणित: बड़े सितारे फेल, कंटेंट बना किंग"
+          data-summary="साल 2026 की पहली छमाही बॉलीवुड के लिए कड़े सबकों भरी रही — दर्शक अब सिर्फ़ स्टार के नाम पर नहीं, मज़बूत कहानी पर टिकट कटा रहे हैं।">
+          <div class="ticket-card-blur">
+            <img src="./assets/a750455f8239d73fb5a9ffbe313e33ff9e8f272c.png" alt="" />
+          </div>
+          <img class="ticket-card-photo" src="./assets/a750455f8239d73fb5a9ffbe313e33ff9e8f272c.png" alt="टिकट खिड़की" />
+          <div class="ticket-card-body">
+            <p class="ticket-meta">
+              <span class="ticket-meta-tag">@ मनोरंजन</span>
+              <span class="ticket-meta-time"> · 1 घंटा पहले</span>
+            </p>
+            <h3 class="ticket-title">साल के आधे पड़ाव पर बॉलीवुड का गणित: बड़े सितारे फेल, कंटेंट बना किंग</h3>
+            <p class="ticket-desc">साल 2026 की पहली छमाही बॉलीवुड के लिए कड़े सबकों भरी रही — दर्शक अब सिर्फ़ स्टार के नाम पर नहीं, मज़बूत कहानी पर टिकट कटा रहे हैं।</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== IMPORTANT EXPLAINER BANNER ==================== -->
+    <section class="explainer-section">
+      <div class="container">
+        <div class="explainer-banner">
+          <div class="explainer-bg">
+            <img src="./assets/cd8dee994966ddfa38bf41881ae26cb6df44b5aa.png" alt="" />
+          </div>
+
+          <div class="explainer-header">
+            <div>
+              <p class="explainer-kicker">आपके लिए महत्वपूर्ण</p>
+              <h2 class="explainer-title">क्यों बढ़ रही है नौकरी की असुरक्षा?</h2>
+            </div>
+            <a href="#opinion" class="link-more link-more--white">
+              सभी ओपिनियन पढ़ें
+              <img src="./assets/4a68f1d7eb7f8c84062992437d9d43db724ed835.svg" alt="" width="18" height="18" />
+            </a>
+          </div>
+
+          <div class="explainer-cards">
+            <div class="explainer-card">
+              <h3>सरकारें क्या कदम उठा रही हैं?</h3>
+              <p>यूरोपीय देशों ने गैस की खपत कम करने और ऊर्जा की आपूर्ति बढ़ाने के लिए आपातकालीन योजनाएं लागू की हैं।</p>
+              <p>भारत में सरकार ने पेट्रोल और डीजल पर एक्साइज ड्यूटी घटाकर जनता को राहत देने की कोशिश की है।</p>
+            </div>
+            <div class="explainer-card">
+              <h3>सबसे ज्यादा प्रभावित कौन हैं?</h3>
+              <p>निम्न और मध्यम आय वर्ग के बजट पर बिजली और ईंधन की बढ़ती कीमतों का असर पड़ रहा है।</p>
+              <p>कृषि क्षेत्र, जहां उत्पादन लागत बढ़ने से किसानों को नुकसान हो रहा है।</p>
+            </div>
+            <div class="explainer-card">
+              <h3>आगे किन बातों पर नज़र रखें?</h3>
+              <p>आने वाली नीति समीक्षा और ब्याज दरों में किसी भी बदलाव पर ध्यान दें।</p>
+              <p>निर्यात और विनिर्माण से जुड़े क्षेत्र बताएंगे कि भर्ती किस दिशा में जाएगी।</p>
+            </div>
+            <div class="explainer-card">
+              <h3>आगे किन बातों पर नज़र रखें?</h3>
+              <p>आने वाली नीति समीक्षा और ब्याज दरों में किसी भी बदलाव पर ध्यान दें।</p>
+              <p>निर्यात और विनिर्माण से जुड़े क्षेत्र बताएंगे कि भर्ती किस दिशा में जाएगी।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPINION ==================== -->
+    <section id="opinion" class="opinion-section">
+      <div class="container">
+        <div class="gradient-banner-header">
+          <div class="banner-title-group">
+            <div class="banner-icon-box">
+              <img src="./assets/34983ff58e538edeabf93c55878038c4a3a0fc0c.svg" alt="" width="28" height="23" />
+            </div>
+            <h2 class="banner-title-text">ओपिनियन</h2>
+          </div>
+          <a href="#opinion" class="link-more link-more--white js-toast-link" data-toast="सभी ओपिनियन लेख दिखाए जा रहे हैं">
+            सभी ओपिनियन पढ़ें
+            <img src="./assets/c0ab4561b698b7e85d8838017499d3185b073dba.svg" alt="" width="16" height="16" />
+          </a>
+        </div>
+
+        <div class="opinion-grid">
+          <article class="opinion-card js-article-trigger"
+            data-category="ओपिनियन"
+            data-time="गुलाब कोठारी"
+            data-image="./assets/892a05e02a8a423489e018822001673f86583709.png"
+            data-title="सरकार में 'लैटरल एंट्री' का प्रयोग सफल क्यों नहीं हो पाया?"
+            data-summary="प्रशासनिक व्यवस्था में पारदर्शिता, आरक्षण ढांचे और जवाबदेही के सवालों पर विस्तृत संपादकीय विश्लेषण।">
+            <div class="opinion-avatar-ring">
+              <img src="./assets/892a05e02a8a423489e018822001673f86583709.png" alt="गुलाब कोठारी" width="85" height="85" />
+            </div>
+            <h3 class="opinion-headline">सरकार में 'लैटरल एंट्री' का प्रयोग सफल क्यों नहीं हो पाया?</h3>
+            <span class="opinion-author">गुलाब कोठारी</span>
+          </article>
+
+          <article class="opinion-card js-article-trigger"
+            data-category="संपादकीय"
+            data-time="राजेश जैन"
+            data-image="./assets/d2f4ee9990cfd0af96f02a7f5b2cf4b85648968f.png"
+            data-title="संपादकीय: बच्चों की सेहत के पक्ष में अनुकरणीय पहल"
+            data-summary="बच्चों के पोषण, डिजिटल स्क्रीन समय और स्कूल स्वास्थ्य कार्यक्रमों की आवश्यकता पर विशेष विचार।">
+            <div class="opinion-avatar-ring">
+              <img src="./assets/d2f4ee9990cfd0af96f02a7f5b2cf4b85648968f.png" alt="राजेश जैन" width="85" height="85" />
+            </div>
+            <h3 class="opinion-headline">संपादकीय: बच्चों की सेहत के पक्ष में अनुकरणीय पहल</h3>
+            <span class="opinion-author">राजेश जैन</span>
+          </article>
+
+          <article class="opinion-card js-article-trigger"
+            data-category="ओपिनियन"
+            data-time="गुलाब कोठारी"
+            data-image="./assets/deb4889d5dfbca26eeeb0507bc1a41fd9b821c3a.png"
+            data-title="सरकार में 'लैटरल एंट्री' का प्रयोग सफल क्यों नहीं हो पाया?"
+            data-summary="लोक सेवा सुधार और विशेषज्ञ नियुक्तियों की चुनौतियों पर गहराई से विचार।">
+            <div class="opinion-avatar-ring">
+              <img src="./assets/deb4889d5dfbca26eeeb0507bc1a41fd9b821c3a.png" alt="गुलाब कोठारी" width="85" height="85" />
+            </div>
+            <h3 class="opinion-headline">सरकार में 'लैटरल एंट्री' का प्रयोग सफल क्यों नहीं हो पाया?</h3>
+            <span class="opinion-author">गुलाब कोठारी</span>
+          </article>
+
+          <article class="opinion-card js-article-trigger"
+            data-category="संपादकीय"
+            data-time="राजेश जैन"
+            data-image="./assets/2cf5237feeb4154334ef47b132f89fb1cc20338b.png"
+            data-title="संपादकीय: बच्चों की सेहत के पक्ष में अनुकरणीय पहल"
+            data-summary="स्वस्थ बचपन और सुरक्षित भविष्य की दिशा में समाज व नीति निर्माताओं की साझा भूमिका।">
+            <div class="opinion-avatar-ring">
+              <img src="./assets/2cf5237feeb4154334ef47b132f89fb1cc20338b.png" alt="राजेश जैन" width="85" height="85" />
+            </div>
+            <h3 class="opinion-headline">संपादकीय: बच्चों की सेहत के पक्ष में अनुकरणीय पहल</h3>
+            <span class="opinion-author">राजेश जैन</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERBOARD AD 3 ==================== -->
+    <div class="ad-strip">
+      <div class="ad-leaderboard">
+        <span class="ad-vertical-label">Advertisement</span>
+        <img src="./assets/7dcda679660921cdfc00925310d9e3565432b547.png" alt="Advertisement" width="728" height="90" />
+      </div>
+    </div>
+
+    <!-- ==================== ALL CATEGORIES ==================== -->
+    <section id="all-categories" class="categories-section">
+      <div class="container">
+        <div class="gradient-banner-header">
+          <div class="banner-title-group">
+            <div class="banner-icon-box">
+              <img src="./assets/1df404712d08c622cf8a4e79a9586fc3e72b1f0f.svg" alt="" width="25" height="25" />
+            </div>
+            <h2 class="banner-title-text">सभी कैटेगरीज़</h2>
+          </div>
+          <img class="gradient-banner-deco" src="./assets/7acbedb63a6b5f0225d2098e33b9d930c4ebc6b1.svg" alt="" width="54" height="54" />
+        </div>
+
+        <!-- First 4 Categories -->
+        <div class="categories-grid">
+          <!-- राष्ट्रीय -->
+          <div id="cat-national" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--red">
+                  <img src="./assets/c0bce36df271fa9db052bff257df1b25210250d6.svg" alt="" width="27" height="27" />
+                </span>
+                <h2>राष्ट्रीय</h2>
+              </div>
+              <a href="./category.html" class="link-more js-toast-link" data-toast="राष्ट्रीय समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">राजनीति</button>
+              <button type="button" class="tab-pill">अपराध</button>
+              <button type="button" class="tab-pill">न्यायालय</button>
+              <button type="button" class="tab-pill">चुनाव</button>
+              <button type="button" class="tab-pill">शहर</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="नई दिल्ली"
+              data-time="8 मिनट पहले"
+              data-image="./assets/e5b7c47fcca5ce1f424837db3dbe4b51a809b446.png"
+              data-title="Delimitation Bill: परिसीमन पर कांग्रेस का नया दांव, मोदी सरकार से पहले महिला आरक्षण लागू करने की मांग"
+              data-summary="संसद में परिसीमन और महिला आरक्षण बिल को लेकर राजनीतिक बहस फिर गरमा गई है।">
+              <img class="card-big-img" src="./assets/e5b7c47fcca5ce1f424837db3dbe4b51a809b446.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">नई दिल्ली</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">Delimitation Bill: परिसीमन पर कांग्रेस का नया दांव, मोदी सरकार से पहले महिला आरक्षण लागू करने की मांग</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="मुंबई"
+                data-time="12 मिनट पहले"
+                data-image="./assets/31676f8376d0fb17dbc657b8cbc1349a74a9a58e.png"
+                data-title="Milk Price Hike: गोकुल के बाद अब वारणा दूध भी हुआ महंगा, आम आदमी को लगा महंगाई का एक और झटका"
+                data-summary="डेयरी कंपनियों द्वारा दूध के दामों में प्रति लीटर वृद्धि के बाद घरेलू बजट पर असर।">
+                <img class="card-small-thumb" src="./assets/31676f8376d0fb17dbc657b8cbc1349a74a9a58e.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मुंबई</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Milk Price Hike: गोकुल के बाद अब वारणा दूध भी हुआ महंगा, आम आदमी को लगा महंगाई का एक और झटका</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="मुंबई"
+                data-time="12 मिनट पहले"
+                data-image="./assets/a775aa481fa8ac59ba7214cd5ec500aaa750ebe6.png"
+                data-title="Solapur Crime: ट्रेन में पति-पत्नी को प्रसाद के नाम पर नशीली चिक्की खिलाकर लूटा, आरोपी महिला गिरफ्तार"
+                data-summary="रेलवे पुलिस ने सीसीटीवी फुटेज की मदद से आरोपी महिला को गिरफ्तार कर मामला दर्ज किया।">
+                <img class="card-small-thumb" src="./assets/a775aa481fa8ac59ba7214cd5ec500aaa750ebe6.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">मुंबई</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Solapur Crime: ट्रेन में पति-पत्नी को प्रसाद के नाम पर नशीली चिक्की खिलाकर लूटा, आरोपी महिला गिरफ्तार</h3>
+                </div>
+              </article>
+
+              <article class="card-small-plus js-article-trigger"
+                data-category="चंडीगढ़ पंजाब"
+                data-time="12 मिनट पहले"
+                data-image="./assets/fabc51868b26fa45af1483aec06a09aada449cc9.png"
+                data-title="पंजाब PCS भर्ती में आखिर ऐसा क्या हुआ कि हाईकोर्ट को लगानी पड़ी रोक? मजीठिया ने कही बड़ी बात"
+                data-summary="पंजाब लोक सेवा आयोग की भर्ती प्रक्रिया को लेकर दायर याचिका पर हाईकोर्ट ने अहम अंतरिम आदेश जारी किया।">
+                <div class="card-small-plus-media">
+                  <img src="./assets/fabc51868b26fa45af1483aec06a09aada449cc9.png" alt="" />
+                </div>
+                <div class="card-small-plus-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--gold">चंडीगढ़ पंजाब</span>
+                    <span class="meta-dot meta-time--darkmuted">•</span>
+                    <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title card-small-title--light">पंजाब PCS भर्ती में आखिर ऐसा क्या हुआ कि हाईकोर्ट को लगानी पड़ी रोक? मजीठिया ने कही बड़ी बात</h3>
+                </div>
+                <span class="plus-corner-badge">
+                  <img src="./assets/b1116d22fb5656dcb5b49782018a116ed343a6e9.svg" alt="" width="12" height="12" />
+                  प्लस
+                </span>
+              </article>
+            </div>
+          </div>
+
+          <!-- विश्व -->
+          <div id="cat-world" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--blue">
+                  <img src="./assets/c61c109eabdf1ecdcbd9de7cd252a1eb96ff303c.svg" alt="" width="22" height="29" />
+                </span>
+                <h2>विश्व</h2>
+              </div>
+              <a href="#cat-world" class="link-more js-toast-link" data-toast="विश्व समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">विदेश</button>
+              <button type="button" class="tab-pill">अमेरिका</button>
+              <button type="button" class="tab-pill">एशिया</button>
+              <button type="button" class="tab-pill">यूरोप</button>
+              <button type="button" class="tab-pill">गल्फ़</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="विदेश"
+              data-time="8 मिनट पहले"
+              data-image="./assets/966ef14e40ea6f62101c366c155ee2eba551893e.png"
+              data-title="ईरान युद्ध पर ट्रंप को सीनेट से राहत, होर्मुज स्ट्रेट और इजरायल के नए हमले की क्या है पूरी रणनीति?"
+              data-summary="खाड़ी क्षेत्र में समुद्री मार्गों की सुरक्षा और कूटनीतिक वार्ताओं पर दुनिया की नज़रें टिकी हैं।">
+              <img class="card-big-img" src="./assets/966ef14e40ea6f62101c366c155ee2eba551893e.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">विदेश</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">ईरान युद्ध पर ट्रंप को सीनेट से राहत, होर्मुज स्ट्रेट और इजरायल के नए हमले की क्या है पूरी रणनीति?</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="विदेश"
+                data-time="12 मिनट पहले"
+                data-image="./assets/958126073d9f7ecfe7ebc95e531bf2a0c6386b1a.png"
+                data-title="सीमा पार आतंकवाद के सवाल पर बगलें झांकते दिखे पाकिस्तानी मंत्री, बोले- ‘कल जवाब दूंगा’"
+                data-summary="अंतरराष्ट्रीय मंच पर पूछे गए कड़े सवाल पर पाकिस्तानी प्रतिनिधि असहज नजर आए।">
+                <img class="card-small-thumb" src="./assets/958126073d9f7ecfe7ebc95e531bf2a0c6386b1a.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">विदेश</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">सीमा पार आतंकवाद के सवाल पर बगलें झांकते दिखे पाकिस्तानी मंत्री, बोले- ‘कल जवाब दूंगा’</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="विदेश"
+                data-time="12 मिनट पहले"
+                data-image="./assets/35dd2dd7a8a4804f6916dbc7ff622268b5bab6a2.png"
+                data-title="होर्मुज स्ट्रेट में 2 सुपरटैंकर जहाज और 3 अन्य जहाज आए समुद्री बारूदी सुरंगों की चपेट में"
+                data-summary="समुद्री व्यापारिक मार्ग में सुरक्षा अलर्ट के बाद अंतरराष्ट्रीय शिपिंग कंपनियों ने रूट बदले।">
+                <img class="card-small-thumb" src="./assets/35dd2dd7a8a4804f6916dbc7ff622268b5bab6a2.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">विदेश</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">होर्मुज स्ट्रेट में 2 सुपरटैंकर जहाज और 3 अन्य जहाज आए समुद्री बारूदी सुरंगों की चपेट में</h3>
+                </div>
+              </article>
+
+              <article class="card-small-plus js-article-trigger"
+                data-category="विदेश"
+                data-time="12 मिनट पहले"
+                data-image="./assets/ebd84d85de543d8476f36e399412cc3dc531c865.png"
+                data-title="ट्रंप की पुतिन और जिनपिंग से बड़ी अपील, दुनिया को परमाणु हथियारों से मुक्त करने पर जोर"
+                data-summary="परमाणु निरस्त्रीकरण समझौते की नई रूपरेखा पर महाशक्तियों के बीच संवाद की पहल।">
+                <div class="card-small-plus-media">
+                  <img src="./assets/ebd84d85de543d8476f36e399412cc3dc531c865.png" alt="" />
+                </div>
+                <div class="card-small-plus-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--gold">विदेश</span>
+                    <span class="meta-dot meta-time--darkmuted">•</span>
+                    <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title card-small-title--light">ट्रंप की पुतिन और जिनपिंग से बड़ी अपील, दुनिया को परमाणु हथियारों से मुक्त करने पर जोर</h3>
+                </div>
+                <span class="plus-corner-badge">
+                  <img src="./assets/b1116d22fb5656dcb5b49782018a116ed343a6e9.svg" alt="" width="12" height="12" />
+                  प्लस
+                </span>
+              </article>
+            </div>
+          </div>
+
+          <!-- बिज़नेस -->
+          <div id="cat-business" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--green">
+                  <img src="./assets/8e197243420cfc57ade25e5536208ff25e3bc75e.svg" alt="" width="27" height="24" />
+                </span>
+                <h2>बिज़नेस</h2>
+              </div>
+              <a href="#cat-business" class="link-more js-toast-link" data-toast="बिज़नेस समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">बिजनेस</button>
+              <button type="button" class="tab-pill">पर्सनल फाइनेंस</button>
+              <button type="button" class="tab-pill">कॉर्पोरेट</button>
+              <button type="button" class="tab-pill">शेयर मार्केट</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="कारोबार"
+              data-time="8 मिनट पहले"
+              data-image="./assets/9a133e1d3c18268b1694af466b8e7ffd646043f7.png"
+              data-title="एक IPO और Anthropic के 5100 कर्मचारी बन गए करोड़पति, 600 लोगों की नेटवर्थ 100 मिलियन डॉलर के पार"
+              data-summary="टेक और एआई सेक्टर की इस ऐतिहासिक लिस्टिंग ने सिलिकॉन वैली में वेल्थ क्रिएशन का नया रिकॉर्ड बनाया।">
+              <img class="card-big-img" src="./assets/9a133e1d3c18268b1694af466b8e7ffd646043f7.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">कारोबार</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">एक IPO और Anthropic के 5100 कर्मचारी बन गए करोड़पति, 600 लोगों की नेटवर्थ 100 मिलियन डॉलर के पार</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="कारोबार"
+                data-time="12 मिनट पहले"
+                data-image="./assets/2cb1258510e22f50ccc6171f5ca5e75d612f4e8b.png"
+                data-title="Gold Rate Today: सर्राफा बाजारों में आज सस्ता मिल रहा सोना, मालाबार, तनिष्क और जोयालुक्कास में जानिए 24, 22, 18, 14 कैरेट के रेट्स"
+                data-summary="प्रमुख ज्वैलरी ब्रांड्स में आज की ताज़ा गोल्ड और सिल्वर कीमतों की तुलनात्मक सूची।">
+                <img class="card-small-thumb" src="./assets/2cb1258510e22f50ccc6171f5ca5e75d612f4e8b.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">कारोबार</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Gold Rate Today: सर्राफा बाजारों में आज सस्ता मिल रहा सोना, मालाबार, तनिष्क और जोयालुक्कास में जानिए 24, 22, 18, 14 कैरेट के रेट्स</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="कारोबार"
+                data-time="12 मिनट पहले"
+                data-image="./assets/4327f09459a29b630a7b3189c196153f4b9dd984.png"
+                data-title="Success Story: OpenAI छोड़कर भाई-बहन ने बनाई AI कंपनी Anthropic, अब मार्केट में लिस्ट होने जा रहा शेयर, जानिए डारियो-डेनिएला की कहानी"
+                data-summary="डारियो और डेनिएला अमोदेई के विज़न और एआई सुरक्षा मिशन की प्रेरणादायक कहानी।">
+                <img class="card-small-thumb" src="./assets/4327f09459a29b630a7b3189c196153f4b9dd984.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">कारोबार</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Success Story: OpenAI छोड़कर भाई-बहन ने बनाई AI कंपनी Anthropic, अब मार्केट में लिस्ट होने जा रहा शेयर, जानिए डारियो-डेनिएला की कहानी</h3>
+                </div>
+              </article>
+
+              <article class="card-small-plus js-article-trigger"
+                data-category="कारोबार"
+                data-time="12 मिनट पहले"
+                data-image="./assets/42645acf88abbedcfc35216e1ea76ef08e5e86d5.png"
+                data-title="दिवाली की शॉपिंग के बाद खाली हो गया बैंक अकाउंट? अपना बजट सुधारने के लिए अपनाएं ये 6 तरीके"
+                data-summary="त्योहारी खर्च के बाद पर्सनल फाइनेंस को संतुलित करने के व्यावहारिक टिप्स।">
+                <div class="card-small-plus-media">
+                  <img src="./assets/42645acf88abbedcfc35216e1ea76ef08e5e86d5.png" alt="" />
+                </div>
+                <div class="card-small-plus-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--gold">कारोबार</span>
+                    <span class="meta-dot meta-time--darkmuted">•</span>
+                    <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title card-small-title--light">दिवाली की शॉपिंग के बाद खाली हो गया बैंक अकाउंट? अपना बजट सुधारने के लिए अपनाएं ये 6 तरीके</h3>
+                </div>
+                <span class="plus-corner-badge">
+                  <img src="./assets/b1116d22fb5656dcb5b49782018a116ed343a6e9.svg" alt="" width="12" height="12" />
+                  प्लस
+                </span>
+              </article>
+            </div>
+          </div>
+
+          <!-- खेल -->
+          <div id="cat-sports" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--orange">
+                  <img src="./assets/6ed72a4022608d3ce7a977d20bd7def0d2b0acb4.svg" alt="" width="27" height="27" />
+                </span>
+                <h2>खेल</h2>
+              </div>
+              <a href="#cat-sports" class="link-more js-toast-link" data-toast="खेल समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">क्रिकेट</button>
+              <button type="button" class="tab-pill">फुटबॉल</button>
+              <button type="button" class="tab-pill">टेनिस</button>
+              <button type="button" class="tab-pill">अन्य स्पोर्ट्स</button>
+              <button type="button" class="tab-pill">WWE</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="क्रिकेट"
+              data-time="8 मिनट पहले"
+              data-image="./assets/d2820889d3b4924efbb5c8ca38cdf75ce8c0da62.png"
+              data-title="न्यूजीलैंड के खिलाफ शतक के साथ केएल राहुल ने लगाई रिकॉर्ड की झड़ी, सचिन-द्रविड़ के स्‍पेशल क्‍लब में भी बनाई जगह"
+              data-summary="केएल राहुल की शानदार शतकीय पारी ने भारत को मजबूत स्थिति में पहुंचाया।">
+              <img class="card-big-img" src="./assets/d2820889d3b4924efbb5c8ca38cdf75ce8c0da62.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">क्रिकेट</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">न्यूजीलैंड के खिलाफ शतक के साथ केएल राहुल ने लगाई रिकॉर्ड की झड़ी, सचिन-द्रविड़ के स्‍पेशल क्‍लब में भी बनाई जगह</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="क्रिकेट"
+                data-time="12 मिनट पहले"
+                data-image="./assets/388baf7d27202677b408931eb811d0f84756caa5.png"
+                data-title="India A vs Nepal: भारत-ए को लगा बड़ा झटका, अभिषेक शर्मा के बाद वैभव सूर्यवंशी भी सस्ते में आउट"
+                data-summary="शीर्ष क्रम के जल्दी आउट होने के बाद टीम इंडिया-ए को संभलकर खेलने की चुनौती।">
+                <img class="card-small-thumb" src="./assets/388baf7d27202677b408931eb811d0f84756caa5.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">क्रिकेट</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">India A vs Nepal: भारत-ए को लगा बड़ा झटका, अभिषेक शर्मा के बाद वैभव सूर्यवंशी भी सस्ते में आउट</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="क्रिकेट"
+                data-time="12 मिनट पहले"
+                data-image="./assets/a03ee64fe1da66cd3d30f60e8133d72b83bd0f4d.png"
+                data-title="ऑस्ट्रेलिया को लगा तगड़ा झटका, इंग्लैंड के खिलाफ टी20 इंटरनेशनल सीरीज से बाहर हुए ये दो खिलाड़ी"
+                data-summary="चोट के चलते दो प्रमुख खिलाड़ियों के बाहर होने से ऑस्ट्रेलिया की प्लेइंग इलेवन पर असर।">
+                <img class="card-small-thumb" src="./assets/a03ee64fe1da66cd3d30f60e8133d72b83bd0f4d.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">क्रिकेट</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">ऑस्ट्रेलिया को लगा तगड़ा झटका, इंग्लैंड के खिलाफ टी20 इंटरनेशनल सीरीज से बाहर हुए ये दो खिलाड़ी</h3>
+                </div>
+              </article>
+
+              <article class="card-small-plus js-article-trigger"
+                data-category="क्रिकेट"
+                data-time="12 मिनट पहले"
+                data-image="./assets/2fb5c09aab37647719e274ad29eadf76fd0455ef.png"
+                data-title="न रोहित शर्मा की कप्तानी काम आई, न ही जसप्रीत बुमराह की बॉलिंग, ट्रेविस हेड ने अकेले तोड़ दिया 140 करोड़ भारतीयों का सपना"
+                data-summary="फाइनल मुकाबले के टर्निंग पॉइंट्स और मैच विश्लेषण पर खास रिपोर्ट।">
+                <div class="card-small-plus-media">
+                  <img src="./assets/2fb5c09aab37647719e274ad29eadf76fd0455ef.png" alt="" />
+                </div>
+                <div class="card-small-plus-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--gold">क्रिकेट</span>
+                    <span class="meta-dot meta-time--darkmuted">•</span>
+                    <span class="meta-time--darkmuted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title card-small-title--light">न रोहित शर्मा की कप्तानी काम आई, न ही जसप्रीत बुमराह की बॉलिंग, ट्रेविस हेड ने अकेले तोड़ दिया 140 करोड़ भारतीयों का सपना</h3>
+                </div>
+                <span class="plus-corner-badge">
+                  <img src="./assets/b1116d22fb5656dcb5b49782018a116ed343a6e9.svg" alt="" width="12" height="12" />
+                  प्लस
+                </span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mid-Categories Leaderboard Ad -->
+        <div class="ad-strip categories-ad-spacer">
+          <div class="ad-leaderboard">
+            <span class="ad-vertical-label">Advertisement</span>
+            <img src="./assets/7dcda679660921cdfc00925310d9e3565432b547.png" alt="Advertisement" width="728" height="90" />
+          </div>
+        </div>
+
+        <!-- Second 4 Categories -->
+        <div class="categories-grid">
+          <!-- मनोरंजन -->
+          <div id="cat-entertainment" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--gold">
+                  <img src="./assets/4efb8488dc635db03e17210ede25034571ed1f53.svg" alt="" width="27" height="25" />
+                </span>
+                <h2>मनोरंजन</h2>
+              </div>
+              <a href="#cat-entertainment" class="link-more js-toast-link" data-toast="मनोरंजन समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">TV न्यूज़</button>
+              <button type="button" class="tab-pill">मनोरंजन</button>
+              <button type="button" class="tab-pill">बॉलीवुड</button>
+              <button type="button" class="tab-pill">हॉलीवुड</button>
+              <button type="button" class="tab-pill">टॉलीवुड</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="TV न्यूज"
+              data-time="8 मिनट पहले"
+              data-image="./assets/5d45e43f3bddf6b9ed8f0c92f8da8da795dd03b9.png"
+              data-title="‘बिग बॉस 20’ में ‘ऊंची दुकान, फीके पकवान’ वाली कहावत हुई सच, ये 5 कंटेस्टेंट्स निकले फुस्स"
+              data-summary="रियलिटी शो के नए सीज़न में दर्शकों की उम्मीदों पर खरे न उतर पाने वाले प्रतिभागियों का विश्लेषण।">
+              <img class="card-big-img" src="./assets/5d45e43f3bddf6b9ed8f0c92f8da8da795dd03b9.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">TV न्यूज</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">‘बिग बॉस 20’ में ‘ऊंची दुकान, फीके पकवान’ वाली कहावत हुई सच, ये 5 कंटेस्टेंट्स निकले फुस्स</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="TV न्यूज"
+                data-time="12 मिनट पहले"
+                data-image="./assets/44d42aedaafa7d62ce6b75e46556872596d94f99.png"
+                data-title="‘मैं आपके करियर में एक रुकावट सी हूं…’, दिव्यांका त्रिपाठी के निकले आंसू, पति विवेक के काम को लेकर दिया बयान"
+                data-summary="टीवी अभिनेत्री दिव्यांका त्रिपाठी ने एक इंटरव्यू के दौरान अपने निजी व पेशेवर अनुभव साझा किए।">
+                <img class="card-small-thumb" src="./assets/44d42aedaafa7d62ce6b75e46556872596d94f99.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">TV न्यूज</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">‘मैं आपके करियर में एक रुकावट सी हूं…’, दिव्यांका त्रिपाठी के निकले आंसू, पति विवेक के काम को लेकर दिया बयान</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="बॉलीवुड"
+                data-time="12 मिनट पहले"
+                data-image="./assets/33f101c41d82bbb6fa97b0b53a1c8c8cbec31dc2.png"
+                data-title="Ramayana Box Office Collection 20 Nov: ‘रामायण’ ने 16वें दिन भी किया ताबड़तोड़ कलेक्शन, अपने नाम किया बड़ा रिकॉर्ड"
+                data-summary="बॉक्स ऑफिस पर तीसरे सप्ताह में भी फिल्म का शानदार प्रदर्शन लगातार जारी है।">
+                <img class="card-small-thumb" src="./assets/33f101c41d82bbb6fa97b0b53a1c8c8cbec31dc2.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">बॉलीवुड</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Ramayana Box Office Collection 20 Nov: ‘रामायण’ ने 16वें दिन भी किया ताबड़तोड़ कलेक्शन, अपने नाम किया बड़ा रिकॉर्ड</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="OTT"
+                data-time="12 मिनट पहले"
+                data-image="./assets/b496e599b718fe8b239fae0fe402ee042f372738.png"
+                data-title="‘होंठों पर लाली, आंखों पर मस्कारा…’, लाल जोड़े में खूबसूरत लड़की बने काजी तौकीर, मनीष गोयल संग किया फ्लर्ट"
+                data-summary="नए शो के प्रोमो में काजी तौकीर के कॉमिक अवतार ने दर्शकों का ध्यान खींचा।">
+                <img class="card-small-thumb" src="./assets/b496e599b718fe8b239fae0fe402ee042f372738.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">OTT</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">‘होंठों पर लाली, आंखों पर मस्कारा…’, लाल जोड़े में खूबसूरत लड़की बने काजी तौकीर, मनीष गोयल संग किया फ्लर्ट</h3>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- हेल्थ -->
+          <div id="cat-health" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--olive">
+                  <img src="./assets/62e9bfd5fabf784a207a9e00fc9fecea06de938d.svg" alt="" width="27" height="27" />
+                </span>
+                <h2>हेल्थ</h2>
+              </div>
+              <a href="#cat-health" class="link-more js-toast-link" data-toast="हेल्थ समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">स्वास्थ्य</button>
+              <button type="button" class="tab-pill">डाइट फिटनेस</button>
+              <button type="button" class="tab-pill">वेट लॉस</button>
+              <button type="button" class="tab-pill">डिजीज एंड कंडीशन्स</button>
+              <button type="button" class="tab-pill">सौंदर्य</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="स्वास्थ्य"
+              data-time="8 मिनट पहले"
+              data-image="./assets/310399c06ccf315d6a4d3314762a41f4069b6953.png"
+              data-title="केंद्र ने हज़ारों करोड़ की नई राजमार्ग गलियारा योजना को मंज़ूरी दी"
+              data-summary="बेहतर स्वास्थ्य सेवाओं और स्वच्छ वातावरण के साथ सुरक्षित जीवनशैली पर विशेषज्ञों की अहम सलाह।">
+              <img class="card-big-img" src="./assets/310399c06ccf315d6a4d3314762a41f4069b6953.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">स्वास्थ्य</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">केंद्र ने हज़ारों करोड़ की नई राजमार्ग गलियारा योजना को मंज़ूरी दी</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="स्वास्थ्य"
+                data-time="12 मिनट पहले"
+                data-image="./assets/0f449d02576c957e1ae2bcd7bcddebebeae21a13.png"
+                data-title="Shoulder Cracking Sound: कंधा घुमाने पर हड्डी के पास कटकट की आवाज आती है, हेल्थलाइन से जानें इसके कारण"
+                data-summary="जोड़ों से आने वाली आवाज कब सामान्य होती है और कब डॉक्टर को दिखाना जरूरी है।">
+                <img class="card-small-thumb" src="./assets/0f449d02576c957e1ae2bcd7bcddebebeae21a13.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">स्वास्थ्य</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Shoulder Cracking Sound: कंधा घुमाने पर हड्डी के पास कटकट की आवाज आती है, हेल्थलाइन से जानें इसके कारण</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="स्वास्थ्य"
+                data-time="12 मिनट पहले"
+                data-image="./assets/db3ee9e68bcf1b13d83890867e23303731262443.png"
+                data-title="National Newborn Week: प्रीमैच्योर बच्चे को बचाने में मददगार स्पर्श, जानें कैसे काम करती है Kangaroo Mother Care तकनीक"
+                data-summary="नवजात शिशुओं के तापमान नियंत्रण और इम्युनिटी बढ़ाने में त्वचा-से-त्वचा संपर्क की भूमिका।">
+                <img class="card-small-thumb" src="./assets/db3ee9e68bcf1b13d83890867e23303731262443.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">स्वास्थ्य</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">National Newborn Week: प्रीमैच्योर बच्चे को बचाने में मददगार स्पर्श, जानें कैसे काम करती है Kangaroo Mother Care तकनीक</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="स्वास्थ्य"
+                data-time="12 मिनट पहले"
+                data-image="./assets/5d643b3e9219539588e7b0e429da75bd26488cb3.png"
+                data-title="Osteosarcoma: बच्चों और किशोरों के घुटने में लगातार दर्द को न समझें ग्रोइंग पेन,क्लीवलैंड क्लिनिक ने बताया हड्डियों के कैंसर का हो सकता है संकेत"
+                data-summary="लगातार रहने वाले हड्डी के दर्द की समय रहते जांच क्यों जरूरी है, जानें शुरुआती लक्षण।">
+                <img class="card-small-thumb" src="./assets/5d643b3e9219539588e7b0e429da75bd26488cb3.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">स्वास्थ्य</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Osteosarcoma: बच्चों और किशोरों के घुटने में लगातार दर्द को न समझें ग्रोइंग पेन,क्लीवलैंड क्लिनिक ने बताया हड्डियों के कैंसर का हो सकता है संकेत</h3>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- धर्म/ज्योतिष -->
+          <div id="cat-religion" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--teal">
+                  <img src="./assets/5d0992450b727951579614593eeb48404c87490d.svg" alt="" width="24" height="27" />
+                </span>
+                <h2>धर्म/ज्योतिष</h2>
+              </div>
+              <a href="#cat-religion" class="link-more js-toast-link" data-toast="धर्म/ज्योतिष अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">धर्म/ज्योतिष</button>
+              <button type="button" class="tab-pill">होरोस्कोप</button>
+              <button type="button" class="tab-pill">धर्म-कर्म</button>
+              <button type="button" class="tab-pill">धर्म और अध्यात्म</button>
+              <button type="button" class="tab-pill">त्योहार</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="धर्म"
+              data-time="8 मिनट पहले"
+              data-image="./assets/0a2cf43b773d3b3b1745e61f494b2f2b00f3a4c4.png"
+              data-title="केंद्र ने हज़ारों करोड़ की नई राजमार्ग गलियारा योजना को मंज़ूरी दी"
+              data-summary="धार्मिक स्थलों और तीर्थ यात्रा मार्गों के लिए नई सुविधाओं व आयोजनों पर विशेष कवरेज।">
+              <img class="card-big-img" src="./assets/0a2cf43b773d3b3b1745e61f494b2f2b00f3a4c4.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">धर्म</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">केंद्र ने हज़ारों करोड़ की नई राजमार्ग गलियारा योजना को मंज़ूरी दी</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="धर्म/ज्योतिष"
+                data-time="12 मिनट पहले"
+                data-image="./assets/df838ea5a64597dff7a49f65fcb99a6ad143e1d8.png"
+                data-title="यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है"
+                data-summary="पर्व-त्योहार और पंचांग विशेष से जुड़ी ताज़ा जानकारी।">
+                <img class="card-small-thumb" src="./assets/df838ea5a64597dff7a49f65fcb99a6ad143e1d8.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">धर्म/ज्योतिष</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">यह एक डमी शीर्षक है जो चार पंक्तियों तक फैलने वाली ख़बर की लंबाई जाँचने के लिए लिखा गया है</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="धर्म/ज्योतिष"
+                data-time="12 मिनट पहले"
+                data-image="./assets/57e9451193e5cc76cfb5be5911410e1aa451a22e.png"
+                data-title="Kartik Purnima: 417 साल पुराने मंदिर के खुलेंगे पट, समय से पहले किए मूर्ति के दर्शन तो भुगतना पड़ता है पाप, जानें पौराणिक कथा"
+                data-summary="कार्तिक पूर्णिमा पर खुलने वाले ऐतिहासिक मंदिर की परंपरा और मान्यताएं।">
+                <img class="card-small-thumb" src="./assets/57e9451193e5cc76cfb5be5911410e1aa451a22e.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">धर्म/ज्योतिष</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Kartik Purnima: 417 साल पुराने मंदिर के खुलेंगे पट, समय से पहले किए मूर्ति के दर्शन तो भुगतना पड़ता है पाप, जानें पौराणिक कथा</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="राशिफल"
+                data-time="12 मिनट पहले"
+                data-image="./assets/dca9dae46a7eec27e2fcce386b0444d5fb91199c.png"
+                data-title="Aaj Ka Rashifal 18 November 2026: मेष से मीन तक किसकी चमकेगी किस्मत? किसी को धन लाभ तो किसी को मिलेगी करियर में नई दिशा"
+                data-summary="सभी 12 राशियों का विस्तृत दैनिक फल और शुभ उपाय।">
+                <img class="card-small-thumb" src="./assets/dca9dae46a7eec27e2fcce386b0444d5fb91199c.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">राशिफल</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Aaj Ka Rashifal 18 November 2026: मेष से मीन तक किसकी चमकेगी किस्मत? किसी को धन लाभ तो किसी को मिलेगी करियर में नई दिशा</h3>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- एजुकेशन -->
+          <div id="cat-education" class="category-box">
+            <div class="category-box-head">
+              <div class="category-box-title">
+                <span class="cat-icon-badge cat-icon-badge--red">
+                  <img src="./assets/ae122cb99f53d3597b2c1f0f37714821a9d8e18c.svg" alt="" width="29" height="22" />
+                </span>
+                <h2>एजुकेशन</h2>
+              </div>
+              <a href="#cat-education" class="link-more js-toast-link" data-toast="एजुकेशन समाचार अनुभाग">
+                और पढ़ें
+                <img src="./assets/005ee464bb1a02b0d32accca9140f43781f3b210.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
+            <div class="tab-row js-tab-group">
+              <button type="button" class="tab-pill is-active">शिक्षा</button>
+              <button type="button" class="tab-pill">परीक्षा</button>
+              <button type="button" class="tab-pill">एग्जाम टिप्स एंड ट्रिक्स</button>
+              <button type="button" class="tab-pill">जॉब्स</button>
+              <button type="button" class="tab-pill">मैनेजमेंट मंत्र</button>
+            </div>
+            <article class="card-big card-big--compact js-article-trigger"
+              data-category="शिक्षा"
+              data-time="8 मिनट पहले"
+              data-image="./assets/ac829e59c655042ed03d6a97e832cc3fd0cbc832.png"
+              data-title="SBI Clerk Prelims Result 2026: कब जारी होगा क्लर्क प्रीलिम्स का रिजल्ट, 26 नवंबर को होगी मेन्स परीक्षा; ऐसे कर सकेंगे डाउनलोड"
+              data-summary="भारतीय स्टेट बैंक क्लर्क प्रारंभिक परीक्षा परिणाम की संभावित तारीख और मेन्स एग्जाम पैटर्न।">
+              <img class="card-big-img" src="./assets/ac829e59c655042ed03d6a97e832cc3fd0cbc832.png" alt="" />
+              <div class="card-big-scrim"></div>
+              <div class="card-big-content">
+                <div class="meta-line">
+                  <span class="meta-cat--gold">शिक्षा</span>
+                  <span class="meta-dot meta-time--light">•</span>
+                  <span class="meta-time--light">8 मिनट पहले</span>
+                </div>
+                <h3 class="card-big-title">SBI Clerk Prelims Result 2026: कब जारी होगा क्लर्क प्रीलिम्स का रिजल्ट, 26 नवंबर को होगी मेन्स परीक्षा; ऐसे कर सकेंगे डाउनलोड</h3>
+              </div>
+            </article>
+            <div class="small-stack">
+              <article class="card-small js-article-trigger"
+                data-category="अलवर"
+                data-time="12 मिनट पहले"
+                data-image="./assets/8de59d60e17ab5781cb54366e37d30b0624677d4.png"
+                data-title="Alwar: सरकारी स्कूलों की बदहाली पर सरकार सख्त, मांगी रिपोर्ट"
+                data-summary="जिले के स्कूलों में बुनियादी सुविधाओं की समीक्षा के लिए शिक्षा विभाग ने रिपोर्ट तलब की।">
+                <img class="card-small-thumb" src="./assets/8de59d60e17ab5781cb54366e37d30b0624677d4.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">अलवर</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Alwar: सरकारी स्कूलों की बदहाली पर सरकार सख्त, मांगी रिपोर्ट</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="शिक्षा"
+                data-time="12 मिनट पहले"
+                data-image="./assets/f2b2727f4a856d872493a40eb52162e48d8ab7b2.png"
+                data-title="CAT Admit Card 2026: आज जारी होगा कैट परीक्षा का एडमिट कार्ड, तीन शिफ्ट में होगा एग्जाम; ऐसे करें डाउनलोड"
+                data-summary="IIM प्रवेश परीक्षा के लिए प्रवेश पत्र डाउनलोड करने के स्टेप्स और परीक्षा दिवस निर्देश।">
+                <img class="card-small-thumb" src="./assets/f2b2727f4a856d872493a40eb52162e48d8ab7b2.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">शिक्षा</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">CAT Admit Card 2026: आज जारी होगा कैट परीक्षा का एडमिट कार्ड, तीन शिफ्ट में होगा एग्जाम; ऐसे करें डाउनलोड</h3>
+                </div>
+              </article>
+
+              <article class="card-small js-article-trigger"
+                data-category="अलवर"
+                data-time="12 मिनट पहले"
+                data-image="./assets/0379d6927eb04b1a7440ee7c6531f99d7f13fb22.png"
+                data-title="Matsya University Exam Update: सेमेस्टर परीक्षाओं से पहले होंगे प्रैक्टिकल, जानें आवेदन की अंतिम तिथि"
+                data-summary="मत्स्य विश्वविद्यालय ने प्रायोगिक परीक्षाओं का शेड्यूल और ऑनलाइन आवेदन तिथियां जारी कीं।">
+                <img class="card-small-thumb" src="./assets/0379d6927eb04b1a7440ee7c6531f99d7f13fb22.png" alt="" />
+                <div class="card-small-body">
+                  <div class="meta-line">
+                    <span class="meta-cat--red">अलवर</span>
+                    <span class="meta-dot meta-time--muted">•</span>
+                    <span class="meta-time--muted">12 मिनट पहले</span>
+                  </div>
+                  <h3 class="card-small-title">Matsya University Exam Update: सेमेस्टर परीक्षाओं से पहले होंगे प्रैक्टिकल, जानें आवेदन की अंतिम तिथि</h3>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <img class="footer-watermark" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <div class="footer-logo-lockup">
+            <img class="footer-logo-mark" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="" width="60" height="56" />
+            <img class="footer-logo-wordmark" src="./assets/b49c6ccc0a61f52546a4b168a547db64776d1460.svg" alt="पत्रिका - सच्ची खबर, हर पल" width="135" height="66" />
+          </div>
+
+          <div class="footer-socials">
+            <a href="#instagram" class="social-btn js-toast-link" data-toast="Instagram पेज खोलें" aria-label="Instagram">
+              <img src="./assets/1a6e4e1c47ae8cd5deacddef08f5ebb415797d40.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#facebook" class="social-btn js-toast-link" data-toast="Facebook पेज खोलें" aria-label="Facebook">
+              <img src="./assets/869c1535c9e7d4bc257301369226a861c1bb5662.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#x" class="social-btn js-toast-link" data-toast="X (Twitter) पेज खोलें" aria-label="X">
+              <img src="./assets/c1da4e9e673965a455844109eef40ab9e09ad1a1.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#telegram" class="social-btn js-toast-link" data-toast="Telegram चैनल खोलें" aria-label="Telegram">
+              <img src="./assets/de7fd0ab96332818a38cf4bb905e9f901408b8b3.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#youtube" class="social-btn social-btn--yt js-toast-link" data-toast="YouTube चैनल खोलें" aria-label="YouTube">
+              <img class="yt-bg" src="./assets/b98007e48b1a32cc65a833e0ed9c6f9b53491105.svg" alt="" width="35" height="35" />
+              <img class="yt-play" src="./assets/b196706f30919517e03bc344ece1ea937e02aa59.svg" alt="" width="20" height="14" />
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-columns">
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>ख़बरें</h3>
+            </div>
+            <ul class="footer-link-list">
+              <li><a href="./category.html">राष्ट्रीय</a></li>
+              <li><a href="#cat-world">विश्व</a></li>
+              <li><a href="#cat-business">बिजनेस</a></li>
+              <li><a href="#cat-sports">खेल</a></li>
+              <li><a href="#cat-entertainment">मनोरंजन</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>और देखें</h3>
+            </div>
+            <ul class="footer-link-list">
+              <li><a href="./shorts.html">वीडियो</a></li>
+              <li><a href="./epaper.html" class="js-open-epaper">ई-पेपर</a></li>
+              <li><a href="#rashifal">राशिफल</a></li>
+              <li><a href="./authors.html">पत्रिका लेखक</a>
+                <a href="./epaper-cities.html">ई-पेपर शहर चुनें</a>
+                <a href="./pricing.html">पत्रिका+ प्लान</a>
+                <a href="./profile.html">मेरी प्रोफ़ाइल</a>
+                <a href="./saved.html">सेव्ड लिंक्स</a></li>
+              <li><a href="./state.html">राज्य</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>पत्रिका</h3>
+            </div>
+            <ul class="footer-link-list">
+              <li><a href="#about" class="js-toast-link" data-toast="पत्रिका समूह के बारे में">हमारे बारे में</a></li>
+              <li><a href="#contact" class="js-toast-link" data-toast="संपर्क विवरण">संपर्क करें</a></li>
+              <li><a href="#advertise" class="js-toast-link" data-toast="विज्ञापन पूछताछ">विज्ञापन दें</a></li>
+              <li><a href="#careers" class="js-toast-link" data-toast="पत्रिका करियर पोर्टल">करियर</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>ऐप डाउनलोड करें</h3>
+            </div>
+            <div class="store-badges">
+              <button type="button" class="store-badge-btn js-toast-link" data-toast="Google Play पर Patrika ऐप">
+                <img class="store-icon" src="./assets/a264a64615ad1d3b388827a3723e4b5e2d1ee383.svg" alt="" width="21" height="24" />
+                <span class="store-badge-text">
+                  <span class="store-badge-sub" style="text-transform: uppercase;">GET IT ON</span>
+                  <img class="store-play-word" src="./assets/33172f80a110a0d281de15f5d919f229190cf87b.svg" alt="Google Play" width="74" height="15" />
+                </span>
+              </button>
+
+              <button type="button" class="store-badge-btn js-toast-link" data-toast="App Store पर Patrika ऐप">
+                <img class="store-icon" src="./assets/e192f137fa146b13bd164b378a3d6782c790dc2f.svg" alt="" width="20" height="24" />
+                <span class="store-badge-text">
+                  <span class="store-badge-sub">Download on the</span>
+                  <span class="store-badge-main">App Store</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="footer-copyright">Copyright © 2026 Patrika Group. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#privacy" class="js-toast-link" data-toast="प्राइवेसी पॉलिसी">प्राइवेसी पॉलिसी</a>
+          <a href="#terms" class="js-toast-link" data-toast="उपयोग की शर्तें">उपयोग की शर्तें</a>
+          <a href="#cookies" class="js-toast-link" data-toast="कुकी नीति">कुकी नीति</a>
+          <a href="#editorial" class="js-toast-link" data-toast="संपादकीय नीति">संपादकीय नीति</a>
+          <a href="#correction" class="js-toast-link" data-toast="सुधार नीति">सुधार नीति</a>
+          <a href="#grievance" class="js-toast-link" data-toast="शिकायत निवारण">शिकायत निवारण</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop js-modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close js-close-modal" aria-label="बंद करें">✕</button>
+      <img class="modal-article-img js-modal-img" src="" alt="" />
+      <div class="meta-line">
+        <span class="meta-cat--red js-modal-cat"></span>
+        <span class="meta-dot meta-time--muted">•</span>
+        <span class="meta-time--muted js-modal-time"></span>
+      </div>
+      <h2 class="modal-article-title js-modal-title" id="article-modal-title"></h2>
+      <p class="modal-article-body js-modal-body"></p>
+      <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="./article.html" class="btn-primary-pill js-modal-full-link">पूरा लेख पढ़ें →</a>
+        <a href="./article.html?tab=summary" class="subcat-pill">ऐसे समझो (10 बिंदु)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Short Video Modal -->
+  <div class="modal-backdrop modal-backdrop--reel js-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="reel-viewer-shell">
+      <div class="reel-card-stage">
+        <img class="reel-stage-img js-video-img" src="./assets/ad345532f91f60a65e977a535601c5927bb96d5d.png" alt="शॉर्ट वीडियो" />
+        <div class="reel-stage-scrim"></div>
+        <div class="reel-top-controls">
+          <button type="button" class="reel-circle-icon-btn js-close-modal" aria-label="बंद करें">
+            <img src="./assets/2b27d848ebab9427045d424cea770b7b35c68fbe.svg" alt="" width="20" height="20" />
+          </button>
+          <button type="button" class="reel-circle-icon-btn js-reel-mute" aria-label="आवाज़ म्यूट/अनम्यूट करें">
+            <img src="./assets/d394e495a2ebd73d524fa0f27cba267eabf8d049.svg" alt="" width="20" height="20" />
+          </button>
+        </div>
+        <div class="reel-bottom-overlay">
+          <div class="reel-caption-box">
+            <span class="reel-patrika-badge">प</span>
+            <div>
+              <p style="font-size: 16px; font-weight: 700;">पत्रिका</p>
+              <p class="js-video-title" id="video-modal-title" style="font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.92);"></p>
+            </div>
+          </div>
+          <div class="reel-actions-col">
+            <button type="button" class="reel-side-action js-reel-like">
+              <img src="./assets/b5fa028b9d7afbfcf07c5c077746242e85471c0d.svg" alt="" width="26" height="26" />
+              <span class="js-reel-like-label">Like</span>
+            </button>
+            <button type="button" class="reel-side-action js-copy-link">
+              <img src="./assets/de6481228327198465292b4d5741f2e34b58c5e5.svg" alt="" width="26" height="26" />
+              <span>शेयर</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="reel-nav-col">
+        <button type="button" class="reel-nav-arrow js-reel-prev" aria-label="पिछला वीडियो">
+          <img src="./assets/4e7d99a626560fe6b93d34a03bcf52be646b65eb.svg" alt="" width="20" height="20" />
+        </button>
+        <button type="button" class="reel-nav-arrow reel-nav-arrow--down js-reel-next" aria-label="अगला वीडियो">
+          <img src="./assets/4e7d99a626560fe6b93d34a03bcf52be646b65eb.svg" alt="" width="20" height="20" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-panel search-modal-panel">
+      <div class="search-modal-head">
+        <h2 class="section-heading" id="search-modal-title">न्यूज खोजें</h2>
+        <button type="button" class="search-modal-close-red js-close-modal" aria-label="बंद करें">✕</button>
+      </div>
+      <form class="search-pill-bar js-search-form" action="./search.html" method="get">
+        <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+        <input type="search" name="q" class="search-pill-input js-search-input" placeholder="खोजने के लिए टाइप करें" />
+        <button type="submit" class="btn-primary-pill" style="padding: 8px 18px;">
+          <img src="./assets/e2d9b595d4017fcf6b5372165e6e81da32a4ea32.svg" alt="" width="16" height="16" />
+          <span>खोजें</span>
+        </button>
+      </form>
+      <div class="trending-topics-head">
+        <img src="./assets/904fe9b31b577098999e5a3ee3dd97bfc11564f1.svg" alt="" width="20" height="20" />
+        <span>ट्रेंडिंग टॉपिक्स</span>
+      </div>
+      <div class="trending-topics-list">
+        <a href="./search.html?q=%E0%A4%88%E0%A4%B0%E0%A4%BE%E0%A4%A8-%E0%A4%87%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%AF%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/c4aa33d7899aeaafc6c2ac4ba5d1256fea1d435d.png" alt="" />
+            <span class="trending-topic-title">ईरान-इजराइल युद्ध</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+        <a href="./search.html?q=IPL%202026" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/b0ad3112dbc65e2f507d89d5d68d19eec2bd085e.png" alt="" />
+            <span class="trending-topic-title">IPL 2026</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+        <a href="./search.html?q=%E0%A4%B8%E0%A5%8B%E0%A4%A8%E0%A5%87-%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A5%80%20%E0%A4%95%E0%A5%80%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%E0%A5%87%E0%A4%82" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/96721c055019adaf5f476a2981e1ebad25c929e8.png" alt="" />
+            <span class="trending-topic-title">सोने-चांदी की कीमतें</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+        <a href="./search.html?q=%E0%A4%8F%E0%A4%B2%E0%A4%AA%E0%A5%80%E0%A4%9C%E0%A5%80%20%E0%A4%B8%E0%A4%BF%E0%A4%B2%E0%A5%87%E0%A4%82%E0%A4%A1%E0%A4%B0%20%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A4%9F" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/0a64fe5ad63fbed1777a20de8fe5ff8bc02046fa.png" alt="" />
+            <span class="trending-topic-title">एलपीजी सिलेंडर संकट</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+      </div>
+      <div class="search-results js-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-panel modal-panel--narrow">
+      <button type="button" class="modal-close js-close-modal" aria-label="बंद करें">✕</button>
+      <h2 class="section-heading" id="login-modal-title" style="margin-bottom: 6px;">पत्रिका में लॉगिन करें</h2>
+      <p style="color: var(--muted); font-size: 15px; margin-bottom: 18px;">पर्सनलाइज्ड फीड और ई-पेपर पढ़ने के लिए साइन इन करें।</p>
+      <form class="js-login-form">
+        <div class="form-field">
+          <label for="login-contact">मोबाइल नंबर या ईमेल</label>
+          <input id="login-contact" type="text" required placeholder="उदा. name@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="login-pass">पासवर्ड</label>
+          <input id="login-pass" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn-primary-pill" style="width: 100%; justify-content: center;">लॉगिन करे</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>पसंदीदा शहर व राज्य — पत्रिका खाता</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="minimal-header">
+    <div class="container minimal-header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
+        <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+      </a>
+      <nav class="minimal-nav-links" aria-label="मुख्य शॉर्टकट">
+        <a href="./index.html">ताज़ा ख़बर</a>
+        <a href="./epaper.html">ई-पेपर</a>
+        <a href="./epaper-cities.html">शहर चुनें</a>
+        <a href="./pricing.html">पत्रिका+</a>
+        <a href="./profile.html" class="is-active">मेरी प्रोफ़ाइल</a>
+      </nav>
+      <div class="user-pill-wrap">
+        <button type="button" class="user-pill-btn js-user-menu-btn" aria-expanded="false">
+          <span class="user-pill-avatar">
+            <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="18" height="18" />
+          </span>
+          <span>•••6205</span>
+          <img src="./assets/423ad2ee8a762943854caf27f96caa36563aefe9.svg" alt="" width="16" height="16" />
+        </button>
+        <div class="user-pill-menu user-pill-menu--rich js-user-menu">
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/28e4d06150701a300766c236f044dd583d2c9016.svg" alt="" width="18" height="18" /></span>मेरी प्रोफ़ाइल</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./membership.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/6fc2a824a834463d6c8208bb80ddbeca6aa93894.svg" alt="" width="18" height="18" /></span>सदस्यता विवरण</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-theme-toggle"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>थीम</span><span class="js-theme-label" style="font-size:13px;color:var(--muted);">डार्क मोड</span></button>
+          <div class="rich-menu-row" style="cursor:default;"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/3f2e5b70d77f398fb0f9bb72b41367e5b78bf555.svg" alt="" width="18" height="18" /></span>डेटा सेवर</span><button type="button" class="toggle-switch is-on js-data-saver-toggle" aria-label="डेटा सेवर बदलें"></button></div>
+          <a href="./notifications.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/2cb032308582a0911f789e80840166a0892e23af.svg" alt="" width="18" height="18" /></span>अकाउंट सेटिंग</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-account-info-toast" data-msg="फ़ीडबैक भेजने के लिए धन्यवाद!"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/c2f313f90df16036737a7025e21e69283ab3a39c.svg" alt="" width="18" height="18" /></span>फीडबैक दें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></button>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>FAQs</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>नियम और शर्तें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>रिफंड पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>प्राइवेसी पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="auth-submit-btn js-open-signout-modal" style="height:40px;margin-top:6px;">
+            <img src="./assets/08667f90d25a633b9928c0620a6583b0f19e7906.svg" alt="" width="18" height="18" />
+            <span>लॉग आउट</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container account-shell-wrap">
+    <div class="account-shell">
+      <aside class="account-sidebar" aria-label="खाता मेनू">
+        <a href="./profile.html" class="account-profile-banner">
+          <img class="account-av" src="./assets/5d4c173076c658d9ff9347531d8d67e19c411fb0.png" alt="कुलदीप कुमार" />
+          <div style="flex:1;min-width:0;">
+            <strong class="js-sidebar-user-name">कुलदीप कुमार</strong>
+            <span class="js-sidebar-user-phone">+91 78454 58874</span>
+          </div>
+          <img src="./assets/c190a4176dc104cbeb56f52538e6d509353dd93b.svg" alt="" width="20" height="20" />
+        </a>
+
+        <div>
+          <div class="sidebar-group-title">आपकी फ़ीड</div>
+          <div class="sidebar-nav-list">
+            <a href="./profile.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/28e4d06150701a300766c236f044dd583d2c9016.svg" alt="" width="18" height="18" /></span>प्रोफ़ाइल</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./interests.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/38c921a9125f7a44cd43ac2c30c47f17f650746e.svg" alt="" width="18" height="18" /></span>रुचियाँ</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./my-cities.html" class="sidebar-nav-item is-active">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>शहर</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./following-authors.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/913fbb5cb056473481e99d3ac09b68fae3a41855.svg" alt="" width="18" height="18" /></span>लेखक</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./saved.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/54d467f987423f7f7d221f6c66ccb934d7a4a1e1.svg" alt="" width="18" height="18" /></span>सेव्ड लिंक्स</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./membership.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/14d60166dd7db6136d3f52769c921cb681b5c134.svg" alt="" width="18" height="18" /></span>मेंबरशिप डिटेल्स</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-group-title">खाता</div>
+          <div class="sidebar-nav-list">
+            <div class="sidebar-nav-item" style="cursor:default;">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>थीम</span>
+              <div class="sidebar-theme-switch">
+                <button type="button" class="sidebar-theme-btn is-active js-set-theme" data-theme="light">लाइट</button>
+                <button type="button" class="sidebar-theme-btn js-set-theme" data-theme="dark">डार्क</button>
+              </div>
+            </div>
+            <a href="./notifications.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/2236dc8a68c3218e69a504382715db7d78c9f84a.svg" alt="" width="18" height="18" /></span>सूचना सेटिंग्स</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <a href="./devices.html" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/900394bb43cad5042e5ae720af12ae19ee1a818c.svg" alt="" width="18" height="18" /></span>डिवाइस</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-group-title">नीति और सहायता</div>
+          <div class="sidebar-nav-list">
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="आपका डेटा एंड-टू-एंड सुरक्षित है।">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/aec8aae1e53e1019628a9dfa850b7dce3a4ea675.svg" alt="" width="18" height="18" /></span>प्राइवेसी और डेटा</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="पत्रिका डिजिटल सेवा नियम व शर्तें सक्रिय हैं।">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>नियम एवं शर्तें</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <a href="./pricing.html#faq" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>सामान्य प्रश्न</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="फ़ीडबैक के लिए धन्यवाद — हमारी संपादकीय टीम को आपका संदेश मिला।">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>फ़ीडबैक फ़ॉर्म</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <button type="button" class="sidebar-nav-item js-account-info-toast" data-msg="सहायता ईमेल: support@patrika.com • टोल-फ्री: 1800-180-7800">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>संपर्क करें</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </button>
+            <a href="./pricing.html#faq" class="sidebar-nav-item">
+              <span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/a49e76788f06d31dbf6d7d368402d0a2b94bc6e7.svg" alt="" width="18" height="18" /></span>रिफ़ंड नीति</span>
+              <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-signout-btn js-open-signout-modal" style="border:none;cursor:pointer;width:100%;">
+          <img src="./assets/6c94fd5da4736654707d8b65745bd73fc8c772f0.svg" alt="" width="18" height="18" />
+          <span>साइन आउट</span>
+        </button>
+      </aside>
+
+      <section>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <h1 class="account-main-title" style="margin:0;">शहर</h1>
+          <div class="search-modal-bar" style="width:min(300px,100%);">
+            <img src="./assets/ba41fe9f5467c98653bf16899a13b57decea7a92.svg" alt="" width="18" height="18" />
+            <input type="text" class="js-mycity-filter" placeholder="शहर या राज्य खोजे" />
+          </div>
+        </div>
+
+        <div class="account-card">
+          <div style="margin-bottom:18px;">
+            <div style="font-size:14px;color:var(--muted);margin-bottom:8px;">चुने हुए शहर</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;" class="js-selected-city-chips">
+              <button type="button" class="epaper-city-chip js-remove-city-chip" data-city="जयपुर" style="padding:5px 14px;font-size:14px;">जयपुर ×</button>
+              <button type="button" class="epaper-city-chip js-remove-city-chip" data-city="बालोद" style="padding:5px 14px;font-size:14px;">बालोद ×</button>
+              <button type="button" class="epaper-city-chip js-remove-city-chip" data-city="कोटा" style="padding:5px 14px;font-size:14px;">कोटा ×</button>
+            </div>
+          </div>
+
+          <div class="account-cities-grid js-account-states-grid">
+            <button type="button" class="account-state-card js-account-state-card" data-state="राजस्थान">
+              <img src="./assets/ce231304e0b9e92ed26cec53c2feb054e9fe5838.png" alt="राजस्थान" />
+              <span class="account-state-pill">2</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(37,131,238,0.12),rgba(0,0,0,0.72));">राजस्थान</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="मध्य प्रदेश">
+              <img src="./assets/ea4fcd5d6335c6e44686e225b56359a1778bb4a4.png" alt="मध्य प्रदेश" />
+              <span class="account-state-pill is-hidden">0</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(20,178,115,0.12),rgba(0,0,0,0.72));">मध्य प्रदेश</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="उत्तर प्रदेश">
+              <img src="./assets/0a703ad9dbacc0842bafd3086e24a99d60e9be38.png" alt="उत्तर प्रदेश" />
+              <span class="account-state-pill is-hidden">0</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(37,84,238,0.12),rgba(0,0,0,0.72));">उत्तर प्रदेश</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="छत्तीसगढ़">
+              <img src="./assets/3a21027a23cd5bb4381a163840d5498cb186a1e5.png" alt="छत्तीसगढ़" />
+              <span class="account-state-pill">1</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(238,90,37,0.12),rgba(0,0,0,0.72));">छत्तीसगढ़</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="दिल्ली">
+              <img src="./assets/1c091d90c56d2e802b6096f416a5c2b7593d004c.png" alt="दिल्ली" />
+              <span class="account-state-pill is-hidden">0</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(37,238,167,0.12),rgba(0,0,0,0.72));">दिल्ली</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="महाराष्ट्र">
+              <img src="./assets/196bde424c25698691f474603fcd5316e476a7fc.png" alt="महाराष्ट्र" />
+              <span class="account-state-pill is-hidden">0</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(238,97,37,0.12),rgba(0,0,0,0.72));">महाराष्ट्र</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="बिहार">
+              <img src="./assets/19717e67375286d6c2220d08627184ad022d2cc2.png" alt="बिहार" />
+              <span class="account-state-pill is-hidden">0</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(174,37,238,0.12),rgba(0,0,0,0.72));">बिहार</span>
+            </button>
+            <button type="button" class="account-state-card js-account-state-card" data-state="हरियाणा">
+              <img src="./assets/ce231304e0b9e92ed26cec53c2feb054e9fe5838.png" alt="हरियाणा" />
+              <span class="account-state-pill is-hidden">0</span>
+              <span class="account-state-overlay" style="background:linear-gradient(180deg,rgba(37,131,238,0.12),rgba(0,0,0,0.72));">हरियाणा</span>
+            </button>
+          </div>
+
+          <a href="./epaper.html" class="auth-submit-btn js-mycity-continue" style="text-decoration:none;">आगे बढ़ें (3)</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="minimal-footer">
+    <div class="container minimal-footer-inner">
+      <span>Copyright © 2026 Patrika Group. All Rights Reserved.</span>
+      <nav class="minimal-footer-links" aria-label="फुटर लिंक">
+        <a href="./profile.html">Privacy Policy</a>
+        <a href="./index.html">About Us</a>
+        <a href="./pricing.html">Terms and Conditions</a>
+        <a href="./pricing.html#faq">Refund Policy</a>
+        <a href="./profile.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop js-modal" id="city-picker-modal" role="dialog" aria-modal="true" aria-labelledby="city-modal-title">
+    <div class="city-picker-panel">
+      <div class="modal-header" style="padding:14px 20px 14px 28px;border-bottom:1px solid var(--border);margin:0;">
+        <h3 id="city-modal-title" class="modal-title" style="font-size:24px;line-height:36px;"><span class="js-city-modal-state">राजस्थान</span> · <span style="color:var(--muted);font-weight:400;" class="js-city-modal-count">शहर चुनें</span></h3>
+        <button type="button" class="city-modal-close-red js-close-modal" aria-label="बंद करें">
+          <img src="./assets/859fedddba0a2b7bbb5f6a3be771bdc587d49e81.svg" alt="बंद करें" width="20" height="20" />
+        </button>
+      </div>
+      <div style="padding:20px 24px;border-bottom:1px solid var(--border);">
+        <div class="search-modal-bar">
+          <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+          <input type="text" class="js-city-search" placeholder="शहर या जिला खोजें (Hindi / English)" />
+        </div>
+      </div>
+      <div class="city-picker-grid js-city-picker-grid"></div>
+      <div style="padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <span style="font-size:16px;font-weight:700;color:var(--muted);">कुल चयनित <span style="color:var(--primary);" class="js-modal-selected-count">0 शहर चुने गए</span></span>
+        <button type="button" class="btn-primary-pill js-close-modal" style="height:40px;padding:0 20px;font-weight:700;">सहेजें और बंद करें</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true"><div class="modal-panel search-modal-panel"><div class="modal-header"><h3 class="modal-title">खबरें खोजें</h3><button type="button" class="icon-btn js-close-modal">✕</button></div><div class="modal-body"><form class="search-modal-bar js-search-form" action="./search.html" method="get"><input type="text" name="q" class="js-search-input" placeholder="यहाँ लिखें..." /><button type="submit" class="btn-primary-pill">खोजें</button></form></div></div></div>
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true"></div>
+    <div class="modal-backdrop js-modal" id="signout-modal" role="dialog" aria-modal="true"><div class="confirm-modal-card"><div class="confirm-icon-circle"><img src="./assets/a2d096c1428a088e0bf9c71b3dc4c50a7a4d2dc8.svg" alt="" width="30" height="30" /></div><h3>साइन आउट करें?</h3><p>आप इस सत्र से बाहर हो जाएँगे और आपको फिर से शुरुआत करनी होगी।</p><div class="confirm-actions-row"><button type="button" class="btn-secondary-pill js-close-modal">रद्द करें</button><a href="./login.html" class="auth-submit-btn" style="text-decoration:none;height:46px;">साइन आउट</a></div></div></div>
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

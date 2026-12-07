@@ -1,0 +1,665 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>पत्रिका न्यूज़ ऐप डाउनलोड करें — ख़बर वही, रफ़्तार नई | पत्रिका</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <p class="topbar-date">21 अक्टूबर 2026, बुधवार</p>
+        <div class="topbar-links">
+          <a href="./app-download.html" class="topbar-link" style="color: var(--primary);">
+            <img src="./assets/310e66e207b8ca0ab31a3a38e75c4d31e00151cc.svg" alt="" width="18" height="18" />
+            <span>डाउनलोड ऎप</span>
+          </a>
+          <a href="./shorts.html" class="topbar-link">
+            <img src="./assets/0019c44cc669141c192ed5ba6e593fcf97e3eff9.svg" alt="" width="18" height="18" />
+            <span>शॉर्ट वीडियो</span>
+          </a>
+          <a href="./epaper.html" class="topbar-link js-open-epaper">
+            <img src="./assets/455cf43be2816f1bb6a4cc28299c6588e6dd8b5f.svg" alt="" width="18" height="18" />
+            <span>ई-पेपर</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="container navbar-inner">
+        <div class="navbar-left">
+          <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
+            <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+          </a>
+
+          <nav class="nav-pills" aria-label="मुख्य नेविगेशन">
+            <a href="./index.html" class="nav-pill">ताज़ा ख़बर</a>
+            <a href="./state.html" class="nav-pill">
+              <img class="nav-pill-icon" src="./assets/08da05a0a65b8ebbc8be34cf54915028e4d5817c.svg" alt="" width="14" height="15" />
+              राज्य
+            </a>
+            <a href="./topic.html" class="nav-pill nav-pill--avatar">
+              <img class="nav-pill-avatar" src="./assets/011e43884b08e3ff55fabd21b9a494c7034dd03d.png" alt="CJP" width="24" height="24" />
+              CJP
+            </a>
+            <a href="./topic.html?topic=CEE" class="nav-pill nav-pill--avatar">
+              <img class="nav-pill-avatar" src="./assets/5b5ea097b7f82d24af6a2f2631698b4755cf2b75.png" alt="CEE" width="24" height="24" />
+              CEE
+            </a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="./category.html" class="nav-pill">राष्ट्रीय</a>
+            <a href="./index.html#cat-world" class="nav-pill">विश्व</a>
+            <a href="./index.html#cat-business" class="nav-pill">बिजनेस</a>
+            <a href="./index.html#cat-sports" class="nav-pill">खेल</a>
+            <a href="./index.html#cat-entertainment" class="nav-pill">मनोरंजन</a>
+            <a href="./index.html#cat-health" class="nav-pill">स्वास्थ्य</a>
+            <div class="nav-more-wrap">
+              <button type="button" class="nav-pill js-more-toggle" aria-expanded="false" aria-haspopup="true">
+                और
+                <img class="nav-pill-chevron" src="./assets/60af8573aff238f7f02370a3b807d8ac608eee5b.svg" alt="" width="16" height="16" />
+              </button>
+              <div class="nav-dropdown js-more-menu" role="menu">
+                <a href="./live.html">लाइव ब्लॉग</a>
+                <a href="./article.html">विशेष लेख</a>
+                <a href="./article.html?tab=summary">ऐसे समझो (10 बिंदु)</a>
+                <a href="./shorts.html">शॉर्ट वीडियो</a>
+                <a href="./authors.html">पत्रिका लेखक</a>
+                <a href="./epaper.html">ई-पेपर</a>
+                <a href="./epaper-cities.html">ई-पेपर शहर चुनें</a>
+                <a href="./pricing.html">पत्रिका+ प्लान</a>
+                <a href="./app-download.html">ऐप डाउनलोड करें</a>
+                <a href="./profile.html">मेरी प्रोफ़ाइल</a>
+                <a href="./saved.html">सेव्ड लिंक्स</a>
+                <a href="./index.html#rashifal">राशिफल</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="navbar-actions">
+          <button type="button" class="icon-btn js-open-search" aria-label="खबरें खोजें">
+            <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+          </button>
+          <button type="button" class="btn-primary-pill js-open-login">
+            <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="20" height="20" />
+            <span>लॉगिन करे</span>
+          </button>
+          <button type="button" class="mobile-menu-btn js-mobile-toggle" aria-label="मेनू खोलें" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-drawer js-mobile-drawer">
+      <div class="mobile-drawer-grid">
+        <a href="./index.html" class="mobile-drawer-link">ताज़ा ख़बर</a>
+        <a href="./state.html" class="mobile-drawer-link">राज्य</a>
+        <a href="./topic.html" class="mobile-drawer-link">CJP</a>
+        <a href="./category.html" class="mobile-drawer-link">राष्ट्रीय</a>
+        <a href="./shorts.html" class="mobile-drawer-link">शॉर्ट वीडियो</a>
+        <a href="./app-download.html" class="mobile-drawer-link is-active">ऐप डाउनलोड</a>
+        <a href="./authors.html" class="mobile-drawer-link">पत्रिका लेखक</a>
+        <a href="./search.html" class="mobile-drawer-link">खोजें</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO BAND ==================== -->
+    <section class="app-hero-band">
+      <img class="app-hero-watermark" src="./assets/5a2133cdf312b9e8c7f0f48ef86742c9fc7554b5.svg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="app-hero-grid">
+          <div class="app-hero-copy">
+            <span class="app-kicker-pill">पत्रिका न्यूज़ ऐप</span>
+            <h1 class="app-hero-title">ख़बर वही,<br /><span>रफ़्तार नई।</span></h1>
+            <p class="app-hero-sub">ब्रेकिंग अलर्ट से लेकर आपके शहर की हर हलचल तक, सबसे पहले, सीधे आपकी जेब में।</p>
+            <div class="app-store-row">
+              <button type="button" class="app-store-btn js-toast-link" data-toast="App Store पर Patrika ऐप डाउनलोड करें">
+                <img src="./assets/636a5fe0a72e3a4b47003742a39939b4173e7cab.svg" alt="Download on the App Store" width="176" height="55" />
+              </button>
+              <button type="button" class="app-store-btn js-toast-link" data-toast="Google Play पर Patrika ऐप डाउनलोड करें">
+                <img src="./assets/ae7509a5084ce4dbbc55797be170eb31123f8d34.svg" alt="Get it on Google Play" width="176" height="55" />
+              </button>
+            </div>
+            <p class="app-hero-note">iPhone और Android · डाउनलोड मुफ़्त</p>
+          </div>
+
+          <div class="app-hero-stage">
+            <img class="app-hero-rings" src="./assets/a357430cecd57536916cdef19dc9d0604e8f54af.svg" alt="" aria-hidden="true" />
+            <img class="app-hero-hand" src="./assets/5d1076a85cf56985d3441d04c0a9580b58b05d99.png" alt="पत्रिका न्यूज़ ऐप मोबाइल मॉकअप" />
+
+            <div class="app-float-chip app-float-chip--1">
+              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <div>
+                <p class="app-float-title">ब्रेकिंग न्यूज़</p>
+                <p class="app-float-sub">अभी · पत्रिका</p>
+              </div>
+            </div>
+
+            <div class="app-float-chip app-float-chip--2">
+              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <div>
+                <p class="app-float-title">लाइव कवरेज</p>
+                <p class="app-float-sub">12 मि. पहले</p>
+              </div>
+            </div>
+
+            <div class="app-float-chip app-float-chip--3">
+              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <div>
+                <p class="app-float-title">आपका शहर</p>
+                <p class="app-float-sub">जयपुर · 5 नई ख़बरें</p>
+              </div>
+            </div>
+
+            <div class="app-float-chip app-float-chip--4">
+              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <div>
+                <p class="app-float-title">Quick News</p>
+                <p class="app-float-sub">स्वाइप करें</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TICKER STRIP ==================== -->
+    <div class="app-ticker-bar" aria-label="ताज़ा लाइव टिकर">
+      <div class="app-ticker-track">
+        <a href="./live.html" class="app-ticker-item"><span class="app-ticker-dot"></span>लाइव: मंत्रिमंडल विस्तार पर बड़ा अपडेट</a>
+        <a href="./article.html" class="app-ticker-item"><span class="app-ticker-dot"></span>ब्रेकिंग: रेपो रेट में बदलाव नहीं</a>
+        <a href="./state.html" class="app-ticker-item"><span class="app-ticker-dot"></span>राजस्थान: चार विभागों पर सस्पेंस</a>
+        <a href="./category.html" class="app-ticker-item"><span class="app-ticker-dot"></span>बड़ी खबर: महंगाई पर सरकार की नजर</a>
+        <a href="./category.html" class="app-ticker-item"><span class="app-ticker-dot"></span>मौसम अपडेट: तापमान में बदलाव के आसार</a>
+        <a href="./topic.html" class="app-ticker-item"><span class="app-ticker-dot"></span>बड़ी खबर: नई योजना के संकेत</a>
+        <a href="./state.html" class="app-ticker-item"><span class="app-ticker-dot"></span>किसानों के लिए नई जानकारी</a>
+      </div>
+    </div>
+
+    <!-- ==================== COMPARISON SECTION ==================== -->
+    <section class="app-compare-band">
+      <img class="app-compare-glow" src="./assets/e5c45599508260cdb88c6a728b697a7da8f3d336.svg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="app-compare-grid">
+          <div>
+            <span class="app-section-badge">आप क्या मिस कर रहे हैं</span>
+            <h2 class="app-section-heading">जब ख़बर आपको ढूँढती है,<br /><span>आप उसे नहीं</span></h2>
+            <p class="article-prose" style="font-size: 18px; line-height: 28px; color: var(--muted);">वेबसाइट पर ख़बर तभी मिलती है जब आप उसे खोजने आएँ। ऐप में ख़बर ख़ुद आपके पास आती है।</p>
+            <img class="app-compare-photo" src="./assets/b1a1f2ae5e535648660af7f11b76708e3786df6d.png" alt="टैबलेट पर समाचार पढ़ते पाठक" />
+          </div>
+
+          <div class="app-compare-table-card">
+            <table class="app-compare-table">
+              <thead>
+                <tr>
+                  <th>फ़ीचर</th>
+                  <th>वेबसाइट</th>
+                  <th>ऐप</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ब्रेकिंग अलर्ट सीधे लॉक स्क्रीन पर</td>
+                  <td><img src="./assets/e1760880d5e9c9219ab8a7648b61c7f02fdb2f93.svg" alt="नहीं" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>Quick News: एक स्वाइप में एक ख़बर</td>
+                  <td><img src="./assets/e1760880d5e9c9219ab8a7648b61c7f02fdb2f93.svg" alt="नहीं" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>इंटरनेट के बिना ऑफ़लाइन पढ़ना</td>
+                  <td><img src="./assets/e1760880d5e9c9219ab8a7648b61c7f02fdb2f93.svg" alt="नहीं" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>आपकी पसंद की पर्सनलाइज़्ड फ़ीड</td>
+                  <td><img src="./assets/e1760880d5e9c9219ab8a7648b61c7f02fdb2f93.svg" alt="नहीं" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>लाइव कवरेज पर हर अपडेट का नोटिफ़िकेशन</td>
+                  <td><img src="./assets/e1760880d5e9c9219ab8a7648b61c7f02fdb2f93.svg" alt="नहीं" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>ई-पेपर डाउनलोड और ज़ूम</td>
+                  <td><img src="./assets/e1760880d5e9c9219ab8a7648b61c7f02fdb2f93.svg" alt="नहीं" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>अपने राज्य और शहर की सीधी सूचना</td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+                <tr>
+                  <td>ख़बरें पढ़ना</td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                  <td><img src="./assets/2ce738b528ba836cb5fc79ebd378441530baf38b.svg" alt="हाँ" width="24" height="24" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO FEATURES SECTION ==================== -->
+    <section class="app-bento-band">
+      <div class="container">
+        <span class="app-section-badge" style="background: rgba(255, 255, 255, 0.14); color: var(--white);">ऐप के फ़ीचर</span>
+        <h2 class="app-section-heading" style="color: var(--white);">सब कुछ, <span>एक ही ऐप में</span></h2>
+
+        <div class="app-bento-grid">
+          <div class="bento-card bento-card--hero">
+            <div>
+              <div class="bento-icon-box" style="margin-bottom: 18px;">
+                <img src="./assets/b9a438235e933a01e45baca6556dff6b685cf445.svg" alt="" width="24" height="24" />
+              </div>
+              <h3 class="bento-card-title" style="font-size: 28px; line-height: 36px; margin-bottom: 8px;">Quick News</h3>
+              <p class="bento-card-desc" style="color: rgba(255,255,255,0.92);">24 राज्यों और 131 शहरों की स्थानीय ख़बरें, बस एक टैप में।</p>
+            </div>
+            <div class="bento-phones-preview">
+              <div class="bento-phone-shot">
+                <img src="./assets/638d1154c4ab62cf0dc801bbc8a114c4a331ba0f.png" alt="Quick News स्क्रीन 1" />
+              </div>
+              <div class="bento-phone-shot" style="transform: translateY(18px);">
+                <img src="./assets/638d1154c4ab62cf0dc801bbc8a114c4a331ba0f.png" alt="Quick News स्क्रीन 2" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/ae19724d2a577c74908fa9e40802da984802117a.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">ब्रेकिंग अलर्ट</h3>
+            <p class="bento-card-desc">बड़ी ख़बर आते ही सबसे पहले आपके फ़ोन पर। विषय और शहर आप ख़ुद चुनें।</p>
+          </div>
+
+          <div class="bento-card">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/577ee72cf9d9761baf30b60676e7d435b071650b.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">आपकी फ़ीड</h3>
+            <p class="bento-card-desc">जो आप पढ़ते हैं, उसी के हिसाब से सजी ख़बरें। फ़ालतू शोर नहीं।</p>
+          </div>
+
+          <div class="bento-card">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/8226431fac126565266d11bfd46f49f7ee3af5e5.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">ऑफ़लाइन पढ़ें</h3>
+            <p class="bento-card-desc">सुबह वाई-फ़ाई पर सेव करें, मेट्रो या सफ़र में बिना नेट पढ़ें।</p>
+          </div>
+
+          <div class="bento-card">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/6d99a9de9ce500f5d321d63075525061132b7679.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">ई-पेपर</h3>
+            <p class="bento-card-desc">अख़बार का हर पन्ना, हर शहर का एडिशन। ज़ूम करके पढ़ें, सेव करके रखें।</p>
+          </div>
+
+          <div class="bento-card bento-card--wide">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/294259e91e92c74a1b6a951a2aa4ef907512d1f4.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">ब्रेकिंग अलर्ट</h3>
+            <p class="bento-card-desc">बड़ी ख़बर आते ही सबसे पहले आपके फ़ोन पर। विषय और शहर आप ख़ुद चुनें।</p>
+          </div>
+
+          <div class="bento-card">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/a4eeffff34c2ca25358e408465de2fb6002386ff.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">राज्य और शहर</h3>
+            <p class="bento-card-desc">24 राज्यों और 131 शहरों की स्थानीय ख़बरें, बस एक टैप में।</p>
+          </div>
+
+          <div class="bento-card">
+            <img class="bento-glow-circle" src="./assets/d407fe3609e035dcec56a0098e41c0224ed5e87b.svg" alt="" aria-hidden="true" />
+            <div class="bento-icon-box"><img src="./assets/f0dc33138b9bb39245a1936e6dd96661a08e96c6.svg" alt="" width="24" height="24" /></div>
+            <h3 class="bento-card-title">शॉर्ट वीडियो</h3>
+            <p class="bento-card-desc">ख़बरें 30 सेकंड में, बिना वक़्त, बिना झंझट।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5 REASONS SECTION ==================== -->
+    <section class="app-reasons-band">
+      <img class="app-reasons-bg" src="./assets/20ccd838ee6c3ce612b1d6ab3cadffa169dccf03.png" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="app-reasons-grid">
+          <div>
+            <span class="app-section-badge">ऐप क्यों डाउनलोड करें</span>
+            <h2 class="app-section-heading">पाँच वजहें, <span>जो काफ़ी हैं</span></h2>
+            <p class="article-prose" style="font-size: 18px; line-height: 28px; color: var(--muted);">वेबसाइट पर ख़बर तभी मिलती है जब आप उसे खोजने आएँ। ऐप में ख़बर ख़ुद आपके पास आती है।</p>
+          </div>
+
+          <div class="app-reasons-list">
+            <div class="reason-row-card">
+              <span class="reason-num-box">1</span>
+              <div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">ऐप पर ख़बर पहले पहुँचती है</h3>
+                <p style="font-size: 16px; color: var(--muted);">वेबसाइट खोलने का इंतज़ार नहीं। नोटिफ़िकेशन आपके पास ख़ुद आता है, और ऐप सेकंडों में खुलता है।</p>
+              </div>
+            </div>
+
+            <div class="reason-row-card">
+              <span class="reason-num-box">2</span>
+              <div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">सिर्फ़ वही, जो आपके काम का</h3>
+                <p style="font-size: 16px; color: var(--muted);">अपने शहर, पसंदीदा विषय और खिलाड़ी चुनिए। बाकी शोर पीछे छूट जाएगा।</p>
+              </div>
+            </div>
+
+            <div class="reason-row-card">
+              <span class="reason-num-box">3</span>
+              <div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">हर ख़बर पर लेखक और स्रोत</h3>
+                <p style="font-size: 16px; color: var(--muted);">सत्यापित रिपोर्टिंग, साफ़ संपादकीय नीति और ग़लती होने पर खुला सुधार।</p>
+              </div>
+            </div>
+
+            <div class="reason-row-card">
+              <span class="reason-num-box">4</span>
+              <div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">कम डेटा, ज़्यादा ख़बरें</h3>
+                <p style="font-size: 16px; color: var(--muted);">हल्का ऐप, ऑफ़लाइन मोड और स्मार्ट इमेज लोडिंग से मोबाइल डेटा की बचत।</p>
+              </div>
+            </div>
+
+            <div class="reason-row-card">
+              <span class="reason-num-box">5</span>
+              <div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">डाउनलोड मुफ़्त, शुरुआत एक मिनट में</h3>
+                <p style="font-size: 16px; color: var(--muted);">iPhone और Android दोनों पर। न कोई फ़ॉर्म, न कोई झंझट।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ + BOTTOM CTA ==================== -->
+    <section class="page-band-white">
+      <div class="container">
+        <div class="app-faq-grid">
+          <div>
+            <span class="app-section-badge">अक्सर पूछे जाने वाले सवाल</span>
+            <h2 class="app-section-heading">जानना <span>ज़रूरी है</span></h2>
+            <p class="article-prose" style="font-size: 18px; line-height: 28px; color: var(--muted);">वेबसाइट पर ख़बर तभी मिलती है जब आप उसे खोजने आएँ। ऐप में ख़बर ख़ुद आपके पास आती है।</p>
+            <img src="./assets/6fc3ada97b948e47289204f83f95edf0b52399df.png" alt="पाठक सवाल" style="margin-top: 20px; width: 300px; max-width: 100%; height: auto;" />
+          </div>
+
+          <div class="faq-card js-faq-group">
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>क्या पत्रिका ऐप मुफ़्त है?</span>
+                <img class="faq-chevron" src="./assets/5b0cb1f2dbac8367a86ccf4f3e05e8f897defd35.svg" alt="" width="24" height="24" />
+              </button>
+              <div class="faq-ans">जी हाँ, पत्रिका ऐप पूरी तरह मुफ़्त है। आप बिना किसी शुल्क के सभी ताज़ा खबरें, वीडियो और ई-पेपर पढ़ सकते हैं।</div>
+            </div>
+
+            <div class="faq-item is-open">
+              <button type="button" class="faq-btn" aria-expanded="true">
+                <span>कौन-से फ़ोन पर चलेगा?</span>
+                <img class="faq-chevron" src="./assets/5b0cb1f2dbac8367a86ccf4f3e05e8f897defd35.svg" alt="" width="24" height="24" />
+              </button>
+              <div class="faq-ans">iPhone और Android दोनों पर</div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>क्या बिना इंटरनेट पढ़ सकते हैं?</span>
+                <img class="faq-chevron" src="./assets/5b0cb1f2dbac8367a86ccf4f3e05e8f897defd35.svg" alt="" width="24" height="24" />
+              </button>
+              <div class="faq-ans">हाँ, ऐप में ऑफ़लाइन रीडिंग मोड है। आप वाई-फ़ाई पर लेख व ई-पेपर सेव कर बाद में बिना इंटरनेट पढ़ सकते हैं।</div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>नोटिफ़िकेशन कैसे नियंत्रित करूँ?</span>
+                <img class="faq-chevron" src="./assets/5b0cb1f2dbac8367a86ccf4f3e05e8f897defd35.svg" alt="" width="24" height="24" />
+              </button>
+              <div class="faq-ans">ऐप सेटिंग्स में जाकर आप अपने पसंदीदा राज्य, शहर और श्रेणी के अनुसार अलर्ट ऑन या ऑफ कर सकते हैं।</div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>मेरा डेटा कितना सुरक्षित है?</span>
+                <img class="faq-chevron" src="./assets/5b0cb1f2dbac8367a86ccf4f3e05e8f897defd35.svg" alt="" width="24" height="24" />
+              </button>
+              <div class="faq-ans">पत्रिका आपकी निजता का पूरा सम्मान करता है और एन्क्रिप्टेड कनेक्शन व सख्त प्राइवेसी मानकों का पालन करता है।</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-cta-banner">
+          <img class="app-cta-phones" src="./assets/b672194ca7e9eec09c4b2716182019bd566b8ab0.png" alt="पत्रिका मोबाइल ऐप प्रीव्यू" />
+          <div class="app-cta-copy">
+            <h2 style="font-size: clamp(26px, 3vw, 40px); line-height: 1.2; font-weight: 700;">आज की सबसे बड़ी ख़बर, अगली बार सबसे पहले।</h2>
+            <p style="font-size: 18px; line-height: 28px; color: rgba(255,255,255,0.88);">अभी डाउनलोड करें और अपनी पहली ब्रेकिंग ख़बर का नोटिफ़िकेशन पाएँ।</p>
+            <div class="app-store-row">
+              <button type="button" class="app-store-btn js-toast-link" data-toast="App Store पर Patrika ऐप डाउनलोड करें">
+                <img src="./assets/636a5fe0a72e3a4b47003742a39939b4173e7cab.svg" alt="App Store" width="176" height="55" />
+              </button>
+              <button type="button" class="app-store-btn js-toast-link" data-toast="Google Play पर Patrika ऐप डाउनलोड करें">
+                <img src="./assets/ae7509a5084ce4dbbc55797be170eb31123f8d34.svg" alt="Google Play" width="176" height="55" />
+              </button>
+            </div>
+            <p class="app-hero-note">iPhone और Android · डाउनलोड मुफ़्त</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <img class="footer-watermark" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <div class="footer-logo-lockup">
+            <img class="footer-logo-mark" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="" width="60" height="56" />
+            <img class="footer-logo-wordmark" src="./assets/b49c6ccc0a61f52546a4b168a547db64776d1460.svg" alt="पत्रिका - सच्ची खबर, हर पल" width="135" height="66" />
+          </div>
+
+          <div class="footer-socials">
+            <a href="#instagram" class="social-btn js-toast-link" data-toast="Instagram पेज खोलें" aria-label="Instagram">
+              <img src="./assets/1a6e4e1c47ae8cd5deacddef08f5ebb415797d40.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#facebook" class="social-btn js-toast-link" data-toast="Facebook पेज खोलें" aria-label="Facebook">
+              <img src="./assets/869c1535c9e7d4bc257301369226a861c1bb5662.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#x" class="social-btn js-toast-link" data-toast="X (Twitter) पेज खोलें" aria-label="X">
+              <img src="./assets/c1da4e9e673965a455844109eef40ab9e09ad1a1.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#telegram" class="social-btn js-toast-link" data-toast="Telegram चैनल खोलें" aria-label="Telegram">
+              <img src="./assets/de7fd0ab96332818a38cf4bb905e9f901408b8b3.svg" alt="" width="35" height="36" />
+            </a>
+            <a href="#youtube" class="social-btn social-btn--yt js-toast-link" data-toast="YouTube चैनल खोलें" aria-label="YouTube">
+              <img class="yt-bg" src="./assets/b98007e48b1a32cc65a833e0ed9c6f9b53491105.svg" alt="" width="35" height="35" />
+              <img class="yt-play" src="./assets/b196706f30919517e03bc344ece1ea937e02aa59.svg" alt="" width="20" height="14" />
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-columns">
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>ख़बरें</h3>
+            </div>
+            <ul class="footer-link-list">
+              <li><a href="./category.html">राष्ट्रीय</a></li>
+              <li><a href="./index.html#cat-world">विश्व</a></li>
+              <li><a href="./index.html#cat-business">बिजनेस</a></li>
+              <li><a href="./index.html#cat-sports">खेल</a></li>
+              <li><a href="./index.html#cat-entertainment">मनोरंजन</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>और देखें</h3>
+            </div>
+            <ul class="footer-link-list">
+              <li><a href="./shorts.html">वीडियो</a></li>
+              <li><a href="./epaper.html" class="js-open-epaper">ई-पेपर</a></li>
+              <li><a href="./index.html#rashifal">राशिफल</a></li>
+              <li><a href="./authors.html">पत्रिका लेखक</a>
+                <a href="./epaper-cities.html">ई-पेपर शहर चुनें</a>
+                <a href="./pricing.html">पत्रिका+ प्लान</a>
+                <a href="./profile.html">मेरी प्रोफ़ाइल</a>
+                <a href="./saved.html">सेव्ड लिंक्स</a></li>
+              <li><a href="./state.html">राज्य</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>पत्रिका</h3>
+            </div>
+            <ul class="footer-link-list">
+              <li><a href="#about" class="js-toast-link" data-toast="पत्रिका समूह के बारे में">हमारे बारे में</a></li>
+              <li><a href="#contact" class="js-toast-link" data-toast="संपर्क विवरण">संपर्क करें</a></li>
+              <li><a href="#advertise" class="js-toast-link" data-toast="विज्ञापन पूछताछ">विज्ञापन दें</a></li>
+              <li><a href="#careers" class="js-toast-link" data-toast="पत्रिका करियर पोर्टल">करियर</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">
+              <span class="footer-col-bar"></span>
+              <h3>ऐप डाउनलोड करें</h3>
+            </div>
+            <div class="store-badges">
+              <button type="button" class="store-badge-btn js-toast-link" data-toast="Google Play पर Patrika ऐप">
+                <img class="store-icon" src="./assets/a264a64615ad1d3b388827a3723e4b5e2d1ee383.svg" alt="" width="21" height="24" />
+                <span class="store-badge-text">
+                  <span class="store-badge-sub" style="text-transform: uppercase;">GET IT ON</span>
+                  <img class="store-play-word" src="./assets/33172f80a110a0d281de15f5d919f229190cf87b.svg" alt="Google Play" width="74" height="15" />
+                </span>
+              </button>
+
+              <button type="button" class="store-badge-btn js-toast-link" data-toast="App Store पर Patrika ऐप">
+                <img class="store-icon" src="./assets/e192f137fa146b13bd164b378a3d6782c790dc2f.svg" alt="" width="20" height="24" />
+                <span class="store-badge-text">
+                  <span class="store-badge-sub">Download on the</span>
+                  <span class="store-badge-main">App Store</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="footer-copyright">Copyright © 2026 Patrika Group. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#privacy" class="js-toast-link" data-toast="प्राइवेसी पॉलिसी">प्राइवेसी पॉलिसी</a>
+          <a href="#terms" class="js-toast-link" data-toast="उपयोग की शर्तें">उपयोग की शर्तें</a>
+          <a href="#cookies" class="js-toast-link" data-toast="कुकी नीति">कुकी नीति</a>
+          <a href="#editorial" class="js-toast-link" data-toast="संपादकीय नीति">संपादकीय नीति</a>
+          <a href="#correction" class="js-toast-link" data-toast="सुधार नीति">सुधार नीति</a>
+          <a href="#grievance" class="js-toast-link" data-toast="शिकायत निवारण">शिकायत निवारण</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-panel search-modal-panel">
+      <div class="search-modal-head">
+        <h2 class="section-heading" id="search-modal-title">न्यूज खोजें</h2>
+        <button type="button" class="search-modal-close-red js-close-modal" aria-label="बंद करें">✕</button>
+      </div>
+      <form class="search-pill-bar js-search-form" action="./search.html" method="get">
+        <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
+        <input type="search" name="q" class="search-pill-input js-search-input" placeholder="खोजने के लिए टाइप करें" />
+        <button type="submit" class="btn-primary-pill" style="padding: 8px 18px;">
+          <img src="./assets/e2d9b595d4017fcf6b5372165e6e81da32a4ea32.svg" alt="" width="16" height="16" />
+          <span>खोजें</span>
+        </button>
+      </form>
+      <div class="trending-topics-head">
+        <img src="./assets/904fe9b31b577098999e5a3ee3dd97bfc11564f1.svg" alt="" width="20" height="20" />
+        <span>ट्रेंडिंग टॉपिक्स</span>
+      </div>
+      <div class="trending-topics-list">
+        <a href="./search.html?q=%E0%A4%88%E0%A4%B0%E0%A4%BE%E0%A4%A8-%E0%A4%87%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%AF%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/c4aa33d7899aeaafc6c2ac4ba5d1256fea1d435d.png" alt="" />
+            <span class="trending-topic-title">ईरान-इजराइल युद्ध</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+        <a href="./search.html?q=IPL%202026" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/b0ad3112dbc65e2f507d89d5d68d19eec2bd085e.png" alt="" />
+            <span class="trending-topic-title">IPL 2026</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+        <a href="./search.html?q=%E0%A4%B8%E0%A5%8B%E0%A4%A8%E0%A5%87-%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A5%80%20%E0%A4%95%E0%A5%80%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%E0%A5%87%E0%A4%82" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/96721c055019adaf5f476a2981e1ebad25c929e8.png" alt="" />
+            <span class="trending-topic-title">सोने-चांदी की कीमतें</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+        <a href="./search.html?q=%E0%A4%8F%E0%A4%B2%E0%A4%AA%E0%A5%80%E0%A4%9C%E0%A5%80%20%E0%A4%B8%E0%A4%BF%E0%A4%B2%E0%A5%87%E0%A4%82%E0%A4%A1%E0%A4%B0%20%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A4%9F" class="trending-topic-row">
+          <div class="trending-topic-left">
+            <img class="trending-topic-thumb" src="./assets/0a64fe5ad63fbed1777a20de8fe5ff8bc02046fa.png" alt="" />
+            <span class="trending-topic-title">एलपीजी सिलेंडर संकट</span>
+          </div>
+          <img src="./assets/c92aa1e59da40385c8269015182409c456f826c1.svg" alt="" width="18" height="18" />
+        </a>
+      </div>
+      <div class="search-results js-search-results"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-panel modal-panel--narrow">
+      <button type="button" class="modal-close js-close-modal" aria-label="बंद करें">✕</button>
+      <h2 class="section-heading" id="login-modal-title" style="margin-bottom: 6px;">पत्रिका में लॉगिन करें</h2>
+      <p style="color: var(--muted); font-size: 15px; margin-bottom: 18px;">पर्सनलाइज्ड फीड और ई-पेपर पढ़ने के लिए साइन इन करें।</p>
+      <form class="js-login-form">
+        <div class="form-field">
+          <label for="login-contact">मोबाइल नंबर या ईमेल</label>
+          <input id="login-contact" type="text" required placeholder="उदा. name@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="login-pass">पासवर्ड</label>
+          <input id="login-pass" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn-primary-pill" style="width: 100%; justify-content: center;">लॉगिन करे</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
