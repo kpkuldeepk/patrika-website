@@ -492,7 +492,7 @@ h4 {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 220;
   background: rgba(18, 20, 24, 0.48);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -10633,5 +10633,11 @@ h4 {
 
   .reader-pager-dock::-webkit-scrollbar {
     display: none;
+  }
+
+  .quote-box {
+    margin: 0;
+    width: 100%;
+    padding: 20px 18px;
   }
 }

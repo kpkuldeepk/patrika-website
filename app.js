@@ -341,6 +341,9 @@
   }
 
   if (mobileBtn && mobileDrawer) {
+    if (mobileDrawer.parentElement !== document.body) {
+      document.body.appendChild(mobileDrawer);
+    }
     renderMobileDrawer();
     mobileBtn.addEventListener('click', () => {
       renderMobileDrawer();
@@ -998,6 +1001,7 @@
 
   // ==================== MODALS ====================
   function openModal(id) {
+    if (id === 'article-modal') return;
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.classList.add('is-open');
@@ -1027,44 +1031,35 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
-  // Article Modal
-  const artImg = document.querySelector('.js-modal-img');
-  const artCat = document.querySelector('.js-modal-cat');
-  const artTime = document.querySelector('.js-modal-time');
-  const artTitle = document.querySelector('.js-modal-title');
-  const artBody = document.querySelector('.js-modal-body');
-
-  function openArticle({ title, category, time, image, summary, isPlus }) {
+  // Navigate directly to the full article page when any news item is clicked
+  function openArticle({ title, category, time, image, summary, isPlus, href }) {
     if (isPlus && !isPatrikaSubscribed()) {
       redirectToPricing('./' + currentPageName + window.location.search, 'plus');
       return;
     }
-    if (artImg) {
-      artImg.src = image || '';
-      artImg.style.display = image ? 'block' : 'none';
+    if (href && href !== '#' && !/^javascript:/i.test(href) && !/^(?:\.\/)?article\.html$/i.test(href.trim())) {
+      window.location.href = href;
+      return;
     }
-    if (artCat) artCat.textContent = category || 'समाचार';
-    if (artTime) artTime.textContent = time || 'अभी';
-    if (artTitle) artTitle.textContent = title || '';
-    if (artBody) artBody.textContent = summary || '';
-    const fullLink = document.querySelector('.js-modal-full-link');
-    if (fullLink) {
-      const params = new URLSearchParams({
-        title: title || '',
-        cat: category || 'राजनीति',
-        time: time || 'अभी',
-        img: image || '',
-        summary: summary || '',
-      });
-      if (isPlus) params.set('plus', '1');
-      fullLink.setAttribute('href', './article.html?' + params.toString());
-    }
-    openModal('article-modal');
+    const params = new URLSearchParams({
+      title: title || '',
+      cat: category || 'राजनीति',
+      time: time || 'अभी',
+      img: image || '',
+      summary: summary || '',
+    });
+    if (isPlus) params.set('plus', '1');
+    window.location.href = './article.html?' + params.toString();
   }
 
   document.querySelectorAll('.js-article-trigger').forEach((card) => {
     card.addEventListener('click', (e) => {
+      const nestedLink = e.target.closest('a[href]');
+      if (nestedLink && nestedLink !== card && !nestedLink.classList.contains('js-article-trigger')) {
+        return;
+      }
       e.preventDefault();
+      const rawHref = card.dataset.href || (card.tagName === 'A' ? card.getAttribute('href') : '');
       const isPlus = isPlusArticleElement(card);
       openArticle({
         title: card.dataset.title,
@@ -1073,6 +1068,7 @@
         image: card.dataset.image,
         summary: card.dataset.summary,
         isPlus,
+        href: rawHref,
       });
     });
   });
