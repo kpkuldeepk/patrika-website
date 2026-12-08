@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="636" height="636" viewBox="0 0 636 636" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 10">
+<g id="Ellipse 11">
+<circle cx="318" cy="318" r="318" fill="url(#paint0_radial_3263_36828)" fill-opacity="0.04"/>
+<circle cx="318" cy="318" r="317.5" stroke="white" stroke-opacity="0.15"/>
+</g>
+<g id="Ellipse 10">
+<circle cx="318" cy="318" r="278" fill="url(#paint1_radial_3263_36828)" fill-opacity="0.12"/>
+<circle cx="318" cy="318" r="277.5" stroke="white" stroke-opacity="0.15"/>
+</g>
+<g id="Ellipse 9">
+<circle cx="318" cy="318" r="238" fill="url(#paint2_radial_3263_36828)" fill-opacity="0.22"/>
+<circle cx="318" cy="318" r="237.5" stroke="white" stroke-opacity="0.15"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_3263_36828" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(318 318) rotate(90) scale(318)">
+<stop offset="0.82794" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<radialGradient id="paint1_radial_3263_36828" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(318 318) rotate(90) scale(278)">
+<stop offset="0.82794" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<radialGradient id="paint2_radial_3263_36828" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(318 318) rotate(90) scale(238)">
+<stop offset="0.82794" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+</defs>
+</svg>
