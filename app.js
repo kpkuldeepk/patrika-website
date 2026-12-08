@@ -38,11 +38,23 @@
 
   function isPatrikaSubscribed() {
     try {
+      if (!isUserLoggedIn()) return false;
       const mData = JSON.parse(localStorage.getItem('patrika_membership') || 'null');
       return Boolean(mData && mData.plan && mData.active !== false);
     } catch (_) {
       return false;
     }
+  }
+
+  function isPlusArticleElement(el) {
+    return Boolean(
+      el && (
+        el.classList.contains('card-small-plus') ||
+        el.closest('.card-small-plus, .plus-corner-badge, .premium-box') ||
+        el.querySelector('.plus-corner-badge') ||
+        /प्रीमियम|प्लस/i.test((el.dataset && el.dataset.category) || '')
+      )
+    );
   }
 
   function redirectToPricing(targetHref, reason) {
@@ -156,7 +168,7 @@
     const plusLink = e.target.closest('.premium-box a.link-more');
     const isPlusArticle = Boolean(
       e.target.closest('.card-small-plus, .plus-corner-badge') ||
-      (articleCard && (articleCard.classList.contains('card-small-plus') || articleCard.closest('.premium-box') || articleCard.querySelector('.plus-corner-badge') || /प्रीमियम|प्लस/i.test(articleCard.dataset.category || '')))
+      isPlusArticleElement(articleCard)
     );
 
     if (isPlusArticle || plusLink) {
@@ -170,18 +182,749 @@
   // ==================== HEADER & NAVIGATION ====================
   const mobileBtn = document.querySelector('.js-mobile-toggle');
   const mobileDrawer = document.querySelector('.js-mobile-drawer');
+  const MOBILE_DRAWER_CATEGORIES = [
+    {
+      label: 'राष्ट्रीय',
+      links: [
+        { label: 'सभी राष्ट्रीय खबरें', href: './category.html' },
+        { label: 'राजनीति', href: './category.html#sec-politics' },
+        { label: 'कानून', href: './category.html#sec-law' },
+        { label: 'चुनाव', href: './category.html#sec-election' },
+      ],
+    },
+    {
+      label: 'क्रिकेट',
+      links: [
+        { label: 'क्रिकेट व खेल समाचार', href: './index.html#cat-sports' },
+        { label: 'CEE विशेष कवरेज', href: './topic.html?topic=CEE' },
+      ],
+    },
+    {
+      label: 'बॉलीवुड',
+      links: [
+        { label: 'मनोरंजन व सिनेमा', href: './index.html#cat-entertainment' },
+      ],
+    },
+    {
+      label: 'राजनीति',
+      links: [
+        { label: 'राष्ट्रीय राजनीति', href: './category.html#sec-politics' },
+        { label: 'राज्य समाचार', href: './state.html' },
+        { label: 'CJP विशेष कवरेज', href: './topic.html' },
+      ],
+    },
+    {
+      label: 'व्यवसाय',
+      links: [
+        { label: 'बिज़नेस व बाज़ार', href: './index.html#cat-business' },
+      ],
+    },
+    {
+      label: 'स्वास्थ्य',
+      links: [
+        { label: 'स्वास्थ्य व लाइफस्टाइल', href: './index.html#cat-health' },
+      ],
+    },
+    {
+      label: 'ज्योतिष',
+      links: [
+        { label: 'धर्म व ज्योतिष', href: './index.html#cat-religion' },
+        { label: 'आज का राशिफल', href: './index.html#rashifal' },
+      ],
+    },
+  ];
+
+  function escapeDrawerText(val) {
+    return String(val || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMobileDrawer() {
+    if (!mobileDrawer) return;
+    const user = getAuthUser();
+    const isLogged = Boolean(user && user.loggedIn);
+    const displayName = isLogged ? (user.name || user.maskedPhone || 'पत्रिका पाठक') : 'लॉगिन करें';
+    const initialChar = isLogged ? (Array.from(displayName.trim())[0] || 'प') : 'लॉ';
+    const isShortsActive = currentPageName === 'shorts.html';
+    const profileSub = isLogged ? 'प्रोफ़ाइल देखें' : 'प्रोफ़ाइल और सदस्यता देखें';
+
+    mobileDrawer.innerHTML = `
+      <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="मोबाइल नेविगेशन मेनू">
+        <button type="button" class="mobile-drawer-close js-mobile-close" aria-label="मेनू बंद करें">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="${isLogged ? './profile.html' : './login.html'}" class="mdrawer-profile ${isLogged ? '' : 'js-drawer-login-link'}">
+          <span class="mdrawer-avatar">
+            ${escapeDrawerText(initialChar)}
+            ${isLogged ? '<img class="mdrawer-avatar-plus" src="./assets/plus-badge-gold.png" alt="" width="24" height="24" />' : ''}
+          </span>
+          <span class="mdrawer-profile-text">
+            <strong class="mdrawer-user-name">${escapeDrawerText(displayName)}</strong>
+            <span class="mdrawer-profile-link">${profileSub} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+        <div class="mdrawer-mode-block">
+          <p class="mdrawer-section-label">पढ़ने का तरीक़ा</p>
+          <div class="mdrawer-mode-switch" role="group" aria-label="पढ़ने का तरीक़ा चुनें">
+            <a href="./index.html" class="mdrawer-mode-pill ${isShortsActive ? '' : 'is-active'}">क्लासिक</a>
+            <a href="./shorts.html" class="mdrawer-mode-pill ${isShortsActive ? 'is-active' : ''}">शॉर्ट्स</a>
+          </div>
+        </div>
+
+        <div class="mdrawer-cards">
+          <a href="./pricing.html" class="mdrawer-promo-card mdrawer-promo-card--gold">
+            <span class="mdrawer-promo-copy">
+              <strong class="mdrawer-promo-title">पत्रिका प्लस</strong>
+              <span class="mdrawer-promo-sub">खास खबर, खास अंदाज में</span>
+            </span>
+            <span class="mdrawer-plus-circle">
+              <img src="./assets/plus-badge-gold.png" alt="" width="24" height="24" />
+            </span>
+          </a>
+
+          <a href="./index.html#opinion" class="mdrawer-promo-card mdrawer-promo-card--opinion">
+            <span class="mdrawer-promo-copy">
+              <strong class="mdrawer-promo-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 4h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5v2h2V9H7zm4 0v2h6V9h-6z"/>
+                </svg>
+                ओपिनियन
+              </strong>
+              <span class="mdrawer-promo-sub">हर मुद्दे पर नया नजरिया</span>
+            </span>
+            <img class="mdrawer-opinion-portrait" src="./assets/892a05e02a8a423489e018822001673f86583709.png" alt="गुलाब कोठारी" width="76" height="76" />
+          </a>
+        </div>
+
+        <div class="mdrawer-cats">
+          <p class="mdrawer-section-label">न्यूज कैटेगरीज़</p>
+          <div class="mdrawer-cat-list">
+            ${MOBILE_DRAWER_CATEGORIES.map((cat) => `
+              <div class="mdrawer-cat-item">
+                <button type="button" class="mdrawer-cat-trigger js-drawer-cat-toggle" aria-expanded="false">
+                  <span>${escapeDrawerText(cat.label)}</span>
+                  <svg class="mdrawer-cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="mdrawer-cat-sublinks">
+                  ${cat.links.map((l) => `<a href="${l.href}" class="mdrawer-cat-sublink">${escapeDrawerText(l.label)}</a>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="mdrawer-footer-links">
+          <a href="./epaper.html" class="mdrawer-chip-link js-open-epaper">ई-पेपर</a>
+          <a href="./state.html" class="mdrawer-chip-link">राज्य</a>
+          <a href="./app-download.html" class="mdrawer-chip-link">ऐप डाउनलोड</a>
+          ${isLogged ? '<button type="button" class="mdrawer-chip-link js-drawer-signout">लॉग आउट</button>' : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function closeMobileDrawer() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+  }
+
   if (mobileBtn && mobileDrawer) {
+    renderMobileDrawer();
     mobileBtn.addEventListener('click', () => {
+      renderMobileDrawer();
       const open = mobileDrawer.classList.toggle('is-open');
       mobileBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
     });
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('is-open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      });
+
+    mobileDrawer.addEventListener('click', (e) => {
+      if (e.target === mobileDrawer || e.target.closest('.js-mobile-close')) {
+        closeMobileDrawer();
+        return;
+      }
+      const catTrigger = e.target.closest('.js-drawer-cat-toggle');
+      if (catTrigger) {
+        const item = catTrigger.closest('.mdrawer-cat-item');
+        if (item) {
+          const expanded = item.classList.toggle('is-expanded');
+          catTrigger.setAttribute('aria-expanded', String(expanded));
+        }
+        return;
+      }
+      if (e.target.closest('.js-drawer-login-link')) {
+        e.preventDefault();
+        closeMobileDrawer();
+        redirectToLogin('./profile.html');
+        return;
+      }
+      if (e.target.closest('.js-drawer-signout')) {
+        closeMobileDrawer();
+        openModal('signout-modal');
+        return;
+      }
+      if (e.target.closest('a')) {
+        closeMobileDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+        closeMobileDrawer();
+      }
     });
   }
+
+  function createBackButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'header-back-btn js-header-back';
+    btn.setAttribute('aria-label', 'पीछे जाएं');
+    btn.innerHTML = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>`;
+    return btn;
+  }
+
+  function getBackFallbackHref() {
+    if (currentPageName === 'epaper-view.html' || currentPageName === 'epaper-cities.html') return './epaper.html';
+    if (ACCOUNT_GATED_PAGES.includes(currentPageName) && currentPageName !== 'profile.html') return './profile.html';
+    return './index.html';
+  }
+
+  function getInnerPageTitle() {
+    if (currentPageName === 'shorts.html') return 'शॉर्ट वीडियो';
+    if (currentPageName === 'category.html') {
+      return document.querySelector('.page-heading-title')?.textContent.trim() || 'राष्ट्रीय';
+    }
+    if (currentPageName === 'state.html') {
+      return document.querySelector('.js-state-heading')?.textContent.trim() || 'राज्य समाचार';
+    }
+    if (currentPageName === 'topic.html') {
+      const qTopic = urlParams.get('topic');
+      return (qTopic && qTopic.trim()) || document.querySelector('.breadcrumb-current')?.textContent.trim() || 'विशेष विषय';
+    }
+    if (currentPageName === 'article.html') {
+      return urlParams.get('cat')?.trim() || 'पूरी ख़बर';
+    }
+    if (currentPageName === 'live.html') return 'लाइव अपडेट';
+    if (currentPageName === 'authors.html') return 'पत्रिका लेखक';
+    if (currentPageName === 'author.html') {
+      return document.querySelector('.js-author-name')?.textContent.trim() || 'लेखक';
+    }
+    if (currentPageName === 'search.html') return 'खबरें खोजें';
+    if (currentPageName === 'app-download.html') return 'पत्रिका ऐप';
+    if (currentPageName === 'epaper.html') return 'ई-पेपर';
+    if (currentPageName === 'epaper-cities.html') return 'शहर चुनें';
+    if (currentPageName === 'epaper-view.html') return 'ई-पेपर रीडर';
+    if (currentPageName === 'pricing.html') return 'पत्रिका प्लस';
+    if (currentPageName === 'login.html') return 'लॉगिन करें';
+    if (currentPageName === 'profile.html') return 'मेरी प्रोफ़ाइल';
+    if (currentPageName === 'membership.html') return 'सदस्यता विवरण';
+    if (currentPageName === 'interests.html') return 'आपको क्या पसंद है?';
+    if (currentPageName === 'my-cities.html') return 'शहर चुनें';
+    if (currentPageName === 'following-authors.html') return 'फ़ॉलो किए गए लेखक';
+    if (currentPageName === 'saved.html') return 'सेव्ड लिंक्स';
+    if (currentPageName === 'notifications.html') return 'सूचना सेटिंग्स';
+    if (currentPageName === 'devices.html') return 'मैनेज डिवाइस';
+    return (document.title.split('—')[0] || '').trim() || 'पत्रिका';
+  }
+
+  function syncHeaderPageTitle() {
+    const titleText = getInnerPageTitle();
+    document.querySelectorAll('.js-header-page-title').forEach((el) => {
+      el.textContent = titleText;
+    });
+  }
+
+  function createHeaderTitleEl() {
+    const span = document.createElement('span');
+    span.className = 'header-page-title js-header-page-title';
+    span.textContent = getInnerPageTitle();
+    return span;
+  }
+
+  function initAppHeaderBackButtons() {
+    const isHomePage = currentPageName === 'index.html' || currentPageName === '';
+    document.body.classList.toggle('is-inner-page', !isHomePage);
+    if (currentPageName) {
+      const slug = currentPageName.replace(/\.html$/i, '').replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
+      document.body.classList.add('page-' + slug);
+    }
+    if (document.querySelector('.account-shell')) {
+      document.body.classList.add('page-account');
+    }
+    if (!isHomePage) {
+      document.querySelectorAll('.site-header .navbar-left').forEach((navLeft) => {
+        if (!navLeft.querySelector('.js-header-back')) {
+          const backBtn = createBackButton();
+          navLeft.prepend(backBtn);
+          if (!navLeft.querySelector('.js-header-page-title')) {
+            backBtn.after(createHeaderTitleEl());
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll('.minimal-header .minimal-header-inner').forEach((inner) => {
+      const logo = inner.querySelector('.brand-logo');
+      if (logo) {
+        const existingDesktopImg = logo.querySelector('img:not(.brand-logo-mobile)');
+        if (existingDesktopImg && !existingDesktopImg.classList.contains('brand-logo-desktop')) {
+          existingDesktopImg.classList.add('brand-logo-desktop');
+        }
+        if (!logo.querySelector('.brand-logo-mobile')) {
+          const mobileMark = document.createElement('img');
+          mobileMark.className = 'brand-logo-mobile';
+          mobileMark.src = './assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png';
+          mobileMark.alt = 'पत्रिका';
+          mobileMark.width = 30;
+          mobileMark.height = 30;
+          logo.appendChild(mobileMark);
+        }
+
+        if (!inner.querySelector('.minimal-header-left')) {
+          const leftGroup = document.createElement('div');
+          leftGroup.className = 'minimal-header-left';
+          if (!isHomePage) {
+            leftGroup.appendChild(createBackButton());
+            leftGroup.appendChild(createHeaderTitleEl());
+          }
+          logo.parentNode.insertBefore(leftGroup, logo);
+          leftGroup.appendChild(logo);
+        }
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const backBtn = e.target.closest('.js-header-back');
+      if (!backBtn) return;
+      e.preventDefault();
+      if (document.body.classList.contains('is-profile-editing')) {
+        document.body.classList.remove('is-profile-editing');
+        const eb = document.querySelector('.js-toggle-profile-edit');
+        if (eb) eb.textContent = 'बदलें';
+        return;
+      }
+      let sameOrigin = false;
+      try {
+        if (document.referrer) {
+          sameOrigin = new URL(document.referrer).origin === window.location.origin;
+        }
+      } catch (_) {}
+      if (window.history.length > 1 && sameOrigin && !/login\.html/i.test(document.referrer)) {
+        window.history.back();
+      } else {
+        window.location.href = getBackFallbackHref();
+      }
+    });
+  }
+
+  const NO_BOTTOM_NAV_SUBPAGES = [
+    'membership.html',
+    'interests.html',
+    'my-cities.html',
+    'following-authors.html',
+    'saved.html',
+    'notifications.html',
+    'devices.html',
+    'login.html',
+    'pricing.html',
+    'epaper-view.html',
+  ];
+
+  function getMobileBottomNavKey() {
+    if (currentPageName === 'app-download.html') return 'install';
+    if (['epaper.html', 'epaper-cities.html', 'epaper-view.html'].includes(currentPageName)) return 'epaper';
+    if (currentPageName === 'shorts.html') return 'shorts';
+    if (currentPageName === 'profile.html' || NO_BOTTOM_NAV_SUBPAGES.includes(currentPageName)) {
+      return 'you';
+    }
+    return 'home';
+  }
+
+  function injectMobileBottomNav() {
+    if (NO_BOTTOM_NAV_SUBPAGES.includes(currentPageName)) {
+      document.body.classList.add('has-no-bottom-nav');
+      return;
+    }
+    if (document.querySelector('.mobile-bottom-nav')) return;
+    const activeKey = getMobileBottomNavKey();
+    const items = [
+      {
+        key: 'home',
+        label: 'होम',
+        href: './index.html',
+        icon: './assets/nav-home.svg',
+        activeIcon: './assets/nav-home-fill.svg',
+        cls: '',
+      },
+      {
+        key: 'install',
+        label: 'इनस्टॉल ऎप',
+        href: './app-download.html',
+        icon: './assets/nav-install.svg',
+        activeIcon: './assets/nav-install-fill.svg',
+        cls: '',
+      },
+      {
+        key: 'epaper',
+        label: 'ई-पेपर',
+        href: './epaper.html',
+        icon: './assets/nav-epaper.svg',
+        activeIcon: './assets/nav-epaper-fill.svg',
+        cls: 'js-open-epaper',
+      },
+      {
+        key: 'shorts',
+        label: 'शॉर्ट्स',
+        href: './shorts.html',
+        icon: './assets/nav-shorts.svg',
+        activeIcon: './assets/nav-shorts-fill.svg',
+        cls: '',
+      },
+      {
+        key: 'you',
+        label: 'आप',
+        href: './profile.html',
+        icon: './assets/nav-you.svg',
+        activeIcon: './assets/nav-you-fill.svg',
+        cls: '',
+      },
+    ];
+
+    const nav = document.createElement('nav');
+    nav.className = 'mobile-bottom-nav';
+    nav.setAttribute('aria-label', 'मोबाइल नेविगेशन');
+    nav.innerHTML = items.map((item) => {
+      const isActive = item.key === activeKey;
+      return `
+        <a href="${item.href}" class="mbnav-item ${item.cls} ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
+          <span class="mbnav-icon" aria-hidden="true">
+            <img class="mbnav-icon-inactive" src="${item.icon}" alt="" width="18" height="18" />
+            <img class="mbnav-icon-active" src="${item.activeIcon}" alt="" width="18" height="18" />
+          </span>
+          <span class="mbnav-label">${item.label}</span>
+        </a>`;
+    }).join('');
+    document.body.appendChild(nav);
+  }
+
+  function initMobileAppPages() {
+    // 1. Article & Live native reader enhancements (Screenshot 1)
+    if (currentPageName === 'article.html' || currentPageName === 'live.html') {
+      const authorNameLine = document.querySelector('.author-bar .author-name-line');
+      if (authorNameLine && !authorNameLine.querySelector('.article-author-follow-pill')) {
+        const followPill = document.createElement('button');
+        followPill.type = 'button';
+        followPill.className = 'article-author-follow-pill';
+        followPill.textContent = 'फ़ॉलो करें';
+        followPill.addEventListener('click', () => {
+          const following = followPill.classList.toggle('is-following');
+          followPill.textContent = following ? 'फ़ॉलो किया ✓' : 'फ़ॉलो करें';
+          showToast(following ? 'लेखक को फ़ॉलो किया गया' : 'अनफ़ॉलो किया गया');
+        });
+        authorNameLine.appendChild(followPill);
+      }
+
+      if (!document.querySelector('.article-mobile-float-bar')) {
+        const floatBar = document.createElement('div');
+        floatBar.className = 'article-mobile-float-bar';
+        floatBar.innerHTML = `
+          <button type="button" class="article-mobile-float-btn js-scroll-reactions">
+            <img src="./assets/54f6875b2720bbef3fc59b8f7d8b40688c2519dc.svg" alt="" width="18" height="18" />
+            <span>प्रतिक्रिया</span>
+          </button>
+          <button type="button" class="article-mobile-float-btn js-scroll-comments">
+            <img src="./assets/2a171529c84551b402ebd09f60c0dfdb65df04f1.svg" alt="" width="18" height="18" />
+            <span>कमेंट</span>
+          </button>
+        `;
+        floatBar.querySelector('.js-scroll-reactions')?.addEventListener('click', () => {
+          const target = document.querySelector('.js-reactions-group');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          else showToast('प्रतिक्रिया अनुभाग');
+        });
+        floatBar.querySelector('.js-scroll-comments')?.addEventListener('click', () => {
+          const target = document.getElementById('comments') || document.querySelector('.js-comments-list');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          else showToast('कमेंट्स देखें');
+        });
+        document.body.appendChild(floatBar);
+      }
+    }
+
+    // 2. Profile Mobile Hub (Screenshot 5) toggling seamlessly with Edit Profile form
+    if (currentPageName === 'profile.html') {
+      const headerInner = document.querySelector('.minimal-header .minimal-header-inner');
+      if (headerInner && !headerInner.querySelector('.js-toggle-profile-edit')) {
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'mobile-profile-edit-btn js-toggle-profile-edit';
+        editBtn.textContent = 'बदलें';
+        editBtn.addEventListener('click', () => {
+          const editing = document.body.classList.toggle('is-profile-editing');
+          editBtn.textContent = editing ? 'बंद करें' : 'बदलें';
+        });
+        headerInner.appendChild(editBtn);
+      }
+
+      const mainSection = document.querySelector('.account-shell > section');
+      const profileCard = mainSection?.querySelector('.account-card');
+      if (mainSection && profileCard && !mainSection.querySelector('.mobile-profile-hub')) {
+        const hub = document.createElement('div');
+        hub.className = 'mobile-profile-hub';
+
+        function renderProfileHub() {
+          const u = getAuthUser() || {};
+          const name = u.name || document.querySelector('.js-prof-name')?.value || 'कुलदीप कुमार';
+          const initial = Array.from(name.trim())[0] || 'K';
+          const phone = u.phone ? `+91 ${u.phone}` : `+91 ${document.querySelector('.js-prof-phone')?.value || '9829056205'}`;
+          const gender = u.gender || document.querySelector('.js-gender-group .gender-pill.is-active')?.dataset.gender || 'पुरुष';
+          const dob = u.dob || document.querySelector('.js-prof-dob')?.value || '01/01/1990';
+          const subActive = isPatrikaSubscribed();
+
+          let interestsCount = 3;
+          let citiesCount = 3;
+          try {
+            const st = JSON.parse(localStorage.getItem('patrika_interests') || 'null');
+            if (Array.isArray(st)) interestsCount = st.length;
+          } catch (_) {}
+          try {
+            const sc = JSON.parse(localStorage.getItem('patrika_my_cities') || 'null');
+            if (Array.isArray(sc)) citiesCount = sc.length;
+          } catch (_) {}
+
+          hub.innerHTML = `
+            <div class="mp-hero">
+              <div class="mp-avatar-circle">${escapeDrawerText(initial)}</div>
+              <h2 class="mp-user-name">${escapeDrawerText(name)}</h2>
+              <p class="mp-user-meta">${escapeDrawerText(phone)}</p>
+              <p class="mp-user-meta">${escapeDrawerText(gender)} &bull; ${escapeDrawerText(dob)}</p>
+            </div>
+
+            <a href="${subActive ? './membership.html' : './pricing.html'}" class="mp-plus-card">
+              <span class="mp-plus-left">
+                <img src="./assets/plus-badge-gold.png" alt="" width="36" height="36" />
+                <span>
+                  <strong class="mp-plus-title">पत्रिका प्लस</strong>
+                  <span class="mp-plus-sub">${subActive ? 'सक्रिय • वार्षिक सदस्यता' : 'प्रीमियम प्लान चुनें'}</span>
+                </span>
+              </span>
+              <span class="mp-plus-wm" aria-hidden="true">&rsaquo;</span>
+            </a>
+
+            <div>
+              <h3 class="mp-block-title">एक नज़र में</h3>
+              <div class="mp-stats-grid">
+                <a href="./interests.html" class="mp-stat-card">
+                  <strong class="mp-stat-num" style="color:#2563eb;">${interestsCount}</strong>
+                  <span class="mp-stat-label">विषय</span>
+                </a>
+                <a href="./my-cities.html" class="mp-stat-card">
+                  <strong class="mp-stat-num" style="color:#16a34a;">${citiesCount}</strong>
+                  <span class="mp-stat-label">शहर</span>
+                </a>
+                <a href="./following-authors.html" class="mp-stat-card">
+                  <strong class="mp-stat-num" style="color:#9333ea;">4</strong>
+                  <span class="mp-stat-label">फ़ॉलोइंग</span>
+                </a>
+                <a href="./index.html" class="mp-stat-card">
+                  <strong class="mp-stat-num" style="color:#ea580c;">1</strong>
+                  <span class="mp-stat-label">डे स्ट्रीक</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="mp-block-title">आपकी फ़ीड</h3>
+              <div class="mp-group-card">
+                <a href="./interests.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/38c921a9125f7a44cd43ac2c30c47f17f650746e.svg" alt="" width="18" height="18" /></span>
+                    <span>
+                      <strong class="mp-row-title">रुचियाँ</strong>
+                      <span class="mp-row-sub">आप ${interestsCount} श्रेणियों को फ़ॉलो करते हैं</span>
+                    </span>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+                <a href="./my-cities.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>
+                    <span>
+                      <strong class="mp-row-title">शहर</strong>
+                      <span class="mp-row-sub">${citiesCount} चुने गए स्थानीय संस्करण</span>
+                    </span>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+                <a href="./following-authors.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/913fbb5cb056473481e99d3ac09b68fae3a41855.svg" alt="" width="18" height="18" /></span>
+                    <span>
+                      <strong class="mp-row-title">लेखक</strong>
+                      <span class="mp-row-sub">आपके पसंदीदा संपादक व रिपोर्टर</span>
+                    </span>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+                <a href="./saved.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/54d467f987423f7f7d221f6c66ccb934d7a4a1e1.svg" alt="" width="18" height="18" /></span>
+                    <span>
+                      <strong class="mp-row-title">सेव्ड लिंक्स</strong>
+                      <span class="mp-row-sub">बाद में पढ़ने के लिए सुरक्षित ख़बरें</span>
+                    </span>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+                <a href="./membership.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/14d60166dd7db6136d3f52769c921cb681b5c134.svg" alt="" width="18" height="18" /></span>
+                    <span>
+                      <strong class="mp-row-title">मेंबरशिप डिटेल्स</strong>
+                      <span class="mp-row-sub">प्लान और पेमेंट इतिहास देखें</span>
+                    </span>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="mp-block-title">खाता</h3>
+              <div class="mp-group-card">
+                <div class="mp-row" style="cursor:default;">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">थीम</strong>
+                  </span>
+                  <div class="sidebar-theme-switch">
+                    <button type="button" class="sidebar-theme-btn is-active js-set-theme" data-theme="light">लाइट</button>
+                    <button type="button" class="sidebar-theme-btn js-set-theme" data-theme="dark">डार्क</button>
+                  </div>
+                </div>
+                <a href="./notifications.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/2236dc8a68c3218e69a504382715db7d78c9f84a.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">सूचना सेटिंग्स</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+                <a href="./devices.html" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/900394bb43cad5042e5ae720af12ae19ee1a818c.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">डिवाइस</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="mp-block-title">नीति और सहायता</h3>
+              <div class="mp-group-card">
+                <button type="button" class="mp-row js-account-info-toast" data-msg="आपका डेटा एंड-टू-एंड सुरक्षित है।">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/aec8aae1e53e1019628a9dfa850b7dce3a4ea675.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">प्राइवेसी और डेटा</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </button>
+                <button type="button" class="mp-row js-account-info-toast" data-msg="पत्रिका डिजिटल सेवा नियम व शर्तें सक्रिय हैं।">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">नियम एवं शर्तें</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </button>
+                <a href="./pricing.html#faq" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">सामान्य प्रश्न</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+                <button type="button" class="mp-row js-account-info-toast" data-msg="फ़ीडबैक के लिए धन्यवाद — हमारी संपादकीय टीम को आपका संदेश मिला।">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">फ़ीडबैक फ़ॉर्म</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </button>
+                <button type="button" class="mp-row js-account-info-toast" data-msg="सहायता ईमेल: support@patrika.com • टोल-फ्री: 1800-180-7800">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/0c2a1b1803186aebaba6b747e347db30e655cad7.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">संपर्क करें</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </button>
+                <a href="./pricing.html#faq" class="mp-row">
+                  <span class="mp-row-left">
+                    <span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/a49e76788f06d31dbf6d7d368402d0a2b94bc6e7.svg" alt="" width="18" height="18" /></span>
+                    <strong class="mp-row-title">रिफ़ंड नीति</strong>
+                  </span>
+                  <img src="./assets/dd9a44565fad21088a5cf5e9031454bbbc5bf3f1.svg" alt="" width="20" height="20" />
+                </a>
+              </div>
+            </div>
+
+            <button type="button" class="sidebar-signout-btn js-open-signout-modal" style="border:none;cursor:pointer;width:100%;">
+              <img src="./assets/6c94fd5da4736654707d8b65745bd73fc8c772f0.svg" alt="" width="18" height="18" />
+              <span>साइन आउट</span>
+            </button>
+          `;
+        }
+
+        renderProfileHub();
+        profileCard.before(hub);
+
+        profileCard.querySelector('form')?.addEventListener('submit', () => {
+          setTimeout(() => {
+            renderProfileHub();
+            hub.querySelectorAll('.js-set-theme').forEach((btn) => {
+              btn.addEventListener('click', () => applyTheme(btn.dataset.theme === 'dark' ? 'dark' : 'light'));
+            });
+            hub.querySelectorAll('.js-account-info-toast').forEach((btn) => {
+              btn.addEventListener('click', () => showToast(btn.dataset.msg || 'सेटिंग्स अपडेट की गईं'));
+            });
+            hub.querySelectorAll('.js-open-signout-modal').forEach((btn) => {
+              btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('signout-modal');
+              });
+            });
+            document.body.classList.remove('is-profile-editing');
+            const eb = document.querySelector('.js-toggle-profile-edit');
+            if (eb) eb.textContent = 'बदलें';
+          }, 20);
+        });
+        profileCard.querySelector('button[type="reset"]')?.addEventListener('click', () => {
+          document.body.classList.remove('is-profile-editing');
+          const eb = document.querySelector('.js-toggle-profile-edit');
+          if (eb) eb.textContent = 'बदलें';
+        });
+      }
+    }
+  }
+
+  initAppHeaderBackButtons();
+  injectMobileBottomNav();
+  initMobileAppPages();
 
   const moreToggle = document.querySelector('.js-more-toggle');
   const moreMenu = document.querySelector('.js-more-menu');
@@ -292,6 +1035,10 @@
   const artBody = document.querySelector('.js-modal-body');
 
   function openArticle({ title, category, time, image, summary, isPlus }) {
+    if (isPlus && !isPatrikaSubscribed()) {
+      redirectToPricing('./' + currentPageName + window.location.search, 'plus');
+      return;
+    }
     if (artImg) {
       artImg.src = image || '';
       artImg.style.display = image ? 'block' : 'none';
@@ -318,7 +1065,7 @@
   document.querySelectorAll('.js-article-trigger').forEach((card) => {
     card.addEventListener('click', (e) => {
       e.preventDefault();
-      const isPlus = card.classList.contains('card-small-plus') || Boolean(card.closest('.premium-box')) || Boolean(card.querySelector('.plus-corner-badge')) || /प्रीमियम|प्लस/i.test(card.dataset.category || '');
+      const isPlus = isPlusArticleElement(card);
       openArticle({
         title: card.dataset.title,
         category: card.dataset.category,
@@ -353,7 +1100,41 @@
   const reelTopControls = document.querySelector('#video-modal .reel-top-controls');
   const muteBtn = document.querySelector('#video-modal .js-reel-mute');
   const likeBtn = document.querySelector('#video-modal .js-reel-like');
-  const videoTriggers = Array.from(document.querySelectorAll('.js-video-trigger'));
+  const videoTriggers = Array.from(document.querySelectorAll('.short-card.js-video-trigger'));
+
+  // Inline horizontal video player inside .yt-embed-card (never opens Short Video modal)
+  document.querySelectorAll('.yt-embed-card').forEach((card) => {
+    card.querySelectorAll('.js-inline-yt-play').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (card.querySelector('.yt-inline-player-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'yt-inline-player-wrap';
+        const video = document.createElement('video');
+        video.className = 'yt-inline-video';
+        video.src = trigger.dataset.video || './assets/videos/short-1.mp4';
+        if (trigger.dataset.image) video.poster = trigger.dataset.image;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'yt-inline-close';
+        closeBtn.setAttribute('aria-label', 'वीडियो बंद करें');
+        closeBtn.textContent = '✕';
+        closeBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          video.pause();
+          wrap.remove();
+        });
+        wrap.appendChild(video);
+        wrap.appendChild(closeBtn);
+        card.appendChild(wrap);
+        video.play().catch(() => {});
+      });
+    });
+  });
   let activeReelIndex = 0;
   let isReelMuted = false;
   const likedReels = new Set();
@@ -703,9 +1484,47 @@
     });
   }
 
-  // Search Modal (2611:48702)
-  const searchInput = document.querySelector('.js-search-input');
-  const searchResults = document.querySelector('.js-search-results');
+  // Search Modal (2611:48702) + Recent Searches + Styled Empty State
+  const RECENT_SEARCH_KEY = 'patrika_recent_searches';
+
+  function loadRecentSearches() {
+    try {
+      const raw = localStorage.getItem(RECENT_SEARCH_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string' && x.trim()) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveRecentSearch(rawQuery) {
+    const clean = (rawQuery || '').trim();
+    if (!clean) return loadRecentSearches();
+    const next = [clean, ...loadRecentSearches().filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 6);
+    try {
+      localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+    } catch (_) {}
+    return next;
+  }
+
+  function removeRecentSearch(term) {
+    const next = loadRecentSearches().filter((item) => item !== term);
+    try {
+      localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+    } catch (_) {}
+    return next;
+  }
+
+  function clearRecentSearches() {
+    try {
+      localStorage.removeItem(RECENT_SEARCH_KEY);
+    } catch (_) {}
+  }
+
+  const searchModalEl = document.getElementById('search-modal');
+  const searchFormEl = document.querySelector('#search-modal .js-search-form');
+  const searchInput = document.querySelector('#search-modal .js-search-input');
+  const searchResults = document.querySelector('#search-modal .js-search-results');
   const trendingBlock = document.querySelector('#search-modal .trending-topics-list');
   const trendingHead = document.querySelector('#search-modal .trending-topics-head');
   const allArticles = Array.from(document.querySelectorAll('.js-article-trigger')).map((el) => ({
@@ -714,53 +1533,173 @@
     time: el.dataset.time || '',
     image: el.dataset.image || '',
     summary: el.dataset.summary || '',
+    isPlus: isPlusArticleElement(el),
   }));
 
+  let recentBlock = null;
+  if (searchModalEl && searchFormEl) {
+    recentBlock = document.createElement('div');
+    recentBlock.className = 'recent-searches-wrap js-recent-searches is-hidden';
+    recentBlock.innerHTML = `
+      <div class="recent-searches-head">
+        <span class="recent-searches-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>हाल की खोजें</span>
+        </span>
+        <button type="button" class="recent-clear-btn js-clear-recent-searches">सब हटाएँ</button>
+      </div>
+      <div class="recent-chips-row js-recent-chips"></div>`;
+    searchFormEl.insertAdjacentElement('afterend', recentBlock);
+
+    recentBlock.querySelector('.js-clear-recent-searches')?.addEventListener('click', () => {
+      clearRecentSearches();
+      renderRecentSearches();
+      showToast('हाल की खोजें हटा दी गईं');
+    });
+  }
+
+  function renderRecentSearches() {
+    if (!recentBlock) return;
+    const items = loadRecentSearches();
+    const row = recentBlock.querySelector('.js-recent-chips');
+    const queryVal = (searchInput?.value || '').trim();
+    const shouldShow = items.length > 0 && (!queryVal || (searchResults && Boolean(searchResults.querySelector('.search-empty-card'))));
+    recentBlock.classList.toggle('is-hidden', !shouldShow);
+    if (!row) return;
+    row.innerHTML = '';
+    items.forEach((term) => {
+      const chip = document.createElement('div');
+      chip.className = 'recent-search-chip';
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = term;
+
+      const remBtn = document.createElement('button');
+      remBtn.type = 'button';
+      remBtn.className = 'recent-chip-remove';
+      remBtn.setAttribute('aria-label', `${term} हटाएँ`);
+      remBtn.textContent = '×';
+      remBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        removeRecentSearch(term);
+        renderRecentSearches();
+      });
+
+      const activateChip = () => {
+        if (searchInput) {
+          searchInput.value = term;
+          searchInput.focus();
+        }
+        saveRecentSearch(term);
+        renderSearch(term);
+      };
+
+      chip.addEventListener('click', activateChip);
+      chip.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateChip();
+        }
+      });
+
+      chip.appendChild(labelSpan);
+      chip.appendChild(remBtn);
+      row.appendChild(chip);
+    });
+  }
+
   function renderSearch(query) {
-    if (!searchResults) return;
-    const q = (query || '').trim().toLowerCase();
-    if (!q && trendingBlock) {
-      trendingBlock.style.display = '';
+    if (!searchResults) {
+      renderRecentSearches();
+      return;
+    }
+    const rawQ = (query || '').trim();
+    const q = rawQ.toLowerCase();
+    if (!q) {
+      if (trendingBlock) trendingBlock.style.display = '';
       if (trendingHead) trendingHead.style.display = '';
       searchResults.innerHTML = '';
+      renderRecentSearches();
       return;
     }
     if (trendingBlock) trendingBlock.style.display = 'none';
     if (trendingHead) trendingHead.style.display = 'none';
 
-    const matches = q
-      ? allArticles.filter(
-          (a) =>
-            a.title.toLowerCase().includes(q) ||
-            a.category.toLowerCase().includes(q) ||
-            a.summary.toLowerCase().includes(q)
-        )
-      : allArticles.slice(0, 6);
+    const matches = allArticles.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q) ||
+        a.summary.toLowerCase().includes(q)
+    );
 
     searchResults.innerHTML = '';
     if (!matches.length) {
-      searchResults.innerHTML = '<p style="color: var(--muted);">कोई मिलती-जुलती खबर नहीं मिली। पूरी खोज के लिए खोजें दबाएं।</p>';
+      const card = document.createElement('div');
+      card.className = 'search-empty-card';
+      card.innerHTML = `
+        <span class="search-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8.5" y1="8.5" x2="13.5" y2="13.5"/></svg>
+        </span>
+        <h3 class="search-empty-title"></h3>
+        <p class="search-empty-desc">कृपया दूसरा शब्द आज़माएँ या सभी खबरों के आर्काइव में खोजें।</p>
+        <div class="search-empty-actions">
+          <button type="button" class="search-empty-btn search-empty-btn--ghost js-search-reset">खोज साफ़ करें</button>
+          <a href="./search.html?q=${encodeURIComponent(rawQ)}" class="search-empty-btn search-empty-btn--primary js-search-all-link">सभी खबरों में खोजें →</a>
+        </div>`;
+      card.querySelector('.search-empty-title').textContent = `"${rawQ}" से जुड़ी कोई खबर नहीं मिली`;
+      card.querySelector('.js-search-reset')?.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        renderSearch('');
+      });
+      card.querySelector('.js-search-all-link')?.addEventListener('click', () => {
+        saveRecentSearch(rawQ);
+      });
+      searchResults.appendChild(card);
+      renderRecentSearches();
       return;
     }
 
+    renderRecentSearches();
     matches.slice(0, 6).forEach((item) => {
       const div = document.createElement('div');
       div.className = 'search-result-item';
       div.innerHTML = `
         <div class="meta-line" style="margin-bottom: 4px;">
-          <span class="meta-cat--red">${item.category}</span>
+          <span class="meta-cat--red"></span>
           <span class="meta-dot meta-time--muted">•</span>
-          <span class="meta-time--muted">${item.time}</span>
+          <span class="meta-time--muted"></span>
         </div>
-        <p style="font-weight: 700; font-size: 16px;">${item.title}</p>
+        <p style="font-weight: 700; font-size: 16px;"></p>
       `;
+      div.querySelector('.meta-cat--red').textContent = item.category;
+      div.querySelectorAll('.meta-time--muted')[1].textContent = item.time;
+      div.querySelector('p').textContent = item.title;
       div.addEventListener('click', () => {
+        saveRecentSearch(rawQ || item.title);
         closeAllModals();
         openArticle(item);
       });
       searchResults.appendChild(div);
     });
   }
+
+  let searchSaveTimer = null;
+  searchFormEl?.addEventListener('submit', () => {
+    const q = (searchInput?.value || '').trim();
+    if (q) saveRecentSearch(q);
+  });
+
+  document.querySelectorAll('#search-modal .trending-topic-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const title = row.querySelector('.trending-topic-title')?.textContent?.trim();
+      if (title) saveRecentSearch(title);
+    });
+  });
 
   document.querySelector('.js-open-search')?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
@@ -770,7 +1709,19 @@
   });
 
   searchInput?.addEventListener('input', (e) => {
+    const val = (e.target.value || '').trim();
+    clearTimeout(searchSaveTimer);
+    if (val.length >= 2) {
+      searchSaveTimer = setTimeout(() => {
+        saveRecentSearch(val);
+        renderRecentSearches();
+      }, 650);
+    }
     renderSearch(e.target.value);
+  });
+
+  searchInput?.addEventListener('search', () => {
+    renderSearch(searchInput.value);
   });
 
   // Login Button & Global Header Auth State Sync Across All Pages
@@ -853,7 +1804,13 @@
     } catch (_) {}
     closeAllModals();
     showToast('पत्रिका खाते में सफलतापूर्वक लॉगिन हो गया');
-    setTimeout(() => { window.location.reload(); }, 450);
+    setTimeout(() => {
+      if (!isPatrikaSubscribed()) {
+        window.location.href = `./pricing.html?reason=welcome&redirect=${encodeURIComponent('./' + currentPageName + window.location.search)}`;
+      } else {
+        window.location.reload();
+      }
+    }, 450);
   });
 
   // E-paper & Toast triggers
@@ -894,6 +1851,7 @@
       const st = btn.dataset.state || btn.textContent.trim();
       if (stateHeading) stateHeading.textContent = st;
       if (stateCrumb) stateCrumb.textContent = st;
+      syncHeaderPageTitle();
       showToast(st + ' की ताज़ा ख़बरें दिखाई जा रही हैं');
     });
   });
@@ -1003,9 +1961,52 @@
     });
   });
 
-  // Comment Likes & Live Composer
-  function bindLikeButton(btn) {
+  // Comment Likes, Auth Gate & Live Composer (Only logged-in user's own comments can edit/delete)
+  function redirectToCommentLogin() {
+    showToast('कमेंट करने के लिए कृपया पहले लॉगिन करें');
+    const targetUrl = './' + currentPageName + window.location.search + '#comments';
+    setTimeout(() => {
+      redirectToLogin(targetUrl);
+    }, 350);
+  }
+
+  const currentUserAuth = getAuthUser();
+  const currentUserPhone = currentUserAuth ? ((currentUserAuth.phone || '').replace(/\D/g, '') || 'default') : '';
+  const commentScopeKey = 'patrika_comments_' + currentPageName + '_' + (urlParams.get('title') || 'default').slice(0, 48);
+
+  function loadStoredComments() {
+    try {
+      const raw = localStorage.getItem(commentScopeKey);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveStoredComments(list) {
+    try {
+      localStorage.setItem(commentScopeKey, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function updateCommentCountLabel() {
+    const countLink = document.querySelector('.js-comments-count-link');
+    if (!countLink) return;
+    const total = 14 + loadStoredComments().length;
+    const textNode = Array.from(countLink.childNodes).find((n) => n.nodeType === Node.TEXT_NODE);
+    if (textNode) {
+      textNode.textContent = `\n                सभी कमेंट्स देखें (${total})\n                `;
+    }
+    countLink.dataset.toast = `सभी ${total} कमेंट्स दिखाए जा रहे हैं`;
+  }
+
+  function bindLikeButton(btn, storedId) {
+    if (!btn) return;
     btn.addEventListener('click', () => {
+      if (!isUserLoggedIn()) {
+        redirectToCommentLogin();
+        return;
+      }
       const liked = btn.classList.toggle('is-liked');
       const base = parseInt(btn.dataset.likes || '0', 10);
       const count = liked ? base + 1 : base;
@@ -1017,45 +2018,295 @@
           ? './assets/ddbd8f101291d1fa453d29be5af7ac6363773132.svg'
           : './assets/54f6875b2720bbef3fc59b8f7d8b40688c2519dc.svg';
       }
+      if (storedId) {
+        const list = loadStoredComments();
+        const found = list.find((c) => c.id === storedId);
+        if (found) {
+          found.liked = liked;
+          saveStoredComments(list);
+        }
+      }
     });
   }
-  document.querySelectorAll('.js-comment-like').forEach(bindLikeButton);
+  document.querySelectorAll('.js-comment-like').forEach((btn) => bindLikeButton(btn, null));
 
   const commentForm = document.querySelector('.js-comment-form');
   const commentInput = document.querySelector('.js-comment-input');
   const commentsList = document.querySelector('.js-comments-list');
+
+  function bindReplyButton(btn, authorName) {
+    if (!btn || !commentInput || !commentForm) return;
+    btn.classList.remove('js-toast-link');
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!isUserLoggedIn()) {
+        redirectToCommentLogin();
+        return;
+      }
+      const prefix = `@${authorName} `;
+      if (!commentInput.value.startsWith(prefix)) {
+        commentInput.value = prefix + commentInput.value;
+      }
+      commentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => commentInput.focus(), 180);
+    });
+  }
+
+  if (commentsList) {
+    commentsList.querySelectorAll('.comment-item').forEach((item) => {
+      const author = item.querySelector('.comment-author')?.textContent?.trim() || 'पाठक';
+      item.querySelectorAll('.comment-action-btn').forEach((btn) => {
+        if (!btn.classList.contains('js-comment-like') && btn.textContent.includes('जवाब दें')) {
+          bindReplyButton(btn, author);
+        }
+      });
+    });
+  }
+
+  function isOwnComment(commentObj) {
+    return Boolean(isUserLoggedIn() && commentObj && commentObj.ownerPhone && commentObj.ownerPhone === currentUserPhone);
+  }
+
+  function renderFormattedCommentText(targetEl, rawText, extraAuthor) {
+    if (!targetEl) return;
+    const text = rawText || '';
+    targetEl.textContent = '';
+    if (!text) return;
+
+    const knownNames = new Set();
+    if (extraAuthor) knownNames.add(extraAuthor.trim());
+    document.querySelectorAll('.comments-stack .comment-author').forEach((el) => {
+      const n = (el.textContent || '').trim();
+      if (n) knownNames.add(n);
+    });
+
+    const sortedNames = Array.from(knownNames)
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length)
+      .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+    const patternBody = sortedNames.length
+      ? `@(?:${sortedNames.join('|')}|[A-Za-z0-9_\\u0900-\\u097F]+)`
+      : '@[A-Za-z0-9_\\u0900-\\u097F]+';
+    const regex = new RegExp(patternBody, 'g');
+
+    let lastIdx = 0;
+    let match;
+    while ((match = regex.exec(text)) !== null) {
+      if (match.index > lastIdx) {
+        targetEl.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+      }
+      const span = document.createElement('span');
+      span.className = 'comment-mention';
+      span.textContent = match[0];
+      targetEl.appendChild(span);
+      lastIdx = regex.lastIndex;
+    }
+    if (lastIdx < text.length) {
+      targetEl.appendChild(document.createTextNode(text.slice(lastIdx)));
+    }
+  }
+
+  function renderStoredCommentItem(c) {
+    if (!commentsList) return null;
+    const own = isOwnComment(c);
+    const item = document.createElement('div');
+    item.className = 'comment-item js-user-comment-item';
+    item.dataset.commentId = c.id;
+
+    const av = document.createElement('div');
+    av.className = 'comment-avatar';
+    av.style.background = '#e11d2a';
+    av.textContent = c.initial || 'कु';
+
+    const bodyDiv = document.createElement('div');
+    bodyDiv.className = 'comment-body';
+
+    const toolsHtml = own ? `
+      <div class="comment-tools">
+        <button type="button" class="comment-tool-btn js-comment-edit" aria-label="संपादित करें" title="संपादित करें">
+          <img src="./assets/9633263e0bcd459c33e66f0cc0ca9dd5567c7269.svg" alt="" width="22" height="22" />
+        </button>
+        <button type="button" class="comment-tool-btn js-comment-delete" aria-label="हटाएँ" title="हटाएँ">
+          <img src="./assets/169e1e8bdd1f3119e9e0594b9395af150c4e9507.svg" alt="" width="22" height="22" />
+        </button>
+      </div>` : '';
+
+    const liked = Boolean(c.liked);
+    const likeCount = (c.likes || 0) + (liked ? 1 : 0);
+    const likeIcon = liked
+      ? './assets/ddbd8f101291d1fa453d29be5af7ac6363773132.svg'
+      : './assets/54f6875b2720bbef3fc59b8f7d8b40688c2519dc.svg';
+
+    bodyDiv.innerHTML = `
+      <div class="comment-head">
+        <div class="comment-meta">
+          <span class="comment-author"></span>
+          <span class="comment-time"></span>
+        </div>
+        ${toolsHtml}
+      </div>
+      <p class="comment-text"></p>
+      <div class="comment-actions">
+        <button type="button" class="comment-action-btn js-comment-like${liked ? ' is-liked' : ''}" data-likes="${c.likes || 0}">
+          <img src="${likeIcon}" alt="" width="22" height="22" />
+          <span>${likeCount} Likes</span>
+        </button>
+        <button type="button" class="comment-action-btn js-comment-reply">
+          <img src="./assets/2a171529c84551b402ebd09f60c0dfdb65df04f1.svg" alt="" width="22" height="22" />
+          <span>जवाब दें</span>
+        </button>
+      </div>`;
+
+    bodyDiv.querySelector('.comment-author').textContent = c.author || 'कुलदीप कुमार';
+    bodyDiv.querySelector('.comment-time').textContent = c.edited ? 'अभी-अभी · संपादित' : (c.timeLabel || 'अभी-अभी');
+    renderFormattedCommentText(bodyDiv.querySelector('.comment-text'), c.text || '', c.replyTo);
+
+    item.appendChild(av);
+    item.appendChild(bodyDiv);
+    commentsList.appendChild(item);
+
+    bindLikeButton(item.querySelector('.js-comment-like'), c.id);
+    bindReplyButton(item.querySelector('.js-comment-reply'), c.author || 'कुलदीप कुमार');
+
+    if (own) {
+      const editBtn = item.querySelector('.js-comment-edit');
+      const deleteBtn = item.querySelector('.js-comment-delete');
+
+      editBtn?.addEventListener('click', () => {
+        if (!isUserLoggedIn()) {
+          redirectToCommentLogin();
+          return;
+        }
+        const textP = bodyDiv.querySelector('.comment-text');
+        if (!textP || bodyDiv.querySelector('.comment-edit-form')) return;
+
+        const editForm = document.createElement('form');
+        editForm.className = 'comment-edit-form';
+        editForm.innerHTML = `
+          <input type="text" class="comment-edit-input" aria-label="कमेंट संपादित करें" required />
+          <div class="comment-edit-actions">
+            <button type="submit" class="comment-edit-btn comment-edit-btn--save">सेव करें</button>
+            <button type="button" class="comment-edit-btn comment-edit-btn--cancel">रद्द करें</button>
+          </div>`;
+
+        const editInput = editForm.querySelector('.comment-edit-input');
+        editInput.value = textP.textContent || '';
+        textP.replaceWith(editForm);
+        editInput.focus();
+        editInput.select();
+
+        const restoreText = (nextVal, wasEdited) => {
+          const p = document.createElement('p');
+          p.className = 'comment-text';
+          renderFormattedCommentText(p, nextVal, c.replyTo);
+          editForm.replaceWith(p);
+          if (wasEdited) {
+            const tEl = bodyDiv.querySelector('.comment-time');
+            if (tEl) tEl.textContent = 'अभी-अभी · संपादित';
+          }
+        };
+
+        editForm.querySelector('.comment-edit-btn--cancel')?.addEventListener('click', () => {
+          restoreText(c.text, false);
+        });
+
+        editForm.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const updated = editInput.value.trim();
+          if (!updated) {
+            showToast('कमेंट खाली नहीं हो सकता');
+            editInput.focus();
+            return;
+          }
+          c.text = updated;
+          c.edited = true;
+          const list = loadStoredComments();
+          const idx = list.findIndex((x) => x.id === c.id);
+          if (idx !== -1) {
+            list[idx].text = updated;
+            list[idx].edited = true;
+            saveStoredComments(list);
+          }
+          restoreText(updated, true);
+          showToast('कमेंट अपडेट हो गया');
+        });
+      });
+
+      deleteBtn?.addEventListener('click', () => {
+        if (!isUserLoggedIn()) {
+          redirectToCommentLogin();
+          return;
+        }
+        item.remove();
+        const nextList = loadStoredComments().filter((x) => x.id !== c.id);
+        saveStoredComments(nextList);
+        updateCommentCountLabel();
+        showToast('आपका कमेंट हटा दिया गया');
+      });
+    }
+
+    return item;
+  }
+
   if (commentForm && commentInput && commentsList) {
+    const composerAvatar = commentForm.querySelector('.comment-avatar');
+    const composerSubmit = commentForm.querySelector('button[type="submit"]');
+
+    if (isUserLoggedIn() && currentUserAuth) {
+      const displayName = (currentUserAuth.name || 'कुलदीप कुमार').trim();
+      if (composerAvatar) composerAvatar.textContent = Array.from(displayName)[0] || 'कु';
+      commentInput.readOnly = false;
+      commentInput.placeholder = 'अपना कमेंट लिखें...';
+      if (composerSubmit) composerSubmit.textContent = 'भेजें';
+    } else {
+      commentForm.classList.add('comment-composer--locked');
+      if (composerAvatar) {
+        composerAvatar.innerHTML = '<img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="20" height="20" />';
+      }
+      commentInput.readOnly = true;
+      commentInput.placeholder = 'कमेंट करने के लिए पहले लॉगिन करें...';
+      if (composerSubmit) composerSubmit.textContent = 'लॉगिन करें';
+
+      commentInput.addEventListener('click', () => {
+        redirectToCommentLogin();
+      });
+    }
+
+    // Restore saved comments on page load
+    loadStoredComments().forEach(renderStoredCommentItem);
+    updateCommentCountLabel();
+
     commentForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!isUserLoggedIn()) {
+        redirectToCommentLogin();
+        return;
+      }
       const text = commentInput.value.trim();
       if (!text) return;
-      const item = document.createElement('div');
-      item.className = 'comment-item';
-      const bodyDiv = document.createElement('div');
-      bodyDiv.className = 'comment-body';
-      bodyDiv.innerHTML = `
-        <div class="comment-head">
-          <div class="comment-meta">
-            <span class="comment-author">राजेश पाठक</span>
-            <span class="comment-time">अभी-अभी</span>
-          </div>
-        </div>
-        <p class="comment-text"></p>
-        <div class="comment-actions">
-          <button type="button" class="comment-action-btn js-comment-like" data-likes="0">
-            <img src="./assets/54f6875b2720bbef3fc59b8f7d8b40688c2519dc.svg" alt="" width="22" height="22" />
-            <span>0 Likes</span>
-          </button>
-        </div>`;
-      bodyDiv.querySelector('.comment-text').textContent = text;
-      const av = document.createElement('div');
-      av.className = 'comment-avatar';
-      av.style.background = '#e11d2a';
-      av.textContent = 'रा';
-      item.appendChild(av);
-      item.appendChild(bodyDiv);
-      commentsList.appendChild(item);
-      bindLikeButton(item.querySelector('.js-comment-like'));
+
+      const userNow = getAuthUser();
+      const authorName = (userNow && userNow.name) || 'कुलदीप कुमार';
+      const newComment = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        author: authorName,
+        initial: Array.from(authorName.trim())[0] || 'कु',
+        ownerPhone: currentUserPhone || 'default',
+        text,
+        timeLabel: 'अभी-अभी',
+        edited: false,
+        likes: 0,
+        liked: false,
+        createdAt: Date.now(),
+      };
+
+      const list = loadStoredComments();
+      list.push(newComment);
+      saveStoredComments(list);
+      renderStoredCommentItem(newComment);
+      updateCommentCountLabel();
       commentInput.value = '';
       showToast('आपका कमेंट सफलतापूर्वक प्रकाशित हुआ');
     });
@@ -1158,6 +2409,7 @@
   function runPageSearch(rawQuery) {
     if (!pageSearchGrid || !pageSearchEmpty) return;
     const q = (rawQuery || '').trim();
+    if (q) saveRecentSearch(q);
     if (pageSearchInput) pageSearchInput.value = q;
     if (pageSearchHeading) {
       pageSearchHeading.textContent = q ? `"${q}" के लिए परिणाम` : 'सभी प्रमुख परिणाम';
@@ -1345,9 +2597,19 @@
         }));
       } catch (_) {}
       const loginRedirect = urlParams.get('redirect');
-      const nextUrl = (loginRedirect && !loginRedirect.includes('login.html'))
-        ? loginRedirect
-        : (isPatrikaSubscribed() ? './epaper.html' : './index.html');
+      let nextUrl;
+      if (!isPatrikaSubscribed()) {
+        if (loginRedirect && loginRedirect.includes('pricing.html')) {
+          nextUrl = loginRedirect;
+        } else {
+          const retPart = (loginRedirect && !loginRedirect.includes('login.html'))
+            ? `&redirect=${encodeURIComponent(loginRedirect)}`
+            : '';
+          nextUrl = `./pricing.html?reason=welcome${retPart}`;
+        }
+      } else {
+        nextUrl = (loginRedirect && !loginRedirect.includes('login.html')) ? loginRedirect : './epaper.html';
+      }
       showToast('सत्यापन सफल! आगे बढ़ रहे हैं...');
       setTimeout(() => {
         window.location.href = nextUrl;
@@ -1483,6 +2745,8 @@
       showToast('पत्रिका+ प्रीमियम खबरें पढ़ने के लिए कृपया प्लान खरीदें');
     } else if (reasonParam === 'epaper') {
       showToast('ई-पेपर पढ़ने के लिए कृपया प्लान खरीदें');
+    } else if (reasonParam === 'welcome') {
+      showToast('पत्रिका+ खबरें और ई-पेपर पढ़ने के लिए कृपया प्लान चुनें');
     }
 
     function syncSuccessCta() {
@@ -2279,4 +3543,6 @@
       if (e.key === 'ArrowRight') setReaderPage(activePage + 1);
     });
   }
+
+  syncHeaderPageTitle();
 })();

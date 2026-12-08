@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>पत्रिका न्यूज़ ऐप डाउनलोड करें — ख़बर वही, रफ़्तार नई | पत्रिका</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,19 +14,22 @@
   <!-- ==================== HEADER ==================== -->
   <header class="site-header">
     <div class="topbar">
+      <img class="topbar-beams" src="./assets/topbar-beams.svg" alt="" width="410" height="36" aria-hidden="true" />
+      <img class="topbar-glow topbar-glow--left" src="./assets/topbar-glow.svg" alt="" width="274" height="274" aria-hidden="true" />
+      <img class="topbar-glow topbar-glow--right" src="./assets/topbar-glow.svg" alt="" width="274" height="274" aria-hidden="true" />
       <div class="container topbar-inner">
         <p class="topbar-date">21 अक्टूबर 2026, बुधवार</p>
         <div class="topbar-links">
-          <a href="./app-download.html" class="topbar-link" style="color: var(--primary);">
-            <img src="./assets/310e66e207b8ca0ab31a3a38e75c4d31e00151cc.svg" alt="" width="18" height="18" />
+          <a href="./app-download.html" class="topbar-link is-active">
+            <img src="./assets/topbar-app.svg" alt="" width="20" height="20" />
             <span>डाउनलोड ऎप</span>
           </a>
           <a href="./shorts.html" class="topbar-link">
-            <img src="./assets/0019c44cc669141c192ed5ba6e593fcf97e3eff9.svg" alt="" width="18" height="18" />
+            <img src="./assets/topbar-shorts.svg" alt="" width="20" height="20" />
             <span>शॉर्ट वीडियो</span>
           </a>
           <a href="./epaper.html" class="topbar-link js-open-epaper">
-            <img src="./assets/455cf43be2816f1bb6a4cc28299c6588e6dd8b5f.svg" alt="" width="18" height="18" />
+            <img src="./assets/topbar-epaper.svg" alt="" width="20" height="20" />
             <span>ई-पेपर</span>
           </a>
         </div>
@@ -35,8 +39,16 @@
     <div class="navbar">
       <div class="container navbar-inner">
         <div class="navbar-left">
+                    <button type="button" class="mobile-menu-btn js-mobile-toggle" aria-label="मेनू खोलें" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
           <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
-            <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+            <img class="brand-logo-desktop" src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+            <img class="brand-logo-mobile" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="पत्रिका" width="32" height="30" />
           </a>
 
           <nav class="nav-pills" aria-label="मुख्य नेविगेशन">
@@ -87,16 +99,22 @@
           <button type="button" class="icon-btn js-open-search" aria-label="खबरें खोजें">
             <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
           </button>
+          <a href="./notifications.html" class="icon-btn mobile-notif-btn js-open-notifications" aria-label="नोटिफिकेशन">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="mobile-notif-dot" aria-hidden="true"></span>
+          </a>
+          <a href="./pricing.html" class="patrika-plus-nav-btn">
+            <span class="patrika-plus-badge">
+              <img src="./assets/plus-badge-gold.png" alt="" width="12" height="12" />
+            </span>
+            <span>पत्रिका प्लस</span>
+          </a>
           <button type="button" class="btn-primary-pill js-open-login">
             <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="20" height="20" />
             <span>लॉगिन करे</span>
-          </button>
-          <button type="button" class="mobile-menu-btn js-mobile-toggle" aria-label="मेनू खोलें" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
           </button>
         </div>
       </div>
@@ -138,11 +156,21 @@
           </div>
 
           <div class="app-hero-stage">
-            <img class="app-hero-rings" src="./assets/a357430cecd57536916cdef19dc9d0604e8f54af.svg" alt="" aria-hidden="true" />
+            <div class="app-hero-rings" aria-hidden="true">
+              <span class="app-hero-ring-base app-hero-ring-base--lg"></span>
+              <span class="app-hero-ring-base app-hero-ring-base--md"></span>
+              <span class="app-hero-ring-base app-hero-ring-base--sm"></span>
+              <span class="app-hero-ripple-wave app-hero-ripple-wave--1"></span>
+              <span class="app-hero-ripple-wave app-hero-ripple-wave--2"></span>
+              <span class="app-hero-ripple-wave app-hero-ripple-wave--3"></span>
+              <span class="app-hero-ripple-wave app-hero-ripple-wave--4"></span>
+            </div>
             <img class="app-hero-hand" src="./assets/5d1076a85cf56985d3441d04c0a9580b58b05d99.png" alt="पत्रिका न्यूज़ ऐप मोबाइल मॉकअप" />
 
             <div class="app-float-chip app-float-chip--1">
-              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <span class="app-float-icon app-float-icon--breaking" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </span>
               <div>
                 <p class="app-float-title">ब्रेकिंग न्यूज़</p>
                 <p class="app-float-sub">अभी · पत्रिका</p>
@@ -150,7 +178,9 @@
             </div>
 
             <div class="app-float-chip app-float-chip--2">
-              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <span class="app-float-icon app-float-icon--live" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+              </span>
               <div>
                 <p class="app-float-title">लाइव कवरेज</p>
                 <p class="app-float-sub">12 मि. पहले</p>
@@ -158,7 +188,9 @@
             </div>
 
             <div class="app-float-chip app-float-chip--3">
-              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <span class="app-float-icon app-float-icon--city" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
               <div>
                 <p class="app-float-title">आपका शहर</p>
                 <p class="app-float-sub">जयपुर · 5 नई ख़बरें</p>
@@ -166,7 +198,9 @@
             </div>
 
             <div class="app-float-chip app-float-chip--4">
-              <span class="app-float-icon"><img src="./assets/aa5647c7aeb4c42ac33335bffba8146215102871.svg" alt="" width="20" height="20" /></span>
+              <span class="app-float-icon app-float-icon--quick" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
               <div>
                 <p class="app-float-title">Quick News</p>
                 <p class="app-float-sub">स्वाइप करें</p>

@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>तारा भल्ला — लेखक प्रोफ़ाइल और सभी खबरें | पत्रिका</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,19 +14,22 @@
   <!-- ==================== HEADER ==================== -->
   <header class="site-header">
     <div class="topbar">
+      <img class="topbar-beams" src="./assets/topbar-beams.svg" alt="" width="410" height="36" aria-hidden="true" />
+      <img class="topbar-glow topbar-glow--left" src="./assets/topbar-glow.svg" alt="" width="274" height="274" aria-hidden="true" />
+      <img class="topbar-glow topbar-glow--right" src="./assets/topbar-glow.svg" alt="" width="274" height="274" aria-hidden="true" />
       <div class="container topbar-inner">
         <p class="topbar-date">21 अक्टूबर 2026, बुधवार</p>
         <div class="topbar-links">
           <a href="./app-download.html" class="topbar-link">
-            <img src="./assets/310e66e207b8ca0ab31a3a38e75c4d31e00151cc.svg" alt="" width="18" height="18" />
+            <img src="./assets/topbar-app.svg" alt="" width="20" height="20" />
             <span>डाउनलोड ऎप</span>
           </a>
           <a href="./shorts.html" class="topbar-link">
-            <img src="./assets/0019c44cc669141c192ed5ba6e593fcf97e3eff9.svg" alt="" width="18" height="18" />
+            <img src="./assets/topbar-shorts.svg" alt="" width="20" height="20" />
             <span>शॉर्ट वीडियो</span>
           </a>
           <a href="./epaper.html" class="topbar-link js-open-epaper">
-            <img src="./assets/455cf43be2816f1bb6a4cc28299c6588e6dd8b5f.svg" alt="" width="18" height="18" />
+            <img src="./assets/topbar-epaper.svg" alt="" width="20" height="20" />
             <span>ई-पेपर</span>
           </a>
         </div>
@@ -35,8 +39,16 @@
     <div class="navbar">
       <div class="container navbar-inner">
         <div class="navbar-left">
+                    <button type="button" class="mobile-menu-btn js-mobile-toggle" aria-label="मेनू खोलें" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
           <a href="./index.html" class="brand-logo" aria-label="पत्रिका होम">
-            <img src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+            <img class="brand-logo-desktop" src="./assets/26ab844a856fe8a9f6a52fa42bf5a48076196f50.svg" alt="पत्रिका" width="102" height="44" />
+            <img class="brand-logo-mobile" src="./assets/5030f9b64e6fbf843fe88b7da3b81732907878d3.png" alt="पत्रिका" width="32" height="30" />
           </a>
 
           <nav class="nav-pills" aria-label="मुख्य नेविगेशन">
@@ -87,16 +99,22 @@
           <button type="button" class="icon-btn js-open-search" aria-label="खबरें खोजें">
             <img src="./assets/82f00ec0ecbee610498f5d89a8546c9dd3fea004.svg" alt="" width="20" height="20" />
           </button>
+          <a href="./notifications.html" class="icon-btn mobile-notif-btn js-open-notifications" aria-label="नोटिफिकेशन">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="mobile-notif-dot" aria-hidden="true"></span>
+          </a>
+          <a href="./pricing.html" class="patrika-plus-nav-btn">
+            <span class="patrika-plus-badge">
+              <img src="./assets/plus-badge-gold.png" alt="" width="12" height="12" />
+            </span>
+            <span>पत्रिका प्लस</span>
+          </a>
           <button type="button" class="btn-primary-pill js-open-login">
             <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="20" height="20" />
             <span>लॉगिन करे</span>
-          </button>
-          <button type="button" class="mobile-menu-btn js-mobile-toggle" aria-label="मेनू खोलें" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
           </button>
         </div>
       </div>
