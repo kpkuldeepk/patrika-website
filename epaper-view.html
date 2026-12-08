@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ई-पेपर रीडर — राजस्थान पत्रिका</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="epaper-reader-page">
+  <!-- FLOATING READER TOOLBAR (2498:17937) -->
+  <header class="reader-floating-header">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="./epaper.html" class="reader-icon-btn" aria-label="ई-पेपर लिस्ट पर वापस जाएँ">
+        <img src="./assets/5e339456561db6547ab6f76dc76729453ddc1c42.svg" alt="" width="20" height="20" />
+      </a>
+      <div>
+        <div class="user-pill-wrap">
+          <button type="button" class="js-edition-switch-btn" style="border:none;background:transparent;display:flex;align-items:center;gap:6px;padding:0;cursor:pointer;font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--text);">
+            <span class="js-reader-city-name">अजमेर शहर</span>
+            <img src="./assets/68db9d3cc8aad60a53a46a14c570d8064fb951b6.svg" alt="" width="18" height="18" />
+          </button>
+          <div class="user-pill-menu js-edition-switch-menu">
+            <a href="./epaper-view.html?city=अजमेर%20शहर">अजमेर शहर</a>
+            <a href="./epaper-view.html?city=जयपुर">जयपुर</a>
+            <a href="./epaper-view.html?city=कोटा">कोटा</a>
+            <a href="./epaper-view.html?city=इंदौर">इंदौर</a>
+            <a href="./epaper-cities.html" style="color:var(--primary);">+ अन्य शहर बदलें</a>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">05 November 2026, Thursday</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="reader-zoom-pill">
+        <button type="button" class="reader-icon-btn js-zoom-out" aria-label="ज़ूम कम करें">
+          <img src="./assets/35223f3ce95fd255a441b3fd91d7cfb1c7ebbe5f.svg" alt="-" width="18" height="18" />
+        </button>
+        <span class="js-zoom-label" style="min-width:48px;text-align:center;font-size:14px;font-weight:600;color:var(--muted);">100%</span>
+        <button type="button" class="reader-icon-btn js-zoom-in" aria-label="ज़ूम बढ़ाएं">
+          <img src="./assets/8278e10e27bab2ea9c8c8fa7e5314ee8fb8ed890.svg" alt="+" width="18" height="18" />
+        </button>
+      </div>
+
+      <button type="button" class="reader-icon-btn js-crop-toggle" title="माउस से खबर क्रॉप करें (Drag & Clip)" aria-pressed="false" aria-label="खबर क्रॉप करें">
+        <img src="./assets/4c20a4d8ad618cd58cea135ac3513c77fe346648.svg" alt="" width="18" height="18" />
+      </button>
+
+      <div class="user-pill-wrap">
+        <button type="button" class="user-pill-avatar js-user-menu-btn" style="border:none;cursor:pointer;width:40px;height:40px;" aria-label="प्रोफ़ाइल मेनू" aria-expanded="false">
+          <img src="./assets/7425cb0df893f81ec13d717baa030a4c9eadcc68.svg" alt="" width="20" height="20" />
+        </button>
+        <div class="user-pill-menu user-pill-menu--rich js-user-menu">
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ff7272,#ce1616);"><img src="./assets/28e4d06150701a300766c236f044dd583d2c9016.svg" alt="" width="18" height="18" /></span>मेरी प्रोफ़ाइल</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./membership.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffb972,#ce3116);"><img src="./assets/6fc2a824a834463d6c8208bb80ddbeca6aa93894.svg" alt="" width="18" height="18" /></span>सदस्यता विवरण</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-theme-toggle"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#ffde72,#ce8716);"><img src="./assets/294458528409c4f9e3c15ba3bd15f308b9b2ff97.svg" alt="" width="18" height="18" /></span>थीम</span><span class="js-theme-label" style="font-size:13px;color:var(--muted);">डार्क मोड</span></button>
+          <div class="rich-menu-row" style="cursor:default;"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#7bd07b,#0e8308);"><img src="./assets/3f2e5b70d77f398fb0f9bb72b41367e5b78bf555.svg" alt="" width="18" height="18" /></span>डेटा सेवर</span><button type="button" class="toggle-switch is-on js-data-saver-toggle" aria-label="डेटा सेवर बदलें"></button></div>
+          <a href="./notifications.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#c8db57,#909a04);"><img src="./assets/2cb032308582a0911f789e80840166a0892e23af.svg" alt="" width="18" height="18" /></span>अकाउंट सेटिंग</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="rich-menu-row js-account-info-toast" data-msg="फ़ीडबैक भेजने के लिए धन्यवाद!"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#57dbcc,#04959a);"><img src="./assets/c2f313f90df16036737a7025e21e69283ab3a39c.svg" alt="" width="18" height="18" /></span>फीडबैक दें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></button>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72e0ff,#1675ce);"><img src="./assets/0628664e08c0aa4161aa139ee20d7e5286228451.svg" alt="" width="18" height="18" /></span>FAQs</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#72bbff,#163bce);"><img src="./assets/1017a1225aa719449a948c0a53e4b30314f6f5d8.svg" alt="" width="18" height="18" /></span>नियम और शर्तें</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./pricing.html#faq" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#8d8ffb,#9416ce);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>रिफंड पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <a href="./profile.html" class="rich-menu-row"><span class="sidebar-item-left"><span class="sidebar-icon-badge" style="background:linear-gradient(180deg,#f98dfb,#ce1666);"><img src="./assets/035e0cb724ee585eff2ebca016ab6f2cd6c11813.svg" alt="" width="18" height="18" /></span>प्राइवेसी पॉलिसी</span><img src="./assets/9c1935821c37a5220d1c794248307a131dea0562.svg" alt="" width="18" height="18" /></a>
+          <button type="button" class="auth-submit-btn js-open-signout-modal" style="height:40px;margin-top:6px;">
+            <img src="./assets/08667f90d25a633b9928c0620a6583b0f19e7906.svg" alt="" width="18" height="18" />
+            <span>लॉग आउट</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NEWSPAPER FULL-BLEED MOUSE-CONTROLLED CANVAS -->
+  <main class="reader-canvas-stage js-reader-stage" title="माउस से खींचकर पैन करें • Ctrl + स्क्रॉल या डबल क्लिक से ज़ूम करें">
+    <div class="reader-sheet-wrap js-reader-sheet">
+      <img class="reader-page-img js-reader-full-img" draggable="false" src="./assets/99b28f19a7f6766fd5e61d379b7b88bd7a63fc72.png" alt="राजस्थान पत्रिका ई-पेपर पृष्ठ" />
+    </div>
+  </main>
+
+  <div class="reader-crop-box js-crop-box is-hidden" aria-hidden="true"></div>
+  <div class="reader-page-badge js-reader-page-badge">पृष्ठ 1 / 5</div>
+
+  <button type="button" class="reader-side-arrow reader-side-arrow--prev js-reader-prev" aria-label="पिछला पृष्ठ">
+    <img src="./assets/05dfffe1ce1b87266f096d3cc0d18864cfed1657.svg" alt="" width="20" height="20" />
+  </button>
+  <button type="button" class="reader-side-arrow reader-side-arrow--next js-reader-next" aria-label="अगला पृष्ठ">
+    <img src="./assets/05dfffe1ce1b87266f096d3cc0d18864cfed1657.svg" alt="" width="20" height="20" />
+  </button>
+
+  <nav class="reader-pager-dock js-reader-pager" aria-label="ई-पेपर पृष्ठ संख्या">
+    <button type="button" class="reader-page-num is-active" data-page="1">1</button>
+    <button type="button" class="reader-page-num" data-page="2">2</button>
+    <button type="button" class="reader-page-num" data-page="3">3</button>
+    <button type="button" class="reader-page-num" data-page="4">4</button>
+    <button type="button" class="reader-page-num" data-page="5">5</button>
+  </nav>
+
+  <div class="modal-backdrop js-modal" id="signout-modal" role="dialog" aria-modal="true"><div class="confirm-modal-card"><div class="confirm-icon-circle"><img src="./assets/a2d096c1428a088e0bf9c71b3dc4c50a7a4d2dc8.svg" alt="" width="30" height="30" /></div><h3>साइन आउट करें?</h3><p>आप इस सत्र से बाहर हो जाएँगे और आपको फिर से शुरुआत करनी होगी।</p><div class="confirm-actions-row"><button type="button" class="btn-secondary-pill js-close-modal">रद्द करें</button><a href="./login.html" class="auth-submit-btn" style="text-decoration:none;height:46px;">साइन आउट</a></div></div></div>
+  <div class="modal-backdrop js-modal" id="search-modal" role="dialog" aria-modal="true"><div class="modal-panel search-modal-panel"><div class="modal-header"><h3 class="modal-title">खबरें खोजें</h3><button type="button" class="icon-btn js-close-modal">✕</button></div><div class="modal-body"><form class="search-modal-bar js-search-form" action="./search.html" method="get"><input type="text" name="q" class="js-search-input" placeholder="यहाँ लिखें..." /><button type="submit" class="btn-primary-pill">खोजें</button></form></div></div></div>
+  <div class="modal-backdrop js-modal" id="login-modal" role="dialog" aria-modal="true"></div>
+  <div class="toast-banner js-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
