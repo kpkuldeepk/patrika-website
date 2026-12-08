@@ -1539,7 +1539,7 @@ h4 {
 .taza-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
@@ -3225,7 +3225,8 @@ h4 {
 
   .card-big-content .meta-line,
   .card-small-body .meta-line,
-  .card-small-plus-body .meta-line {
+  .card-small-plus-body .meta-line,
+  .taza-item .meta-line {
     gap: 4px;
   }
 
@@ -3264,7 +3265,8 @@ h4 {
   }
 
   .card-small-body,
-  .card-small-plus-body {
+  .card-small-plus-body,
+  .taza-item {
     gap: 8px;
   }
 
@@ -3305,7 +3307,8 @@ h4 {
     line-height: 20px;
   }
 
-  .card-small-title {
+  .card-small-title,
+  .taza-item-title {
     font-size: 16px;
     line-height: 24px;
     font-weight: 700;
