@@ -248,7 +248,6 @@
     const isLogged = Boolean(user && user.loggedIn);
     const displayName = isLogged ? (user.name || user.maskedPhone || 'पत्रिका पाठक') : 'लॉगिन करें';
     const initialChar = isLogged ? (Array.from(displayName.trim())[0] || 'प') : 'लॉ';
-    const isShortsActive = currentPageName === 'shorts.html';
     const profileSub = isLogged ? 'प्रोफ़ाइल देखें' : 'प्रोफ़ाइल और सदस्यता देखें';
 
     mobileDrawer.innerHTML = `
@@ -270,14 +269,6 @@
             <span class="mdrawer-profile-link">${profileSub} <span aria-hidden="true">→</span></span>
           </span>
         </a>
-
-        <div class="mdrawer-mode-block">
-          <p class="mdrawer-section-label">पढ़ने का तरीक़ा</p>
-          <div class="mdrawer-mode-switch" role="group" aria-label="पढ़ने का तरीक़ा चुनें">
-            <a href="./index.html" class="mdrawer-mode-pill ${isShortsActive ? '' : 'is-active'}">क्लासिक</a>
-            <a href="./shorts.html" class="mdrawer-mode-pill ${isShortsActive ? 'is-active' : ''}">शॉर्ट्स</a>
-          </div>
-        </div>
 
         <div class="mdrawer-cards">
           <a href="./pricing.html" class="mdrawer-promo-card mdrawer-promo-card--gold">
@@ -546,6 +537,7 @@
     'devices.html',
     'login.html',
     'pricing.html',
+    'epaper-cities.html',
     'epaper-view.html',
   ];
 
@@ -1917,6 +1909,20 @@
     if (dynImg && document.querySelector('.js-dyn-hero-img')) {
       document.querySelector('.js-dyn-hero-img').src = dynImg;
     }
+  }
+
+  const articleBodySec = document.querySelector('.article-body-section');
+  const articleHeroImg = document.querySelector('.article-figure img');
+  if (articleBodySec && articleHeroImg && !articleBodySec.querySelector('.article-hero-blur-wrap')) {
+    const blurWrap = document.createElement('div');
+    blurWrap.className = 'article-hero-blur-wrap';
+    blurWrap.setAttribute('aria-hidden', 'true');
+    const blurImg = document.createElement('img');
+    blurImg.className = 'article-hero-blur-img';
+    blurImg.alt = '';
+    blurImg.src = articleHeroImg.getAttribute('src') || '';
+    blurWrap.appendChild(blurImg);
+    articleBodySec.prepend(blurWrap);
   }
 
   // FAQ Accordion
